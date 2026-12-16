@@ -45,6 +45,7 @@ flights as (
         'flight_segments.csv' as source_file,
         fs.segment_id as record_id,
         coalesce(
+            (select t.employee_id from tmc t where t.record_locator = fs.record_locator and t.customer_id = fs.customer_id limit 1),
             (select employee_id from employees where lower(fs.traveler_name) like '%' || lower(preferred_name) || '%' and employees.customer_id = fs.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
@@ -52,15 +53,15 @@ flights as (
             (select t.trip_id from tmc t where t.record_locator = fs.record_locator and t.customer_id = fs.customer_id limit 1),
             'NO_TRIP'
         ) as trip_id,
-        0.8 as confidence,
-        'Linked via record_locator to TMC booking' as rationale,
+        0.9 as confidence,
+        'Inherited employee from parent TMC booking via record_locator' as rationale,
         fs.depart_date as trip_start_date,
         fs.arrive_date as trip_end_date,
         fs.depart_airport as origin_airport,
         fs.arrive_airport as destination_airport,
         cast(null as varchar) as destination_city,
         fs.record_locator,
-        cast(null as varchar) as booking_id,
+        fs.booking_id,
         fs.fare_usd as spend_usd,
         fs.customer_id,
         fs.load_run_id,
@@ -74,6 +75,8 @@ hotels as (
         'hotel_stays.csv' as source_file,
         hs.stay_id as record_id,
         coalesce(
+            (select t.employee_id from tmc t where t.booking_id = hs.booking_id and t.customer_id = hs.customer_id limit 1),
+            (select t.employee_id from tmc t where t.destination_city = hs.hotel_city and hs.check_in between t.trip_start_date and t.trip_end_date and t.customer_id = hs.customer_id limit 1),
             (select employee_id from employees where lower(hs.traveler_name) like '%' || lower(preferred_name) || '%' and employees.customer_id = hs.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
@@ -82,8 +85,8 @@ hotels as (
             (select t.trip_id from tmc t where t.destination_city = hs.hotel_city and hs.check_in between t.trip_start_date and t.trip_end_date and t.customer_id = hs.customer_id limit 1),
             'NO_TRIP'
         ) as trip_id,
-        case when hs.booking_id is not null then 0.9 else 0.6 end as confidence,
-        case when hs.booking_id is not null then 'Linked via booking_id' else 'Heuristic date and city match' end as rationale,
+        case when hs.booking_id is not null then 0.95 else 0.7 end as confidence,
+        case when hs.booking_id is not null then 'Inherited employee and trip from TMC booking ID' else 'Heuristic date and city match' end as rationale,
         hs.check_in as trip_start_date,
         hs.check_out as trip_end_date,
         cast(null as varchar) as origin_airport,
@@ -164,6 +167,7 @@ expenses as (
         e.entry_id as record_id,
         coalesce(
             e.employee_number,
+            (select t.employee_id from tmc t where t.record_locator = e.trip_reference and t.customer_id = e.customer_id limit 1),
             (select employee_id from employees where employees.work_email = e.employee_email and employees.customer_id = e.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
@@ -172,8 +176,8 @@ expenses as (
             (select t.trip_id from tmc t where e.txn_date between t.trip_start_date - interval 3 day and t.trip_end_date + interval 3 day and e.location_city = t.destination_city and t.customer_id = e.customer_id limit 1),
             'NO_TRIP'
         ) as trip_id,
-        case when e.trip_reference is not null then 0.9 else 0.6 end as confidence,
-        case when e.trip_reference is not null then 'Linked via trip_reference' else 'Heuristic date and city match' end as rationale,
+        case when e.trip_reference is not null then 0.95 else 0.6 end as confidence,
+        case when e.trip_reference is not null then 'Inherited employee and trip via trip_reference' else 'Heuristic date and city match' end as rationale,
         e.txn_date as trip_start_date,
         e.txn_date as trip_end_date,
         cast(null as varchar) as origin_airport,

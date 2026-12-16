@@ -5,9 +5,9 @@
     entry_id,
     report_id,
     employee_name,
-    lower(trim(employee_email)) as raw_employee_email,
-    coalesce(alias.canonical_email, lower(trim(employee_email))) as employee_email,
-    employee_number,
+    nullif(lower(trim(employee_email)), '') as raw_employee_email,
+    coalesce(alias.canonical_email, nullif(lower(trim(employee_email)), '')) as employee_email,
+    nullif(trim(employee_number), '') as employee_number,
     try_cast(strptime(txn_date, '%d-%b-%Y') as date) as txn_date,
     vendor,
     location_city,
@@ -17,7 +17,7 @@
     expense_type,
     approval_status,
     receipt_description,
-    trip_reference,
+    nullif(trim(trip_reference), '') as trip_reference,
     comment,
     customer_id,
     load_run_id,
@@ -26,5 +26,5 @@
     source_row_number,
     env
 from "larkfield_dev_larkfield"."main"."raw_expense_reports"
-left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on lower(trim(raw_expense_reports.employee_email)) = alias.alias_email
+left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on nullif(lower(trim(raw_expense_reports.employee_email)), '') = alias.alias_email
   );

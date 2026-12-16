@@ -2,8 +2,8 @@ select
     search_id,
     try_cast(search_timestamp as timestamp) as search_timestamp,
     requester_name,
-    lower(trim(requester_email)) as raw_requester_email,
-    coalesce(alias.canonical_email, lower(trim(requester_email))) as requester_email,
+    nullif(lower(trim(requester_email)), '') as raw_requester_email,
+    coalesce(alias.canonical_email, nullif(lower(trim(requester_email)), '')) as requester_email,
     origin_airport,
     destination_airport,
     try_cast(depart_date as date) as depart_date,
@@ -14,7 +14,7 @@ select
     policy_status,
     try_cast(result_count as integer) as result_count,
     action,
-    booking_reference,
+    nullif(trim(booking_reference), '') as booking_reference,
     customer_id,
     load_run_id,
     loaded_at,
@@ -22,4 +22,4 @@ select
     source_row_number,
     env
 from {{ source('larkfield_raw', 'raw_obt_searches') }}
-left join {{ ref('email_alias_conversion') }} alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email
+left join {{ ref('email_alias_conversion') }} alias on nullif(lower(trim(raw_obt_searches.requester_email)), '') = alias.alias_email

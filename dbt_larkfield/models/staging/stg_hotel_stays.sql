@@ -1,6 +1,6 @@
 select
     stay_id,
-    booking_id,
+    nullif(trim(booking_id), '') as booking_id,
     traveler_name,
     hotel_name,
     hotel_city,

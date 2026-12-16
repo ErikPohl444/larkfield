@@ -3,8 +3,8 @@
   create view "larkfield_dev_larkfield"."main"."stg_flight_segments__dbt_tmp" as (
     select
     segment_id,
-    booking_id,
-    record_locator,
+    nullif(trim(booking_id), '') as booking_id,
+    nullif(trim(record_locator), '') as record_locator,
     traveler_name,
     try_cast(depart_date as date) as depart_date,
     depart_time,

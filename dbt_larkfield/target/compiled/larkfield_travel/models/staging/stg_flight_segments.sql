@@ -1,7 +1,7 @@
 select
     segment_id,
-    booking_id,
-    record_locator,
+    nullif(trim(booking_id), '') as booking_id,
+    nullif(trim(record_locator), '') as record_locator,
     traveler_name,
     try_cast(depart_date as date) as depart_date,
     depart_time,

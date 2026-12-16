@@ -4,16 +4,16 @@
     select
     booking_id,
     traveler_name,
-    lower(trim(traveler_email)) as raw_traveler_email,
-    coalesce(alias.canonical_email, lower(trim(traveler_email))) as traveler_email,
-    traveler_employee_id,
+    nullif(lower(trim(traveler_email)), '') as raw_traveler_email,
+    coalesce(alias.canonical_email, nullif(lower(trim(traveler_email)), '')) as traveler_email,
+    nullif(trim(traveler_employee_id), '') as traveler_employee_id,
     try_cast(booking_date as date) as booking_date,
     try_cast(trip_start_date as date) as trip_start_date,
     try_cast(trip_end_date as date) as trip_end_date,
     origin_airport,
     destination_airport,
     destination_city,
-    record_locator,
+    nullif(trim(record_locator), '') as record_locator,
     source_channel,
     booking_status,
     itinerary_type,
@@ -28,5 +28,5 @@
     source_row_number,
     env
 from "larkfield_dev_larkfield"."main"."raw_tmc_bookings"
-left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on lower(trim(raw_tmc_bookings.traveler_email)) = alias.alias_email
+left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on nullif(lower(trim(raw_tmc_bookings.traveler_email)), '') = alias.alias_email
   );

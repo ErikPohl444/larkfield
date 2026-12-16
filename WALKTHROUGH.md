@@ -1,6 +1,6 @@
 # Codebase Walkthrough (`WALKTHROUGH.md`)
 
-This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, financial source-of-truth spend reconciliation hierarchy, global customer metadata registry, multi-tenant inbound design, environment wiring, and instructions for execution.
+This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, hierarchical entity resolution, financial spend source-of-truth reconciliation, global customer metadata registry, multi-tenant inbound design, environment wiring, and instructions for execution.
 
 ---
 
@@ -28,8 +28,8 @@ larkfield/
 │   ├── seeds/
 │   │   └── email_alias_conversion.csv # Standard seed conversion table for email aliases
 │   ├── models/
-│   │   ├── staging/              # Cleaned and typed source views
-│   │   ├── intermediate/         # Entity resolution, trip grouping, and emissions calculation
+│   │   ├── staging/              # Cleaned and typed source views (with NULLIF empty string sanitization)
+│   │   ├── intermediate/         # Hierarchical entity resolution, trip grouping, and emissions calculation
 │   │   └── marts/                # Final deliverables (linked records, summary, review items, exceptions)
 └── run_pipeline.py               # Thin Python orchestrator CLI with multi-tenant and multi-env support
 ```
@@ -47,11 +47,11 @@ larkfield/
 - **`dbt_larkfield/seeds/email_alias_conversion.csv`:** Standard conversion table mapping legacy or abbreviated email aliases (e.g., `ana.munoz@old-larkfield.com`, `ananya.i@larkfieldbio.com`) to canonical `work_email` records without hardcoding.
 
 ### C. Staging Layer (`dbt_larkfield/models/staging/`)
-- **What it does:** Cleans, casts, and normalizes raw tables into typed views, attaching `customer_id`, traceability, and environment metadata.
+- **What it does:** Cleans, casts, and normalizes raw tables into typed views, explicitly sanitizing empty strings to `NULL` (`NULLIF(trim(col), '')`) and attaching `customer_id`, traceability, and environment metadata.
 - **Key Files:** `stg_hr_employees.sql`, `stg_tmc_bookings.sql`, `stg_obt_searches.sql`, `stg_flight_segments.sql`, `stg_hotel_stays.sql`, `stg_card_transactions.sql`, `stg_expense_reports.sql`, `stg_airports.sql`, `stg_emission_factors.sql`, `stg_hotel_rate_caps.sql`, `stg_travel_policy_rules.sql`, and `schema.yml`.
 
 ### D. Intermediate & Marts Layer (`dbt_larkfield/models/intermediate/` & `marts/`)
-- **What it does:** Handles entity resolution across employee rosters, groups transactional records into logical trips, computes emissions, and enforces a strict **Financial Source-of-Truth Hierarchy** (prioritizing approved expense claims and corporate card charges over itemized flight/hotel records to eliminate package double-counting).
+- **What it does:** Implements **Hierarchical Entity Resolution** (downstream flight segments and hotel stays inherit employee IDs and trip context directly from parent TMC bookings via `record_locator` or `booking_id`), computes emissions, and enforces a strict **Financial Source-of-Truth Hierarchy** (prioritizing approved expense claims and corporate card charges over itemized flight/hotel records to eliminate package double-counting).
 - **Key Files:** `int_trip_grouping.sql`, `int_emissions_calculation.sql`, `fct_trip_summary.sql`, `fct_linked_records.sql`, `fct_review_items.sql`, `fct_exceptions.sql`.
 
 ---

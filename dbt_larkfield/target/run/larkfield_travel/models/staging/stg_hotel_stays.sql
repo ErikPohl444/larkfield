@@ -3,7 +3,7 @@
   create view "larkfield_dev_larkfield"."main"."stg_hotel_stays__dbt_tmp" as (
     select
     stay_id,
-    booking_id,
+    nullif(trim(booking_id), '') as booking_id,
     traveler_name,
     hotel_name,
     hotel_city,
