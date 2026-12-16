@@ -1,6 +1,6 @@
 # Codebase Walkthrough (`WALKTHROUGH.md`)
 
-This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, multi-customer tenant design, environment wiring, and instructions for execution.
+This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, global customer metadata registry, multi-tenant inbound design, environment wiring, and instructions for execution.
 
 ---
 
@@ -8,6 +8,8 @@ This document provides a comprehensive walkthrough of every component in the `la
 
 ```text
 larkfield/
+├── metadata/                     # Global metadata catalog
+│   └── customers.csv             # Global customer tenant configuration registry
 ├── inbound/                      # Multi-customer tenant inbound subfolders
 │   └── larkfield/                # Larkfield Bio raw CSV extracts (6 systems + reference tables)
 ├── results/                      # Final case study deliverables and guides
@@ -24,13 +26,12 @@ larkfield/
 │   ├── dbt_project.yml
 │   ├── profiles.yml              # Three-environment DuckDB targets (dev, stage, prod)
 │   ├── seeds/
-│   │   ├── customers.csv         # Customer tenant configuration seed
 │   │   └── email_alias_conversion.csv # Standard seed conversion table for email aliases
 │   ├── models/
 │   │   ├── staging/              # Cleaned and typed source views
 │   │   ├── intermediate/         # Entity resolution, trip grouping, and emissions calculation
-│   │   └── marts/                # Final deliverables (linked records, trip summary, review items, exceptions)
-└── run_pipeline.py               # Thin Python orchestrator script with multi-tenant and multi-env support
+│   │   └── marts/                # Final deliverables (linked records, summary, review items, exceptions)
+└── run_pipeline.py               # Thin Python orchestrator CLI with multi-tenant and multi-env support
 ```
 
 ---
@@ -38,12 +39,12 @@ larkfield/
 ## 2. Component Reference
 
 ### A. Orchestration & Runner (`run_pipeline.py`)
-- **What it does:** Acts as the thin Python orchestrator supporting multi-tenant customer separation (`--customer larkfield`) and environment targets (`--env dev|stage|prod`). It reads from `inbound/{customer}/`, computes SHA256 hashes, ingests raw tables with tenant and environment traceability (`customer_id`, `load_run_id`, `loaded_at`, `source_file`, `source_row_number`, `file_sha256`, `env`), executes `dbt seed`, `dbt run`, and `dbt test`, exports query results to `results/`, and generates executive summaries and documentation.
-- **How it does it:** Uses standard library `duckdb`, `subprocess`, `hashlib`, and `csv`.
+- **What it does:** Acts as the thin Python orchestrator supporting multi-tenant customer separation (`--customer larkfield`), global metadata syncing from `metadata/customers.csv` to dbt seeds, and environment targets (`--env dev|stage|prod`). It reads from `inbound/{customer}/`, computes SHA256 hashes, ingests raw tables with tenant and environment traceability (`customer_id`, `load_run_id`, `loaded_at`, `source_file`, `source_row_number`, `file_sha256`, `env`), executes `dbt seed`, `dbt run`, and `dbt test`, exports query results to `results/`, and generates executive summaries and documentation.
+- **How it does it:** Uses standard library `duckdb`, `subprocess`, `hashlib`, `shutil`, and `csv`.
 
-### B. Customer & Alias Seeds (`dbt_larkfield/seeds/`)
-- **`customers.csv`:** Defines multi-tenant customer metadata (`customer_id`, `customer_name`, `home_currency`, `default_policy_set`, `status`).
-- **`email_alias_conversion.csv`:** Standard conversion table mapping legacy or abbreviated email aliases (e.g., `ana.munoz@old-larkfield.com`, `ananya.i@larkfieldbio.com`) to canonical `work_email` records without hardcoding.
+### B. Global Metadata & Seeds (`metadata/` & `dbt_larkfield/seeds/`)
+- **`metadata/customers.csv`:** Global customer tenant configuration registry (`customer_id`, `customer_name`, `home_currency`, `default_policy_set`, `status`) synced into dbt seeds at runtime.
+- **`dbt_larkfield/seeds/email_alias_conversion.csv`:** Standard conversion table mapping legacy or abbreviated email aliases (e.g., `ana.munoz@old-larkfield.com`, `ananya.i@larkfieldbio.com`) to canonical `work_email` records without hardcoding.
 
 ### C. Staging Layer (`dbt_larkfield/models/staging/`)
 - **What it does:** Cleans, casts, and normalizes raw tables into typed views, attaching `customer_id`, traceability, and environment metadata.

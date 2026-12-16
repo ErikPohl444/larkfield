@@ -14,9 +14,10 @@ python run_pipeline.py --customer larkfield --env prod
 ```
 
 This single orchestrator command:
-1. Ingests all 11 raw CSVs from `inbound/{customer}/` with payload SHA256 hashing and tenant traceability.
-2. Runs `dbt seed`, `dbt run`, and `dbt test` against the environment and tenant-specific DuckDB database (`larkfield_{env}_{customer}.duckdb`).
-3. Exports validated mart outputs and exception logs directly to `results/`.
+1. Syncs global customer metadata from `metadata/customers.csv`.
+2. Ingests all 11 raw CSVs from `inbound/{customer}/` with payload SHA256 hashing and tenant traceability.
+3. Runs `dbt seed`, `dbt run`, and `dbt test` against the environment and tenant-specific DuckDB database (`larkfield_{env}_{customer}.duckdb`).
+4. Exports validated mart outputs and exception logs directly to `results/`.
 
 ---
 

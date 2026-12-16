@@ -1,9 +1,7 @@
 
     
     
-    
-    create table "larkfield_dev_larkfield"."main"."email_alias_conversion" ("alias_email" text,"alias_domain" text,"canonical_email" text,"canonical_domain" text,"alias_type" text,"source_system" text,"effective_from" date,"notes" text)
-  ;
+    truncate table "larkfield_dev_larkfield"."main"."email_alias_conversion";
     -- dbt seed --
     
           COPY "larkfield_dev_larkfield"."main"."email_alias_conversion" FROM '/Users/erikpohl/repos/larkfield/dbt_larkfield/seeds/email_alias_conversion.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')

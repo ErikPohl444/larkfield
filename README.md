@@ -4,7 +4,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
 
 ## Architecture & Stack
 
-- **Orchestration:** Python (`run_pipeline.py`) with multi-customer support (`inbound/{customer}/`) and 3-environment support (`dev`, `stage`, `prod`).
+- **Orchestration:** Python (`run_pipeline.py`) with global customer metadata registry (`metadata/customers.csv`), multi-customer subfolders (`inbound/{customer}/`), and 3-environment support (`dev`, `stage`, `prod`).
 - **Transformation & Modeling:** `dbt` (Data Build Tool) with `dbt-duckdb`
 - **Database:** Local embedded DuckDB (`larkfield_{env}_{customer}.duckdb`)
 - **Data Quality:** Built-in `dbt` schema tests (`unique`, `not_null`, `relationships`) and exception logging (`exceptions.csv`).
@@ -21,7 +21,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
    python run_pipeline.py --customer larkfield --env prod
    ```
 
-This command ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
+This command syncs global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
 
 ## Deliverables in `results/`
 
