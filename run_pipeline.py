@@ -154,7 +154,7 @@ def main():
     print(res_test.stdout)
     if res_test.returncode != 0:
         print(res_test.stderr)
-        print("Warning: some dbt tests failed, proceeding to export deliverables...")
+        raise RuntimeError("dbt test failed: Pipeline stopped due to data quality test failures.")
 
     # 3. Export Marts to Results CSVs using standard python csv
     conn = duckdb.connect(db_path)
@@ -253,7 +253,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
 - **Orchestration:** Python (`run_pipeline.py`) with global customer metadata registry (`metadata/customers.csv`), multi-customer subfolders (`inbound/{customer}/`), and 3-environment support (`dev`, `stage`, `prod`).
 - **Transformation & Modeling:** `dbt` (Data Build Tool) with `dbt-duckdb`
 - **Database:** Local embedded DuckDB (`larkfield_{env}_{customer}.duckdb`)
-- **Data Quality:** Built-in `dbt` schema tests (`unique`, `not_null`, `relationships`) and exception logging (`exceptions.csv`).
+- **Data Quality:** Built-in `dbt` schema tests (`unique`, `not_null`, `relationships`) and strict fail-fast execution (`exceptions.csv`).
 
 ## How to Run
 
@@ -267,7 +267,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
    python run_pipeline.py --customer larkfield --env prod
    ```
 
-This command ingests global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
+This command ingests global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests (failing loudly on assertion failures), and exports all required deliverables directly into `results/`.
 
 ## Deliverables in `results/`
 

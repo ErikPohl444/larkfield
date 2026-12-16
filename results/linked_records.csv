@@ -87,8 +87,8 @@ expense_reports,X3040,E1018,NO_TRIP,0.60,Heuristic date and city match
 expense_reports,X3041,E1018,NO_TRIP,0.60,Heuristic date and city match
 expense_reports,X3042,E1015,TRP-016,0.95,Inherited employee and trip via trip_reference
 expense_reports,X3043,E1005,NO_TRIP,0.60,Heuristic date and city match
-flight_segments,F1001,UNKNOWN,TRP-001,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1002,UNKNOWN,TRP-001,0.90,Inherited employee from parent TMC booking via record_locator
+flight_segments,F1001,E1001,TRP-001,0.90,Inherited employee from parent TMC booking via record_locator
+flight_segments,F1002,E1001,TRP-001,0.90,Inherited employee from parent TMC booking via record_locator
 flight_segments,F1003,E1002,TRP-002,0.90,Inherited employee from parent TMC booking via record_locator
 flight_segments,F1004,E1002,TRP-002,0.90,Inherited employee from parent TMC booking via record_locator
 flight_segments,F1005,E1003,TRP-003,0.90,Inherited employee from parent TMC booking via record_locator
@@ -120,7 +120,7 @@ flight_segments,F1030,E1015,TRP-012,0.90,Inherited employee from parent TMC book
 flight_segments,F1031,E1015,TRP-012,0.90,Inherited employee from parent TMC booking via record_locator
 flight_segments,F1032,E1021,TRP-013,0.90,Inherited employee from parent TMC booking via record_locator
 flight_segments,F1033,E1021,TRP-013,0.90,Inherited employee from parent TMC booking via record_locator
-hotel_stays,H1001,UNKNOWN,TRP-001,0.95,Inherited employee and trip from TMC booking ID
+hotel_stays,H1001,E1001,TRP-001,0.95,Inherited employee and trip from TMC booking ID
 hotel_stays,H1002,E1002,TRP-002,0.95,Inherited employee and trip from TMC booking ID
 hotel_stays,H1003,E1003,TRP-003,0.95,Inherited employee and trip from TMC booking ID
 hotel_stays,H1004,E1004,TRP-004,0.95,Inherited employee and trip from TMC booking ID
@@ -159,7 +159,7 @@ obt_searches,S4018,E1005,NO_TRIP,0.90,OBT search intent record (Abandoned)
 obt_searches,S4019,E1016,NO_TRIP,0.90,OBT search intent record (Abandoned)
 obt_searches,S4020,E1019,NO_TRIP,0.90,OBT search intent record (Abandoned)
 obt_searches,S4021,E1011,NO_TRIP,0.90,OBT search intent record (Abandoned)
-tmc_bookings,B1001,UNKNOWN,TRP-001,0.60,"Unresolved employee ID, matched via name/email fallback"
+tmc_bookings,B1001,E1001,TRP-001,0.90,Matched via traveler email
 tmc_bookings,B1002,E1002,TRP-002,1.00,Matched via traveler_employee_id
 tmc_bookings,B1003,E1003,TRP-003,1.00,Matched via traveler_employee_id
 tmc_bookings,B1004,E1004,TRP-004,1.00,Matched via traveler_employee_id
