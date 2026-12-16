@@ -1,0 +1,6 @@
+venv/
+*.duckdb
+dbt_larkfield/target/
+dbt_larkfield/logs/
+dbt_larkfield/seeds/customers.csv
+.DS_Store
