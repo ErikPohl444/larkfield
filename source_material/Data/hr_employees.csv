@@ -1,0 +1,25 @@
+employee_id,legal_name,preferred_name,work_email,department,cost_center,manager_id,office_city,country,employment_status,start_date,end_date,title
+E1001,Hana Brooks,Hana,hana.brooks@larkfieldbio.com,Sales,CC-410 Revenue,E1017,London,GB,Active,2022-04-18,,Enterprise Account Executive
+E1002,Ravi Mehta,Ravi,r.mehta@larkfieldbio.com,Product,CC-220 Product,E1021,New York,US,Active,2021-09-07,,Senior Product Manager
+E1003,Elena Bianchi,Elena,elena.bianchi@larkfieldbio.com,Customer Success,CC-510 Customer,E1009,Amsterdam,NL,Active,2020-06-15,,Customer Success Lead
+E1004,Lucas Romero,Lucas,lucas.romero@larkfieldbio.com,Sales,CC-410 Revenue,E1017,San Francisco,US,Active,2019-11-04,,Regional Sales Director
+E1005,Fiona Hart,Fiona,fiona.hart@larkfieldbio.com,Finance,CC-120 Finance,E1018,London,GB,Active,2023-01-23,,FP&A Manager
+E1006,Ananya Iyer,Ananya,ananya.iyer@larkfieldbio.com,Engineering,CC-310 Engineering,E1020,Bengaluru,IN,Active,2021-03-08,,ML Platform Engineer
+E1007,Thomas Park,Tom,tpark@larkfieldbio.com,Marketing,CC-430 Growth,E1017,Seattle,US,Active,2022-10-31,,Growth Marketing Manager
+E1008,Katherine Doyle,Kate,katherine.doyle@larkfieldbio.com,Legal,CC-140 Legal,E1018,Chicago,US,Inactive,2018-05-21,2025-04-01,Commercial Counsel
+E1009,Darius Bennett,Darius,darius.bennett@larkfieldbio.com,Customer Success,CC-510 Customer,E1017,Atlanta,US,Active,2020-02-10,,"Director, Customer Success"
+E1010,Noor Rahman,Noor,noor.rahman@larkfieldbio.com,Partnerships,CC-460 Partnerships,E1017,Dubai,AE,Active,2021-08-16,,Partner Lead
+E1011,Owen Zhang,Owen,owen.zhang@larkfieldbio.com,Operations,CC-160 Ops,E1018,San Francisco,US,Active,2024-02-05,,Travel Operations Analyst
+E1012,Sarah Collins,Sarah,sarah.collins@larkfieldbio.com,People,CC-130 People,E1018,Boston,US,Active,2022-07-11,,People Programs Lead
+E1013,Ana Muñoz,Ana,ana.munoz@larkfieldbio.com,Sales,CC-410 Revenue,E1017,Madrid,ES,Active,2023-06-12,,Account Executive
+E1014,Benjamin Adeyemi,Ben,ben.adeyemi@larkfieldbio.com,Engineering,CC-310 Engineering,E1020,London,GB,Active,2020-09-28,,Engineering Manager
+E1015,Claire Wong,Claire,claire.wong@larkfieldbio.com,Executive,CC-100 Executive,,Los Angeles,US,Active,2017-03-13,,Chief Operating Officer
+E1016,Leo Tran,Leo,leo.tran@larkfieldbio.com,Marketing,CC-430 Growth,E1007,Austin,US,Active,2024-09-09,,Marketing Associate
+E1017,Helen Ward,Helen,helen.ward@larkfieldbio.com,Sales,CC-410 Revenue,,London,GB,Active,2016-01-11,,VP Sales
+E1018,Omar Saleh,Omar,o.saleh@larkfieldbio.com,Finance,CC-120 Finance,,Paris,FR,Active,2019-06-03,,Controller
+E1019,Amélie Laurent,Amélie,amelie.laurent@larkfieldbio.com,Sales,CC-410 Revenue,E1017,Paris,FR,Active,2023-11-20,,Account Manager
+E1020,Diego Herrera,Diego,diego.herrera@larkfieldbio.com,Engineering,CC-310 Engineering,,Mexico City,MX,Active,2020-01-27,,VP Engineering
+E1021,Wei Lim,Wei,wei.lim@larkfieldbio.com,Product,CC-220 Product,,Singapore,SG,Active,2018-04-09,,VP Product
+E1022,Chris Walsh,Chris,cwalsh@larkfieldbio.com,Support,CC-520 Support,E1009,Denver,US,Active,2024-03-18,,Support Enablement Specialist
+E1023,Kris Welsh,Kris,kris.welsh@larkfieldbio.com,Support,CC-520 Support,E1009,Dallas,US,Active,2024-04-01,,Support Enablement Specialist
+E1024,Yasmin Farouk,Yasmin,yasmin.farouk@larkfieldbio.com,Product,CC-220 Product,E1021,Cairo,EG,Active,2023-12-04,,Product Designer

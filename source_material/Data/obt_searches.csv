@@ -1,0 +1,22 @@
+search_id,search_timestamp,requester_name,requester_email,origin_airport,destination_airport,depart_date,return_date,lowest_airfare_usd,selected_airfare_usd,selected_hotel_rate_usd,policy_status,result_count,action,booking_reference
+S4001,2025-02-04 13:48,Hana Brooks,hana.brooks@larkfieldbio.com,LHR,SFO,2025-03-03,2025-03-08,790,875,285,In policy,42,Booked,H8M2KQ
+S4002,2025-02-17 13:48,Ravi Mehta,r.mehta@larkfieldbio.com,JFK,AUS,2025-03-10,2025-03-13,498,735,280,In policy,31,Booked,AUS4QP
+S4003,2025-03-08 09:12,Elena Bianchi,elena.bianchi@larkfieldbio.com,AMS,BER,2025-03-15,2025-03-17,295,330,225,In policy,19,Agent booked,BER8CT
+S4004,2025-03-06 09:12,Lucas Romero,lucas.romero@larkfieldbio.com,SFO,JFK,2025-03-20,2025-03-24,820,900,330,In policy,36,Booked,NYC2HX
+S4005,2025-03-26 13:48,Ananya Iyer,ananya.iyer@larkfieldbio.com,BLR,LHR,2025-04-02,2025-04-07,1320,1410,210,In policy,28,Agent booked,LON7ML
+S4006,2025-03-14 13:48,Thomas Park,tpark@larkfieldbio.com,SEA,LAS,2025-04-10,2025-04-13,405,565,489,Exception,18,Booked,LAS9GO
+S4007,2025-04-08 13:48,Katherine Doyle,katherine.doyle@larkfieldbio.com,ORD,LHR,2025-04-18,2025-04-22,1050,1190,355,In policy,22,Agent booked,LON3LM
+S4008,2025-04-18 09:12,Darius Bennett,darius.bennett@larkfieldbio.com,ATL,MIA,2025-04-25,2025-04-30,520,620,280,In policy,25,Booked,MIA5CS
+S4009,2025-04-25 09:12,Noor Rahman,noor.rahman@larkfieldbio.com,DXB,SIN,2025-05-05,2025-05-09,1650,1780,310,In policy,24,Agent booked,SIN1PK
+S4010,2025-05-02 13:48,Sarah Collins,sarah.collins@larkfieldbio.com,BOS,DEN,2025-05-12,2025-05-15,390,420,205,In policy,17,Abandoned,
+S4011,2025-05-09 13:48,Ana Munoz,ana.munoz@larkfieldbio.com,MAD,LIS,2025-05-19,2025-05-21,210,240,180,In policy,20,Booked,LIS6AE
+S4012,2025-04-29 13:48,Ben Adeyemi,ben.adeyemi@larkfieldbio.com,LHR,MUC,2025-05-26,2025-05-29,390,420,210,In policy,26,Agent booked,MUC5SO
+S4013,2025-05-20 09:12,Claire Wong,claire.wong@larkfieldbio.com,LAX,HND,2025-06-03,2025-06-09,1880,1920,365,In policy,16,Rebooked,JPN7GL
+S4014,2025-05-21 17:31,Wei Lim,wei.lim@larkfieldbio.com,SIN,SYD,2025-06-11,2025-06-15,980,980,295,In policy,21,Held,SYD2MT
+S4015,2025-06-07 13:48,Chris Walsh,cwalsh@larkfieldbio.com,DEN,DFW,2025-06-17,2025-06-19,350,350,210,In policy,19,Booked,DAL4JS
+S4016,2025-05-21 17:31,Kris Welsh,kris.welsh@larkfieldbio.com,DAL,DEN,2025-06-17,2025-06-19,315,315,198,In policy,19,Booked,DEN4JY
+S4017,2025-06-13 13:48,Omar Saleh,o.saleh@larkfieldbio.com,CDG,LHR,2025-06-23,2025-06-25,275,0,315,In policy,12,Abandoned,
+S4018,2025-03-20 13:48,Fiona Hart,fiona.hart@larkfieldbio.com,LHR,CDG,2025-03-27,2025-03-28,180,0,260,In policy,34,Abandoned,
+S4019,2025-04-03 17:31,Leo Tran,leo.tran@larkfieldbio.com,AUS,LAS,2025-04-10,2025-04-13,275,0,240,In policy,22,Abandoned,
+S4020,2025-05-01 17:31,Amelie Laurent,amelie.laurent@larkfieldbio.com,CDG,LHR,2025-05-28,2025-05-30,210,0,300,In policy,27,Abandoned,
+S4021,2025-02-19 09:12,Owen Zhang,owen.zhang@larkfieldbio.com,SFO,LAX,2025-03-12,2025-03-13,120,0,190,In policy,9,Abandoned,

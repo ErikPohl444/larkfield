@@ -1,0 +1,24 @@
+activity,category,cabin,unit,kgco2e_per_unit,notes
+flight,short_haul,Economy,passenger_km,0.151,Segment distance under 3700 km
+flight,short_haul,Premium Economy,passenger_km,0.151,Short haul premium economy uses the economy factor
+flight,short_haul,Business,passenger_km,0.227,
+flight,short_haul,First,passenger_km,0.227,Short haul first uses the business factor
+flight,long_haul,Economy,passenger_km,0.148,Segment distance 3700 km or more
+flight,long_haul,Premium Economy,passenger_km,0.237,
+flight,long_haul,Business,passenger_km,0.429,
+flight,long_haul,First,passenger_km,0.592,
+rail,any,,passenger_km,0.035,
+hotel,US,,room_night,16.1,
+hotel,GB,,room_night,10.4,
+hotel,DE,,room_night,13.2,
+hotel,NL,,room_night,11.0,
+hotel,FR,,room_night,6.5,
+hotel,ES,,room_night,9.5,
+hotel,PT,,room_night,7.8,
+hotel,AE,,room_night,40.0,
+hotel,IN,,room_night,30.0,
+hotel,SG,,room_night,25.0,
+hotel,TH,,room_night,30.0,
+hotel,JP,,room_night,21.0,
+hotel,AU,,room_night,30.0,
+hotel,default,,room_night,20.0,Use for any country not listed

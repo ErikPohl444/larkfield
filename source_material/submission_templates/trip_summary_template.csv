@@ -1,0 +1,1 @@
+trip_id,employee_id,traveler_name,start_date,end_date,origin,destination,spend_usd,flight_kgco2e,hotel_kgco2e,rail_kgco2e,total_kgco2e,notes
