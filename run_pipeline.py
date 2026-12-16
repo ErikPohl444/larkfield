@@ -2,7 +2,6 @@ import os
 import sys
 import glob
 import csv
-import shutil
 import hashlib
 import datetime
 import subprocess
@@ -37,13 +36,6 @@ def main():
     if not os.path.exists(inbound_customer_dir):
         raise FileNotFoundError(f"Inbound directory for customer '{customer_id}' not found at: {inbound_customer_dir}")
 
-    # Ensure global customer metadata is synced to dbt seeds
-    global_customer_csv = os.path.join(METADATA_DIR, "customers.csv")
-    dbt_seed_customer_csv = os.path.join(DBT_DIR, "seeds", "customers.csv")
-    if os.path.exists(global_customer_csv):
-        os.makedirs(os.path.dirname(dbt_seed_customer_csv), exist_ok=True)
-        shutil.copy(global_customer_csv, dbt_seed_customer_csv)
-
     db_path = os.path.join(ROOT_DIR, f"larkfield_{env}_{customer_id}.duckdb")
     os.environ["DB_PATH"] = db_path
 
@@ -54,10 +46,14 @@ def main():
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
     
-    # 1. Ingest CSVs from inbound/{customer}/ into DuckDB Raw tables with traceability, normalized headers, customer_id, and env metadata
+    # 1. Ingest global metadata and inbound CSVs into DuckDB Raw tables with traceability and metadata
     conn = duckdb.connect(db_path)
     
-    csv_mapping = {
+    global_csv_mapping = {
+        os.path.join(METADATA_DIR, "customers.csv"): "raw_customers"
+    }
+
+    inbound_csv_mapping = {
         "hr_employees.csv": "raw_hr_employees",
         "tmc_bookings.csv": "raw_tmc_bookings",
         "obt_searches.csv": "raw_obt_searches",
@@ -71,7 +67,34 @@ def main():
         "travel_policy_rules.csv": "raw_travel_policy_rules"
     }
 
-    for fname, table_name in csv_mapping.items():
+    # Ingest global metadata (6 metadata columns: load_run_id, loaded_at, source_file, source_row_number, file_sha256, env)
+    for fpath, table_name in global_csv_mapping.items():
+        if os.path.exists(fpath):
+            file_sha = compute_sha256(fpath)
+            fname = os.path.basename(fpath)
+            print(f"Ingesting metadata {fname} -> {table_name} (SHA256: {file_sha[:12]}...)")
+            with open(fpath, "r", encoding="utf-8", newline="", errors="replace") as f:
+                reader = csv.reader(f)
+                header = next(reader)
+                rows = list(reader)
+            normalized_header = [normalize_col_name(h) for h in header]
+            conn.execute(f"drop table if exists {table_name}")
+            quoted_header = [f'"{h}" varchar' for h in normalized_header]
+            cols_sql = ", ".join(quoted_header)
+            conn.execute(f"create table {table_name} ({cols_sql}, load_run_id varchar, loaded_at timestamp, source_file varchar, source_row_number integer, file_sha256 varchar, env varchar)")
+            row_num = 1
+            for row in rows:
+                row_num += 1
+                while len(row) < len(normalized_header):
+                    row.append("")
+                row = row[:len(normalized_header)]
+                placeholders = ", ".join(["?" for _ in row])
+                meta_placeholders = ", ".join(["?" for _ in range(6)])
+                vals = row + [run_id, loaded_at, fname, row_num, file_sha, env]
+                conn.execute(f"insert into {table_name} values ({placeholders}, {meta_placeholders})", vals)
+
+    # Ingest customer inbound files (7 metadata columns: customer_id, load_run_id, loaded_at, source_file, source_row_number, file_sha256, env)
+    for fname, table_name in inbound_csv_mapping.items():
         fpath = os.path.join(inbound_customer_dir, fname)
         if not os.path.exists(fpath):
             raise FileNotFoundError(f"Missing inbound file for customer '{customer_id}': {fpath}")
@@ -79,7 +102,7 @@ def main():
         file_sha = compute_sha256(fpath)
         print(f"Ingesting {fname} -> {table_name} [customer: {customer_id}, env: {env}] (SHA256: {file_sha[:12]}...)")
         
-        with open(fpath, "r", encoding="utf-8", errors="replace") as f:
+        with open(fpath, "r", encoding="utf-8", newline="", errors="replace") as f:
             reader = csv.reader(f)
             header = next(reader)
             rows = list(reader)
@@ -95,14 +118,14 @@ def main():
         row_num = 1
         for row in rows:
             row_num += 1
-            if len(row) < len(header):
-                row += [""] * (len(header) - len(row))
-            elif len(row) > len(header):
-                row = row[:len(header)]
+            while len(row) < len(normalized_header):
+                row.append("")
+            row = row[:len(normalized_header)]
                 
             placeholders = ", ".join(["?" for _ in row])
+            meta_placeholders = ", ".join(["?" for _ in range(7)])
             vals = row + [customer_id, run_id, loaded_at, fname, row_num, file_sha, env]
-            conn.execute(f"insert into {table_name} values ({placeholders}, ?, ?, ?, ?, ?, ?, ?)", vals)
+            conn.execute(f"insert into {table_name} values ({placeholders}, {meta_placeholders})", vals)
 
     conn.close()
     print("Raw ingestion complete.")
@@ -236,7 +259,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
    python run_pipeline.py --customer larkfield --env prod
    ```
 
-This command syncs global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
+This command ingests global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
 
 ## Deliverables in `results/`
 

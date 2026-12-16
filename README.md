@@ -21,7 +21,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
    python run_pipeline.py --customer larkfield --env prod
    ```
 
-This command syncs global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
+This command ingests global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
 
 ## Deliverables in `results/`
 

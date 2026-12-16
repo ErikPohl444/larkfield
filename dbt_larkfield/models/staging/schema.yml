@@ -4,6 +4,7 @@ sources:
   - name: larkfield_raw
     schema: main
     tables:
+      - name: raw_customers
       - name: raw_hr_employees
       - name: raw_tmc_bookings
       - name: raw_obt_searches

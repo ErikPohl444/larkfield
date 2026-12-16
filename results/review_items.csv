@@ -2,9 +2,9 @@ rank,category,severity,related_record_ids,summary,recommended_action,confidence
 1,Hotel Rate Cap,High,hotel_stays:H1006,Hotel Cosmopolitan Las Vegas in Las Vegas charged nightly rate $489.00 exceeding city cap $275.00,Finance should review rate cap exception and require pre-approval.,0.95
 2,Hotel Rate Cap,High,hotel_stays:H1007,Hotel London Bridge Hotel in London charged nightly rate $355.00 exceeding city cap $350.00,Finance should review rate cap exception and require pre-approval.,0.95
 3,Eligibility & Status,High,tmc_bookings:B1007,Traveler Katherine Doyle traveled during inactive status (employment end date: 2025-04-01).,HR and Security should review post-termination travel authorization.,0.90
-4,Expense Compliance,Medium,expense_reports:X3025,"Expense entry X3025 (Airfare, $420.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
-5,Expense Compliance,Medium,expense_reports:X3026,"Expense entry X3026 (Lodging, $702.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
-6,Expense Compliance,Medium,expense_reports:X3039,"Expense entry X3039 (Rail, $175.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
-7,Expense Compliance,Medium,expense_reports:X3040,"Expense entry X3040 (Lodging, $716.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
-8,Expense Compliance,Medium,expense_reports:X3041,"Expense entry X3041 (Meals, $32.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
-9,Expense Compliance,Medium,expense_reports:X3043,"Expense entry X3043 (Software, $89.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
+4,Expense Compliance,Medium,expense_reports:X3043,"Expense entry X3043 (Software, $89.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
+5,Expense Compliance,Medium,expense_reports:X3039,"Expense entry X3039 (Rail, $175.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
+6,Expense Compliance,Medium,expense_reports:X3040,"Expense entry X3040 (Lodging, $716.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
+7,Expense Compliance,Medium,expense_reports:X3041,"Expense entry X3041 (Meals, $32.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
+8,Expense Compliance,Medium,expense_reports:X3025,"Expense entry X3025 (Airfare, $420.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
+9,Expense Compliance,Medium,expense_reports:X3026,"Expense entry X3026 (Lodging, $702.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85

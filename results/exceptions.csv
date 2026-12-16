@@ -1,9 +1,9 @@
 source_file,row_number,record_id,exception_type,rejection_reason,customer_id,run_id,loaded_at,env
-flight_segments.csv,1,F1001,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
-flight_segments.csv,2,F1002,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
-flight_segments.csv,3,F1027,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
-flight_segments.csv,4,F1028,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
-tmc_bookings.csv,1,B1001,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
-tmc_bookings.csv,2,B1018,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
-hotel_stays.csv,1,H1001,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
-hotel_stays.csv,2,H1018,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-222110,2026-12-16 22:21:10.465639,dev
+flight_segments.csv,1,F1001,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
+flight_segments.csv,2,F1002,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
+flight_segments.csv,3,F1027,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
+flight_segments.csv,4,F1028,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
+tmc_bookings.csv,1,B1001,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
+tmc_bookings.csv,2,B1018,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
+hotel_stays.csv,1,H1001,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
+hotel_stays.csv,2,H1018,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,larkfield,RUN-larkfield-dev-20261216-224004,2026-12-16 22:40:04.600260,dev
