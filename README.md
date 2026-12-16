@@ -29,6 +29,6 @@ This command ingests global customer metadata from `metadata/customers.csv`, ing
 - `trip_summary.csv`: Trip-level spend and carbon emissions (`flight_kgco2e`, `hotel_kgco2e`, `rail_kgco2e`, `total_kgco2e`).
 - `review_items.csv`: Ranked finance review items and policy violations.
 - `exceptions.csv`: Row-level exception and rejection tracking log (including `customer_id` and `env`).
-- `finance_note.md`: Plain-English memo to Controller Omar Saleh.
+- `finance_note.md`: Plain-English memo to Controller Omar Saleh (dynamically generated from mart queries).
 - `HOW_TO_TEST.md`: Human review and sanity-check playbook.
 - `WALKTHROUGH.md`: Complete codebase walkthrough.

@@ -11,20 +11,34 @@
 
 As Larkfield Bio prepares for go-live following our agreement with Clarasight, establishing trusted financial and environmental baselines is paramount. We have successfully ingested, cleansed, and reconciled extracts from all six operational systems (TMC bookings, online booking tool searches, corporate card feeds, expense reports, HR roster, and flight/hotel feeds) into a unified pipeline.
 
-For the audit period (March through June 2025), Larkfield incurred **$56,026.00** in travel spend across **16** business trips, generating **21,979.11 kg CO2e** in total carbon emissions.
+For the audit period (March through June 2025), Larkfield incurred **$56,026.00** in travel spend across **16** business trips, generating **21,979.11 kg CO2e** in total carbon emissions (Flights: 19,733.91 kg, Hotels: 2,245.20 kg, Rail: 0.00 kg).
 
 ---
 
 ## Key Findings & Recommendations
 
 ### 1. Spend and Emissions Reconciliation
-- **Spend:** Reconciled across TMC official bookings, corporate card charges, and expense reimbursements. We applied a source-of-truth hierarchy to prevent double-counting of `Flight+hotel` package bookings versus itemized component charges.
-- **Emissions:** Computed using great-circle Haversine distances on airport coordinates multiplied by emission factors by cabin and distance tier (short-haul vs. long-haul), plus hotel room nights.
+- **Spend:** Reconciled across TMC official bookings, corporate card charges, and expense reimbursements using a strict financial source-of-truth hierarchy to eliminate double-counting of package bookings.
+- **Emissions:** Computed using great-circle Haversine distances on airport coordinates multiplied by emission factors by cabin and distance tier, plus hotel room nights and rail factors.
 
-### 2. Policy Exceptions & Action Items for Finance
-- **Hotel Rate Caps:** Several hotel stays exceeded city rate caps without documented pre-approval. Finance should enforce pre-booking approvals for out-of-cap rates.
-- **Data Hygiene (Email Aliases):** Corporate card transactions included legacy domain aliases (`@old-larkfield.com`). IT has been requested to update employee profile email domains in the corporate card feeder system.
-- **Expense Reference Tracking:** A small number of expense report lines lacked `Trip Reference` tracking IDs. Requiring this field upstream will streamline future audits.
+### 2. Ranked Policy Exceptions & Action Items for Finance
+
+- **[High] Rank 1 (Hotel Rate Cap):** Hotel Cosmopolitan Las Vegas in Las Vegas charged nightly rate $489.00 exceeding city cap $275.00
+  *Recommended Action:* Finance should review rate cap exception and require pre-approval.
+
+- **[High] Rank 2 (Hotel Rate Cap):** Hotel London Bridge Hotel in London charged nightly rate $355.00 exceeding city cap $350.00
+  *Recommended Action:* Finance should review rate cap exception and require pre-approval.
+
+- **[High] Rank 3 (Eligibility & Status):** Traveler Katherine Doyle traveled during inactive status (employment end date: 2025-04-01).
+  *Recommended Action:* HR and Security should review post-termination travel authorization.
+
+- **[Medium] Rank 4 (Expense Compliance):** Expense entry X3043 (Software, $89.00) lacks a Trip Reference code.
+  *Recommended Action:* Require employee to attach trip reference code on expense submission.
+
+- **[Medium] Rank 5 (Expense Compliance):** Expense entry X3039 (Rail, $175.00) lacks a Trip Reference code.
+  *Recommended Action:* Require employee to attach trip reference code on expense submission.
+
+
 
 ---
 *Prepared as part of the Clarasight Forward Deployed Engineering Implementation.*

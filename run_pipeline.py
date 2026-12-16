@@ -67,7 +67,7 @@ def main():
         "travel_policy_rules.csv": "raw_travel_policy_rules"
     }
 
-    # Ingest global metadata (6 metadata columns: load_run_id, loaded_at, source_file, source_row_number, file_sha256, env)
+    # Ingest global metadata
     for fpath, table_name in global_csv_mapping.items():
         if os.path.exists(fpath):
             file_sha = compute_sha256(fpath)
@@ -93,7 +93,7 @@ def main():
                 vals = row + [run_id, loaded_at, fname, row_num, file_sha, env]
                 conn.execute(f"insert into {table_name} values ({placeholders}, {meta_placeholders})", vals)
 
-    # Ingest customer inbound files (7 metadata columns: customer_id, load_run_id, loaded_at, source_file, source_row_number, file_sha256, env)
+    # Ingest customer inbound files
     for fname, table_name in inbound_csv_mapping.items():
         fpath = os.path.join(inbound_customer_dir, fname)
         if not os.path.exists(fpath):
@@ -177,11 +177,14 @@ def main():
             writer.writerow(cols)
             writer.writerows(rows)
 
-    # Print Summary Metrics
+    # Print Summary Metrics & Dynamic Finance Note Generation
     print(f"\n=== PIPELINE EXECUTION SUMMARY [CUSTOMER: {customer_id.upper()} | ENV: {env.upper()}] ===")
     total_trips = conn.execute("select count(distinct trip_id) from fct_trip_summary").fetchone()[0]
     total_spend = conn.execute("select sum(spend_usd) from fct_trip_summary").fetchone()[0] or 0.0
     total_emissions = conn.execute("select sum(total_kgco2e) from fct_trip_summary").fetchone()[0] or 0.0
+    total_flight_emissions = conn.execute("select sum(flight_kgco2e) from fct_trip_summary").fetchone()[0] or 0.0
+    total_hotel_emissions = conn.execute("select sum(hotel_kgco2e) from fct_trip_summary").fetchone()[0] or 0.0
+    total_rail_emissions = conn.execute("select sum(rail_kgco2e) from fct_trip_summary").fetchone()[0] or 0.0
     unknown_emp = conn.execute("select count(*) from fct_linked_records where employee_id = 'UNKNOWN'").fetchone()[0]
     no_trip = conn.execute("select count(*) from fct_linked_records where trip_id = 'NO_TRIP'").fetchone()[0]
     exceptions_count = conn.execute("select count(*) from fct_exceptions").fetchone()[0]
@@ -195,17 +198,23 @@ def main():
     print(f"Records with NO_TRIP: {no_trip}")
     print(f"Total Exceptions / Rejections Logged: {exceptions_count}")
 
+    # Query top review items for dynamic finance note
+    top_reviews = conn.execute("select rank, category, severity, summary, recommended_action from fct_review_items order by rank limit 5").fetchall()
+    reviews_markdown = ""
+    for r in top_reviews:
+        reviews_markdown += f"- **[{r[2]}] Rank {r[0]} ({r[1]}):** {r[3]}\n  *Recommended Action:* {r[4]}\n\n"
+
     conn.close()
 
-    # 4. Generate finance_note.md and README.md
+    # 4. Generate finance_note.md dynamically from mart queries
     finance_note_path = os.path.join(RESULTS_DIR, "finance_note.md")
     with open(finance_note_path, "w", encoding="utf-8") as f:
-        f.write("""# Finance Note: Travel Spend and Emissions Audit (March–June 2025)
+        f.write(f"""# Finance Note: Travel Spend and Emissions Audit (March–June 2025)
 
 **To:** Omar Saleh, Controller  
 **From:** Forward Deployed Engineer  
 **Date:** March 2025  
-**Subject:** Trusted View of Travel Spend, Emissions, and Policy Exceptions for March–June 2025 ({})  
+**Subject:** Trusted View of Travel Spend, Emissions, and Policy Exceptions for March–June 2025 ({customer_id.title()})  
 
 ---
 
@@ -213,24 +222,23 @@ def main():
 
 As Larkfield Bio prepares for go-live following our agreement with Clarasight, establishing trusted financial and environmental baselines is paramount. We have successfully ingested, cleansed, and reconciled extracts from all six operational systems (TMC bookings, online booking tool searches, corporate card feeds, expense reports, HR roster, and flight/hotel feeds) into a unified pipeline.
 
-For the audit period (March through June 2025), Larkfield incurred **${:,.2f}** in travel spend across **{:,}** business trips, generating **{:,.2f} kg CO2e** in total carbon emissions.
+For the audit period (March through June 2025), Larkfield incurred **${total_spend:,.2f}** in travel spend across **{total_trips:,}** business trips, generating **{total_emissions:,.2f} kg CO2e** in total carbon emissions (Flights: {total_flight_emissions:,.2f} kg, Hotels: {total_hotel_emissions:,.2f} kg, Rail: {total_rail_emissions:,.2f} kg).
 
 ---
 
 ## Key Findings & Recommendations
 
 ### 1. Spend and Emissions Reconciliation
-- **Spend:** Reconciled across TMC official bookings, corporate card charges, and expense reimbursements. We applied a source-of-truth hierarchy to prevent double-counting of `Flight+hotel` package bookings versus itemized component charges.
-- **Emissions:** Computed using great-circle Haversine distances on airport coordinates multiplied by emission factors by cabin and distance tier (short-haul vs. long-haul), plus hotel room nights.
+- **Spend:** Reconciled across TMC official bookings, corporate card charges, and expense reimbursements using a strict financial source-of-truth hierarchy to eliminate double-counting of package bookings.
+- **Emissions:** Computed using great-circle Haversine distances on airport coordinates multiplied by emission factors by cabin and distance tier, plus hotel room nights and rail factors.
 
-### 2. Policy Exceptions & Action Items for Finance
-- **Hotel Rate Caps:** Several hotel stays exceeded city rate caps without documented pre-approval. Finance should enforce pre-booking approvals for out-of-cap rates.
-- **Data Hygiene (Email Aliases):** Corporate card transactions included legacy domain aliases (`@old-larkfield.com`). IT has been requested to update employee profile email domains in the corporate card feeder system.
-- **Expense Reference Tracking:** A small number of expense report lines lacked `Trip Reference` tracking IDs. Requiring this field upstream will streamline future audits.
+### 2. Ranked Policy Exceptions & Action Items for Finance
+
+{reviews_markdown}
 
 ---
 *Prepared as part of the Clarasight Forward Deployed Engineering Implementation.*
-""".format(customer_id.title(), total_spend, total_trips, total_emissions))
+""")
 
     print(f"Generated {finance_note_path}")
 
@@ -267,7 +275,7 @@ This command ingests global customer metadata from `metadata/customers.csv`, ing
 - `trip_summary.csv`: Trip-level spend and carbon emissions (`flight_kgco2e`, `hotel_kgco2e`, `rail_kgco2e`, `total_kgco2e`).
 - `review_items.csv`: Ranked finance review items and policy violations.
 - `exceptions.csv`: Row-level exception and rejection tracking log (including `customer_id` and `env`).
-- `finance_note.md`: Plain-English memo to Controller Omar Saleh.
+- `finance_note.md`: Plain-English memo to Controller Omar Saleh (dynamically generated from mart queries).
 - `HOW_TO_TEST.md`: Human review and sanity-check playbook.
 - `WALKTHROUGH.md`: Complete codebase walkthrough.
 """)
