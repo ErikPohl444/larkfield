@@ -1,6 +1,6 @@
 # Codebase Walkthrough (`WALKTHROUGH.md`)
 
-This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, global customer metadata registry, multi-tenant inbound design, environment wiring, and instructions for execution.
+This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, financial source-of-truth spend reconciliation hierarchy, global customer metadata registry, multi-tenant inbound design, environment wiring, and instructions for execution.
 
 ---
 
@@ -50,17 +50,9 @@ larkfield/
 - **What it does:** Cleans, casts, and normalizes raw tables into typed views, attaching `customer_id`, traceability, and environment metadata.
 - **Key Files:** `stg_hr_employees.sql`, `stg_tmc_bookings.sql`, `stg_obt_searches.sql`, `stg_flight_segments.sql`, `stg_hotel_stays.sql`, `stg_card_transactions.sql`, `stg_expense_reports.sql`, `stg_airports.sql`, `stg_emission_factors.sql`, `stg_hotel_rate_caps.sql`, `stg_travel_policy_rules.sql`, and `schema.yml`.
 
-### D. Intermediate Layer (`dbt_larkfield/models/intermediate/`)
-- **What it does:** Handles entity resolution across employee rosters, groups transactional records into logical trips (`TRP-001` to `TRP-n` or `NO_TRIP`), computes great-circle Haversine distances and carbon emissions (`flight_kgco2e`, `hotel_kgco2e`, `rail_kgco2e`), and audits travel policy rules (`P01`–`P07`).
-- **Key Files:** `int_entity_resolution.sql`, `int_trip_grouping.sql`, `int_emissions_calculation.sql`.
-
-### E. Marts Layer (`dbt_larkfield/models/marts/`)
-- **What it does:** Produces the exact final delivery tables required by the case study contract.
-- **Key Files:**
-  - `fct_linked_records.sql` -> `results/linked_records.csv`
-  - `fct_trip_summary.sql` -> `results/trip_summary.csv`
-  - `fct_review_items.sql` -> `results/review_items.csv`
-  - `fct_exceptions.sql` -> `results/exceptions.csv`
+### D. Intermediate & Marts Layer (`dbt_larkfield/models/intermediate/` & `marts/`)
+- **What it does:** Handles entity resolution across employee rosters, groups transactional records into logical trips, computes emissions, and enforces a strict **Financial Source-of-Truth Hierarchy** (prioritizing approved expense claims and corporate card charges over itemized flight/hotel records to eliminate package double-counting).
+- **Key Files:** `int_trip_grouping.sql`, `int_emissions_calculation.sql`, `fct_trip_summary.sql`, `fct_linked_records.sql`, `fct_review_items.sql`, `fct_exceptions.sql`.
 
 ---
 

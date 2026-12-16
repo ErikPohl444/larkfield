@@ -2,6 +2,7 @@ import os
 import sys
 import glob
 import csv
+import shutil
 import hashlib
 import datetime
 import subprocess
@@ -11,6 +12,7 @@ import duckdb
 ROOT_DIR = "/Users/erikpohl/repos/larkfield"
 RESULTS_DIR = os.path.join(ROOT_DIR, "results")
 DBT_DIR = os.path.join(ROOT_DIR, "dbt_larkfield")
+METADATA_DIR = os.path.join(ROOT_DIR, "metadata")
 
 def compute_sha256(fpath):
     sha256_hash = hashlib.sha256()
@@ -34,6 +36,13 @@ def main():
     
     if not os.path.exists(inbound_customer_dir):
         raise FileNotFoundError(f"Inbound directory for customer '{customer_id}' not found at: {inbound_customer_dir}")
+
+    # Ensure global customer metadata is synced to dbt seeds
+    global_customer_csv = os.path.join(METADATA_DIR, "customers.csv")
+    dbt_seed_customer_csv = os.path.join(DBT_DIR, "seeds", "customers.csv")
+    if os.path.exists(global_customer_csv):
+        os.makedirs(os.path.dirname(dbt_seed_customer_csv), exist_ok=True)
+        shutil.copy(global_customer_csv, dbt_seed_customer_csv)
 
     db_path = os.path.join(ROOT_DIR, f"larkfield_{env}_{customer_id}.duckdb")
     os.environ["DB_PATH"] = db_path
@@ -210,7 +219,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
 
 ## Architecture & Stack
 
-- **Orchestration:** Python (`run_pipeline.py`) with multi-customer support (`inbound/{customer}/`) and 3-environment support (`dev`, `stage`, `prod`).
+- **Orchestration:** Python (`run_pipeline.py`) with global customer metadata registry (`metadata/customers.csv`), multi-customer subfolders (`inbound/{customer}/`), and 3-environment support (`dev`, `stage`, `prod`).
 - **Transformation & Modeling:** `dbt` (Data Build Tool) with `dbt-duckdb`
 - **Database:** Local embedded DuckDB (`larkfield_{env}_{customer}.duckdb`)
 - **Data Quality:** Built-in `dbt` schema tests (`unique`, `not_null`, `relationships`) and exception logging (`exceptions.csv`).
@@ -227,7 +236,7 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
    python run_pipeline.py --customer larkfield --env prod
    ```
 
-This command ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
+This command syncs global customer metadata from `metadata/customers.csv`, ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
 
 ## Deliverables in `results/`
 

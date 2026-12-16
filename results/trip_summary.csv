@@ -1,17 +1,17 @@
 trip_id,employee_id,traveler_name,start_date,end_date,origin,destination,spend_usd,flight_kgco2e,hotel_kgco2e,rail_kgco2e,total_kgco2e,notes
-TRP-001,,Unknown Traveler,2025-02-14,2025-03-09,LHR,SFO,11318.50,2584.9160722622,1280.0,0.0,3864.9160722622,Standard business travel itinerary
-TRP-002,E1002,Ravi Mehta,2025-03-06,2025-03-13,AUS,JFK,6789.60,733.5357306069603,1280.0,0.0,2013.5357306069604,Standard business travel itinerary
-TRP-003,E1003,Elena Bianchi,2025-03-07,2025-03-17,AMS,BER,3543.00,177.9369514596223,1280.0,0.0,1457.9369514596224,Standard business travel itinerary
-TRP-004,E1004,Lucas Romero,2025-03-03,2025-03-24,JFK,SFO,9492.80,1245.6183246686937,1280.0,0.0,2525.6183246686937,Standard business travel itinerary
-TRP-005,E1006,Unknown Traveler,2025-03-21,2025-04-08,BLR,LHR,8941.00,2413.8061854987272,1280.0,0.0,3693.8061854987272,Standard business travel itinerary
-TRP-006,E1007,Thomas Park,2025-04-06,2025-04-13,LAS,SEA,8935.38,418.4284776145514,1280.0,0.0,1698.4284776145514,Standard business travel itinerary
-TRP-007,E1008,Katherine Doyle,2025-04-09,2025-04-22,LHR,ORD,9846.80,1903.419476839228,1280.0,0.0,3183.419476839228,Standard business travel itinerary
-TRP-008,E1009,Darius Bennett,2025-04-14,2025-05-02,ATL,MIA,11434.40,287.7956274450328,1280.0,0.0,1567.7956274450328,Standard business travel itinerary
-TRP-009,E1010,Noor Rahman,2025-04-22,2025-05-10,DXB,SIN,11727.60,1753.6488105310032,1280.0,0.0,3033.648810531003,Standard business travel itinerary
-TRP-010,,Unknown Traveler,2025-05-05,2025-05-21,LIS,MAD,2670.40,154.09973311650955,1280.0,0.0,1434.0997331165095,Standard business travel itinerary
-TRP-011,,Unknown Traveler,2025-05-10,2025-05-29,LHR,MUC,4044.20,282.0969824417506,1280.0,0.0,1562.0969824417507,Standard business travel itinerary
-TRP-012,E1015,Claire Wong,2025-05-18,2025-06-11,HND,LAX,21156.70,2643.7836632102617,1280.0,0.0,3923.7836632102617,Standard business travel itinerary
-TRP-013,E1021,Wei Lim,2025-06-11,2025-06-15,SIN,SYD,6715.20,1888.277952589432,1280.0,0.0,3168.277952589432,Standard business travel itinerary
-TRP-014,E1022,Chris Walsh,2025-06-05,2025-06-19,DEN,DFW,3398.80,309.3888238336358,1280.0,0.0,1589.3888238336358,Standard business travel itinerary
-TRP-015,E1023,Kris Welsh,2025-06-05,2025-06-19,DAL,DEN,3176.44,314.10297977288076,1280.0,0.0,1594.1029797728806,Standard business travel itinerary
-TRP-016,,Unknown Traveler,2025-06-10,2025-06-29,JFK,SFO,5446.80,1245.6183246686937,1280.0,0.0,2525.6183246686937,Standard business travel itinerary
+TRP-001,,Unknown Traveler,2025-02-14,2025-03-09,LHR,SFO,5259.00,2584.9160722622,1280.0,0.0,3864.9160722622,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-002,E1002,Ravi Mehta,2025-03-06,2025-03-13,AUS,JFK,2587.00,733.5357306069603,1280.0,0.0,2013.5357306069604,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-003,E1003,Elena Bianchi,2025-03-07,2025-03-17,AMS,BER,1860.00,177.9369514596223,1280.0,0.0,1457.9369514596224,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-004,E1004,Lucas Romero,2025-03-03,2025-03-24,JFK,SFO,3938.00,1245.6183246686937,1280.0,0.0,2525.6183246686937,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-005,E1006,Unknown Traveler,2025-03-21,2025-04-08,BLR,LHR,3804.00,2413.8061854987272,1280.0,0.0,3693.8061854987272,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-006,E1007,Thomas Park,2025-04-06,2025-04-13,LAS,SEA,4101.00,418.4284776145514,1280.0,0.0,1698.4284776145514,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-007,E1008,Katherine Doyle,2025-04-09,2025-04-22,LHR,ORD,4428.00,1903.419476839228,1280.0,0.0,3183.419476839228,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-008,E1009,Darius Bennett,2025-04-14,2025-05-02,ATL,MIA,5100.00,287.7956274450328,1280.0,0.0,1567.7956274450328,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-009,E1010,Noor Rahman,2025-04-22,2025-05-10,DXB,SIN,5014.00,1753.6488105310032,1280.0,0.0,3033.648810531003,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-010,,Unknown Traveler,2025-05-05,2025-05-21,LIS,MAD,1060.00,154.09973311650955,1280.0,0.0,1434.0997331165095,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-011,,Unknown Traveler,2025-05-10,2025-05-29,LHR,MUC,1856.00,282.0969824417506,1280.0,0.0,1562.0969824417507,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-012,E1015,Claire Wong,2025-05-18,2025-06-11,HND,LAX,9804.00,2643.7836632102617,1280.0,0.0,3923.7836632102617,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-013,E1021,Wei Lim,2025-06-11,2025-06-15,SIN,SYD,2710.00,1888.277952589432,1280.0,0.0,3168.277952589432,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-014,E1022,Chris Walsh,2025-06-05,2025-06-19,DEN,DFW,1310.00,309.3888238336358,1280.0,0.0,1589.3888238336358,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-015,E1023,Kris Welsh,2025-06-05,2025-06-19,DAL,DEN,1215.00,314.10297977288076,1280.0,0.0,1594.1029797728806,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)
+TRP-016,,Unknown Traveler,2025-06-10,2025-06-29,JFK,SFO,1980.00,1245.6183246686937,1280.0,0.0,2525.6183246686937,Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)

@@ -11,7 +11,7 @@
 
 As Larkfield Bio prepares for go-live following our agreement with Clarasight, establishing trusted financial and environmental baselines is paramount. We have successfully ingested, cleansed, and reconciled extracts from all six operational systems (TMC bookings, online booking tool searches, corporate card feeds, expense reports, HR roster, and flight/hotel feeds) into a unified pipeline.
 
-For the audit period (March through June 2025), Larkfield incurred **$128,637.62** in travel spend across **16** business trips, generating **38,836.47 kg CO2e** in total carbon emissions.
+For the audit period (March through June 2025), Larkfield incurred **$56,026.00** in travel spend across **16** business trips, generating **38,836.47 kg CO2e** in total carbon emissions.
 
 ---
 
