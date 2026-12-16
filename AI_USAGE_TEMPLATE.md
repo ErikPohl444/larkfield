@@ -30,7 +30,7 @@ Case-study initial framing prompt.  Reviewed prompt in detail and iteratively co
 
 Case study revision prompt.  You always forget something, so I created a prompt to ensure the code handles multiple environments well, is built to accommodate future customer parameters [no logic or data assumptions], upleaes best practices I know about for some of the data discrepancies, includes a full code walkthrough and how to test document.
 
-Reviewed all dbt seeds, models, and tests by hand to make sure I understood the code
+Reviewed all dbt seeds, models, and tests by hand to make sure I understood the code.  
 
 - 
 
