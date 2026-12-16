@@ -1,6 +1,6 @@
 
   
-  create view "larkfield_dev"."main"."stg_hr_employees__dbt_tmp" as (
+  create view "larkfield_dev_larkfield"."main"."stg_hr_employees__dbt_tmp" as (
     select
     employee_id,
     legal_name,
@@ -15,10 +15,11 @@
     try_cast(start_date as date) as start_date,
     try_cast(end_date as date) as end_date,
     title,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,
     source_row_number,
     env
-from "larkfield_dev"."main"."raw_hr_employees"
+from "larkfield_dev_larkfield"."main"."raw_hr_employees"
   );

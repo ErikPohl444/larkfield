@@ -4,7 +4,7 @@
     
 
     create  table
-      "larkfield_dev"."main"."int_emissions_calculation__dbt_tmp"
+      "larkfield_dev_larkfield"."main"."int_emissions_calculation__dbt_tmp"
   
     as (
       with flight_legs as (
@@ -16,9 +16,9 @@
         origin.longitude as o_lon,
         dest.latitude as d_lat,
         dest.longitude as d_lon
-    from "larkfield_dev"."main"."stg_flight_segments" fs
-    left join "larkfield_dev"."main"."stg_airports" origin on fs.depart_airport = origin.airport_code
-    left join "larkfield_dev"."main"."stg_airports" dest on fs.arrive_airport = dest.airport_code
+    from "larkfield_dev_larkfield"."main"."stg_flight_segments" fs
+    left join "larkfield_dev_larkfield"."main"."stg_airports" origin on fs.depart_airport = origin.airport_code
+    left join "larkfield_dev_larkfield"."main"."stg_airports" dest on fs.arrive_airport = dest.airport_code
 ),
 flight_distances as (
     select
@@ -52,7 +52,7 @@ hotel_emissions as (
             when hs.booking_status in ('Canceled', 'Void') then 0.0
             else hs.nights * 20.0
         end as hotel_kgco2e
-    from "larkfield_dev"."main"."stg_hotel_stays" hs
+    from "larkfield_dev_larkfield"."main"."stg_hotel_stays" hs
 )
 select 
     tg.trip_id,
@@ -60,10 +60,10 @@ select
     sum(coalesce(he.hotel_emissions_col, 0.0)) as hotel_kgco2e,
     0.0 as rail_kgco2e,
     sum(coalesce(fe.flight_kgco2e, 0.0)) + sum(coalesce(he.hotel_emissions_col, 0.0)) as total_kgco2e
-from "larkfield_dev"."main"."int_trip_grouping" tg
-left join "larkfield_dev"."main"."stg_flight_segments" fs on tg.source = 'flight_segments' and tg.record_id = fs.segment_id
+from "larkfield_dev_larkfield"."main"."int_trip_grouping" tg
+left join "larkfield_dev_larkfield"."main"."stg_flight_segments" fs on tg.source = 'flight_segments' and tg.record_id = fs.segment_id
 left join flight_emissions fe on fs.segment_id = fe.record_id
-left join "larkfield_dev"."main"."stg_hotel_stays" hs on tg.source = 'hotel_stays' and tg.record_id = hs.stay_id
+left join "larkfield_dev_larkfield"."main"."stg_hotel_stays" hs on tg.source = 'hotel_stays' and tg.record_id = hs.stay_id
 left join (select stay_id, hotel_kgco2e as hotel_emissions_col from hotel_emissions) he on hs.stay_id = he.stay_id
 where tg.trip_id != 'NO_TRIP'
 group by tg.trip_id

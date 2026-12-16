@@ -13,6 +13,7 @@ select
     merchant_category,
     card_last4,
     approval_code,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,

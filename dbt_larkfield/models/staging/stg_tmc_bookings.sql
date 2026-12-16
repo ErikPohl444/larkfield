@@ -18,6 +18,7 @@ select
     currency,
     trip_purpose,
     project_code,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,

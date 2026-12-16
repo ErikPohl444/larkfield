@@ -1,0 +1,13 @@
+
+    
+    
+    
+    create table "larkfield_dev_larkfield"."main"."customers" ("customer_id" text,"customer_name" text,"home_currency" text,"default_policy_set" text,"status" text)
+  ;
+    -- dbt seed --
+    
+          COPY "larkfield_dev_larkfield"."main"."customers" FROM '/Users/erikpohl/repos/larkfield/dbt_larkfield/seeds/customers.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

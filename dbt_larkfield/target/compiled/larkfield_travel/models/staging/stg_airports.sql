@@ -9,4 +9,4 @@ select
     loaded_at,
     source_file,
     source_row_number
-from "larkfield_dev"."main"."raw_airports"
+from "larkfield_dev_larkfield"."main"."raw_airports"

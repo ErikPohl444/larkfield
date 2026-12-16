@@ -4,6 +4,7 @@ select
     record_id,
     'Unresolved Employee ID' as exception_type,
     'Employee ID was null or unresolvable in HR roster' as rejection_reason,
+    customer_id,
     load_run_id as run_id,
     loaded_at,
     env
@@ -16,6 +17,7 @@ select
     booking_id as record_id,
     'Canceled Itinerary' as exception_type,
     'Booking status is Canceled/Void; excluded from active trips' as rejection_reason,
+    customer_id,
     load_run_id as run_id,
     loaded_at,
     env

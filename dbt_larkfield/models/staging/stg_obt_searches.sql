@@ -15,6 +15,7 @@ select
     try_cast(result_count as integer) as result_count,
     action,
     booking_reference,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,

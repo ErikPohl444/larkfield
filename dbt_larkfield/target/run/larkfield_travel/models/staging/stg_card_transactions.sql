@@ -1,6 +1,6 @@
 
   
-  create view "larkfield_dev"."main"."stg_card_transactions__dbt_tmp" as (
+  create view "larkfield_dev_larkfield"."main"."stg_card_transactions__dbt_tmp" as (
     select
     card_txn_id,
     employee_name_on_card,
@@ -16,11 +16,12 @@
     merchant_category,
     card_last4,
     approval_code,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,
     source_row_number,
     env
-from "larkfield_dev"."main"."raw_card_transactions"
-left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_card_transactions.employee_email)) = alias.alias_email
+from "larkfield_dev_larkfield"."main"."raw_card_transactions"
+left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on lower(trim(raw_card_transactions.employee_email)) = alias.alias_email
   );

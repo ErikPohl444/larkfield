@@ -1,6 +1,6 @@
 
   
-  create view "larkfield_dev"."main"."stg_tmc_bookings__dbt_tmp" as (
+  create view "larkfield_dev_larkfield"."main"."stg_tmc_bookings__dbt_tmp" as (
     select
     booking_id,
     traveler_name,
@@ -21,11 +21,12 @@
     currency,
     trip_purpose,
     project_code,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,
     source_row_number,
     env
-from "larkfield_dev"."main"."raw_tmc_bookings"
-left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_tmc_bookings.traveler_email)) = alias.alias_email
+from "larkfield_dev_larkfield"."main"."raw_tmc_bookings"
+left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on lower(trim(raw_tmc_bookings.traveler_email)) = alias.alias_email
   );

@@ -3,13 +3,13 @@ larkfield_travel:
   outputs:
     dev:
       type: duckdb
-      path: '/Users/erikpohl/repos/larkfield/larkfield_dev.duckdb'
+      path: "{{ env_var('DB_PATH', '/Users/erikpohl/repos/larkfield/larkfield_dev.duckdb') }}"
       threads: 4
     stage:
       type: duckdb
-      path: '/Users/erikpohl/repos/larkfield/larkfield_stage.duckdb'
+      path: "{{ env_var('DB_PATH', '/Users/erikpohl/repos/larkfield/larkfield_stage.duckdb') }}"
       threads: 4
     prod:
       type: duckdb
-      path: '/Users/erikpohl/repos/larkfield/larkfield_prod.duckdb'
+      path: "{{ env_var('DB_PATH', '/Users/erikpohl/repos/larkfield/larkfield_prod.duckdb') }}"
       threads: 4

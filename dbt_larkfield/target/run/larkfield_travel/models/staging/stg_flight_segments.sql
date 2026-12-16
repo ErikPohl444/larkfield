@@ -1,6 +1,6 @@
 
   
-  create view "larkfield_dev"."main"."stg_flight_segments__dbt_tmp" as (
+  create view "larkfield_dev_larkfield"."main"."stg_flight_segments__dbt_tmp" as (
     select
     segment_id,
     booking_id,
@@ -18,10 +18,11 @@
     ticket_status,
     ticket_number,
     try_cast(fare_usd as decimal(10,2)) as fare_usd,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,
     source_row_number,
     env
-from "larkfield_dev"."main"."raw_flight_segments"
+from "larkfield_dev_larkfield"."main"."raw_flight_segments"
   );

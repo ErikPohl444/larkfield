@@ -4,7 +4,7 @@
     
 
     create  table
-      "larkfield_dev"."main"."fct_trip_summary__dbt_tmp"
+      "larkfield_dev_larkfield"."main"."fct_trip_summary__dbt_tmp"
   
     as (
       with trip_base as (
@@ -16,7 +16,7 @@
         min(origin_airport) as origin,
         max(destination_airport) as destination,
         sum(spend_usd) as spend_usd
-    from "larkfield_dev"."main"."int_trip_grouping"
+    from "larkfield_dev_larkfield"."main"."int_trip_grouping"
     where trip_id != 'NO_TRIP'
     group by trip_id
 ),
@@ -24,13 +24,13 @@ traveler_names as (
     select 
         tg.trip_id,
         coalesce(emp.legal_name, 'Unknown Traveler') as traveler_name
-    from "larkfield_dev"."main"."int_trip_grouping" tg
-    left join "larkfield_dev"."main"."stg_hr_employees" emp on tg.employee_id = emp.employee_id
+    from "larkfield_dev_larkfield"."main"."int_trip_grouping" tg
+    left join "larkfield_dev_larkfield"."main"."stg_hr_employees" emp on tg.employee_id = emp.employee_id
     where tg.trip_id != 'NO_TRIP'
     qualify row_number() over (partition by tg.trip_id order by tg.confidence desc) = 1
 ),
 emissions as (
-    select * from "larkfield_dev"."main"."int_emissions_calculation"
+    select * from "larkfield_dev_larkfield"."main"."int_emissions_calculation"
 )
 select
     tb.trip_id,

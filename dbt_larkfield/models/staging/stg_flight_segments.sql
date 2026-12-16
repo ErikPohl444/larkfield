@@ -15,6 +15,7 @@ select
     ticket_status,
     ticket_number,
     try_cast(fare_usd as decimal(10,2)) as fare_usd,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,

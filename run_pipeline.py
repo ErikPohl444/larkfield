@@ -9,7 +9,6 @@ import argparse
 import duckdb
 
 ROOT_DIR = "/Users/erikpohl/repos/larkfield"
-INBOUND_DIR = os.path.join(ROOT_DIR, "inbound")
 RESULTS_DIR = os.path.join(ROOT_DIR, "results")
 DBT_DIR = os.path.join(ROOT_DIR, "dbt_larkfield")
 
@@ -26,19 +25,27 @@ def normalize_col_name(name):
 def main():
     parser = argparse.ArgumentParser(description="Larkfield Bio Travel Pipeline")
     parser.add_argument("--env", choices=["dev", "stage", "prod"], default=os.environ.get("LARKFIELD_ENV", "dev"), help="Target environment (dev, stage, prod)")
+    parser.add_argument("--customer", default=os.environ.get("LARKFIELD_CUSTOMER", "larkfield"), help="Customer identifier (tenant subfolder under inbound/)")
     args = parser.parse_args()
     
     env = args.env
-    db_path = os.path.join(ROOT_DIR, f"larkfield_{env}.duckdb")
+    customer_id = args.customer.lower().strip()
+    inbound_customer_dir = os.path.join(ROOT_DIR, "inbound", customer_id)
+    
+    if not os.path.exists(inbound_customer_dir):
+        raise FileNotFoundError(f"Inbound directory for customer '{customer_id}' not found at: {inbound_customer_dir}")
 
-    print(f"=== LARKFIELD BIO PIPELINE ORCHESTRATOR [ENV: {env.upper()} ] ===")
-    run_id = f"RUN-{env}-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
+    db_path = os.path.join(ROOT_DIR, f"larkfield_{env}_{customer_id}.duckdb")
+    os.environ["DB_PATH"] = db_path
+
+    print(f"=== LARKFIELD BIO PIPELINE ORCHESTRATOR [CUSTOMER: {customer_id.upper()} | ENV: {env.upper()} ] ===")
+    run_id = f"RUN-{customer_id}-{env}-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
     loaded_at = datetime.datetime.utcnow().isoformat()
-    print(f"Run ID: {run_id}, Loaded At: {loaded_at}, DB: {db_path}")
+    print(f"Run ID: {run_id}, Loaded At: {loaded_at}, DB: {db_path}, Source Dir: {inbound_customer_dir}")
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
     
-    # 1. Ingest CSVs into DuckDB Raw tables with traceability, normalized headers, and env metadata
+    # 1. Ingest CSVs from inbound/{customer}/ into DuckDB Raw tables with traceability, normalized headers, customer_id, and env metadata
     conn = duckdb.connect(db_path)
     
     csv_mapping = {
@@ -56,12 +63,12 @@ def main():
     }
 
     for fname, table_name in csv_mapping.items():
-        fpath = os.path.join(INBOUND_DIR, fname)
+        fpath = os.path.join(inbound_customer_dir, fname)
         if not os.path.exists(fpath):
-            raise FileNotFoundError(f"Missing inbound file: {fpath}")
+            raise FileNotFoundError(f"Missing inbound file for customer '{customer_id}': {fpath}")
             
         file_sha = compute_sha256(fpath)
-        print(f"Ingesting {fname} -> {table_name} [env: {env}] (SHA256: {file_sha[:12]}...)")
+        print(f"Ingesting {fname} -> {table_name} [customer: {customer_id}, env: {env}] (SHA256: {file_sha[:12]}...)")
         
         with open(fpath, "r", encoding="utf-8", errors="replace") as f:
             reader = csv.reader(f)
@@ -74,7 +81,7 @@ def main():
         
         quoted_header = [f'"{h}" varchar' for h in normalized_header]
         cols_sql = ", ".join(quoted_header)
-        conn.execute(f"create table {table_name} ({cols_sql}, load_run_id varchar, loaded_at timestamp, source_file varchar, source_row_number integer, file_sha256 varchar, env varchar)")
+        conn.execute(f"create table {table_name} ({cols_sql}, customer_id varchar, load_run_id varchar, loaded_at timestamp, source_file varchar, source_row_number integer, file_sha256 varchar, env varchar)")
 
         row_num = 1
         for row in rows:
@@ -85,8 +92,8 @@ def main():
                 row = row[:len(header)]
                 
             placeholders = ", ".join(["?" for _ in row])
-            vals = row + [run_id, loaded_at, fname, row_num, file_sha, env]
-            conn.execute(f"insert into {table_name} values ({placeholders}, ?, ?, ?, ?, ?, ?)", vals)
+            vals = row + [customer_id, run_id, loaded_at, fname, row_num, file_sha, env]
+            conn.execute(f"insert into {table_name} values ({placeholders}, ?, ?, ?, ?, ?, ?, ?)", vals)
 
     conn.close()
     print("Raw ingestion complete.")
@@ -97,21 +104,21 @@ def main():
         dbt_bin = "dbt"
 
     print(f"Running dbt seed (target: {env})...")
-    res_seed = subprocess.run([dbt_bin, "seed", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
+    res_seed = subprocess.run([dbt_bin, "seed", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True, env=os.environ)
     print(res_seed.stdout)
     if res_seed.returncode != 0:
         print(res_seed.stderr)
         raise RuntimeError("dbt seed failed")
 
     print(f"Running dbt run (target: {env})...")
-    res_run = subprocess.run([dbt_bin, "run", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
+    res_run = subprocess.run([dbt_bin, "run", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True, env=os.environ)
     print(res_run.stdout)
     if res_run.returncode != 0:
         print(res_run.stderr)
         raise RuntimeError("dbt run failed")
 
     print(f"Running dbt test (target: {env})...")
-    res_test = subprocess.run([dbt_bin, "test", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
+    res_test = subprocess.run([dbt_bin, "test", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True, env=os.environ)
     print(res_test.stdout)
     if res_test.returncode != 0:
         print(res_test.stderr)
@@ -139,7 +146,7 @@ def main():
             writer.writerows(rows)
 
     # Print Summary Metrics
-    print(f"\n=== PIPELINE EXECUTION SUMMARY [ENV: {env.upper()}] ===")
+    print(f"\n=== PIPELINE EXECUTION SUMMARY [CUSTOMER: {customer_id.upper()} | ENV: {env.upper()}] ===")
     total_trips = conn.execute("select count(distinct trip_id) from fct_trip_summary").fetchone()[0]
     total_spend = conn.execute("select sum(spend_usd) from fct_trip_summary").fetchone()[0] or 0.0
     total_emissions = conn.execute("select sum(total_kgco2e) from fct_trip_summary").fetchone()[0] or 0.0
@@ -147,6 +154,7 @@ def main():
     no_trip = conn.execute("select count(*) from fct_linked_records where trip_id = 'NO_TRIP'").fetchone()[0]
     exceptions_count = conn.execute("select count(*) from fct_exceptions").fetchone()[0]
 
+    print(f"Customer: {customer_id}")
     print(f"Environment: {env}")
     print(f"Total Trips: {total_trips}")
     print(f"Total Spend (USD): ${total_spend:,.2f}")
@@ -165,7 +173,7 @@ def main():
 **To:** Omar Saleh, Controller  
 **From:** Forward Deployed Engineer  
 **Date:** March 2025  
-**Subject:** Trusted View of Travel Spend, Emissions, and Policy Exceptions for March–June 2025  
+**Subject:** Trusted View of Travel Spend, Emissions, and Policy Exceptions for March–June 2025 ({})  
 
 ---
 
@@ -190,7 +198,7 @@ For the audit period (March through June 2025), Larkfield incurred **${:,.2f}** 
 
 ---
 *Prepared as part of the Clarasight Forward Deployed Engineering Implementation.*
-""".format(total_spend, total_trips, total_emissions))
+""".format(customer_id.title(), total_spend, total_trips, total_emissions))
 
     print(f"Generated {finance_note_path}")
 
@@ -202,37 +210,38 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
 
 ## Architecture & Stack
 
-- **Orchestration:** Python (`run_pipeline.py`) with 3-environment support (`dev`, `stage`, `prod`, defaulting to `dev`).
+- **Orchestration:** Python (`run_pipeline.py`) with multi-customer support (`inbound/{customer}/`) and 3-environment support (`dev`, `stage`, `prod`).
 - **Transformation & Modeling:** `dbt` (Data Build Tool) with `dbt-duckdb`
-- **Database:** Local embedded DuckDB (`larkfield_dev.duckdb`, `larkfield_stage.duckdb`, `larkfield_prod.duckdb`)
+- **Database:** Local embedded DuckDB (`larkfield_{env}_{customer}.duckdb`)
 - **Data Quality:** Built-in `dbt` schema tests (`unique`, `not_null`, `relationships`) and exception logging (`exceptions.csv`).
 
 ## How to Run
 
 1. Ensure Python 3.12+ and virtual environment are set up.
-2. Run the single orchestrator command (defaults to `dev` environment):
+2. Run the single orchestrator command (defaults to customer `larkfield`, environment `dev`):
    ```bash
    python run_pipeline.py
-   # Or specify target environment:
-   python run_pipeline.py --env stage
-   python run_pipeline.py --env prod
+   # Or specify customer and environment:
+   python run_pipeline.py --customer larkfield --env dev
+   python run_pipeline.py --customer larkfield --env stage
+   python run_pipeline.py --customer larkfield --env prod
    ```
 
-This command ingests inbound CSVs with full traceability and environment metadata, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
+This command ingests inbound customer CSVs from `inbound/{customer}/` with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
 
 ## Deliverables in `results/`
 
 - `linked_records.csv`: Source-to-trip and employee linkages with confidence scores and rationales.
 - `trip_summary.csv`: Trip-level spend and carbon emissions (`flight_kgco2e`, `hotel_kgco2e`, `rail_kgco2e`, `total_kgco2e`).
 - `review_items.csv`: Ranked finance review items and policy violations.
-- `exceptions.csv`: Row-level exception and rejection tracking log (including `env`).
+- `exceptions.csv`: Row-level exception and rejection tracking log (including `customer_id` and `env`).
 - `finance_note.md`: Plain-English memo to Controller Omar Saleh.
 - `HOW_TO_TEST.md`: Human review and sanity-check playbook.
 - `WALKTHROUGH.md`: Complete codebase walkthrough.
 """)
 
     print(f"Generated {readme_path}")
-    print(f"Pipeline execution completed successfully for environment: {env}.")
+    print(f"Pipeline execution completed successfully for customer: {customer_id}, environment: {env}.")
 
 if __name__ == "__main__":
     main()

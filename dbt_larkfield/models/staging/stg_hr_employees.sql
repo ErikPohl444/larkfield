@@ -12,6 +12,7 @@ select
     try_cast(start_date as date) as start_date,
     try_cast(end_date as date) as end_date,
     title,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,

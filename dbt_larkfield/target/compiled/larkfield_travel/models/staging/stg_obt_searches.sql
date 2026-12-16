@@ -15,10 +15,11 @@ select
     try_cast(result_count as integer) as result_count,
     action,
     booking_reference,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,
     source_row_number,
     env
-from "larkfield_dev"."main"."raw_obt_searches"
-left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email
+from "larkfield_dev_larkfield"."main"."raw_obt_searches"
+left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email

@@ -1,21 +1,21 @@
 # Human Review & Sanity-Check Guide (`HOW_TO_TEST.md`)
 
-This playbook provides a practical step-by-step guide for engineering, finance, and Clarasight stakeholders to inspect, audit, and validate the travel, spend, and emissions pipeline outputs in `~/repos/larkfield/results`.
+This playbook provides a practical step-by-step guide for engineering, finance, and Clarasight stakeholders to inspect, audit, and validate the multi-customer, multi-environment travel, spend, and emissions pipeline outputs in `~/repos/larkfield/results`.
 
 ---
 
 ## 1. Quick Verification & Execution
 
-To run the pipeline from scratch across any environment (`dev`, `stage`, `prod`), run:
+To run the pipeline from scratch across customers and environments (`dev`, `stage`, `prod`), run:
 ```bash
-python run_pipeline.py --env dev   # default
-python run_pipeline.py --env stage
-python run_pipeline.py --env prod
+python run_pipeline.py --customer larkfield --env dev   # default
+python run_pipeline.py --customer larkfield --env stage
+python run_pipeline.py --customer larkfield --env prod
 ```
 
 This single orchestrator command:
-1. Ingests all 11 raw CSVs from `inbound/` with payload SHA256 hashing and traceability metadata.
-2. Runs `dbt seed`, `dbt run`, and `dbt test` against the environment-specific DuckDB database (`larkfield_dev.duckdb`, etc.).
+1. Ingests all 11 raw CSVs from `inbound/{customer}/` with payload SHA256 hashing and tenant traceability.
+2. Runs `dbt seed`, `dbt run`, and `dbt test` against the environment and tenant-specific DuckDB database (`larkfield_{env}_{customer}.duckdb`).
 3. Exports validated mart outputs and exception logs directly to `results/`.
 
 ---
@@ -46,8 +46,8 @@ This single orchestrator command:
 ### D. `exceptions.csv`
 - **What to check:** Row-level rejection/exception tracking log.
 - **Sanity check:**
-  - Contains `source_file`, `row_number`, `record_id`, `exception_type`, `rejection_reason`, `run_id`, `loaded_at`, and `env`.
-  - Verifiable against source files in `inbound/`.
+  - Contains `source_file`, `row_number`, `record_id`, `exception_type`, `rejection_reason`, `customer_id`, `run_id`, `loaded_at`, and `env`.
+  - Verifiable against source files in `inbound/{customer}/`.
 
 ### E. `finance_note.md`
 - **What to check:** One-page plain-English executive memo to Controller Omar Saleh.

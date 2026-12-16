@@ -4,10 +4,11 @@ select
     record_id,
     'Unresolved Employee ID' as exception_type,
     'Employee ID was null or unresolvable in HR roster' as rejection_reason,
+    customer_id,
     load_run_id as run_id,
     loaded_at,
     env
-from "larkfield_dev"."main"."int_trip_grouping"
+from "larkfield_dev_larkfield"."main"."int_trip_grouping"
 where employee_id = 'UNKNOWN'
 union all
 select
@@ -16,8 +17,9 @@ select
     booking_id as record_id,
     'Canceled Itinerary' as exception_type,
     'Booking status is Canceled/Void; excluded from active trips' as rejection_reason,
+    customer_id,
     load_run_id as run_id,
     loaded_at,
     env
-from "larkfield_dev"."main"."stg_tmc_bookings"
+from "larkfield_dev_larkfield"."main"."stg_tmc_bookings"
 where booking_status in ('Canceled', 'Void')

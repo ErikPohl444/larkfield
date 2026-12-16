@@ -11,6 +11,7 @@ select
     try_cast(taxes_fees_usd as decimal(10,2)) as taxes_fees_usd,
     booking_status,
     source_channel,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,

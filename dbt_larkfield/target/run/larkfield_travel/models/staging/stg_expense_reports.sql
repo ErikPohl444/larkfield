@@ -1,6 +1,6 @@
 
   
-  create view "larkfield_dev"."main"."stg_expense_reports__dbt_tmp" as (
+  create view "larkfield_dev_larkfield"."main"."stg_expense_reports__dbt_tmp" as (
     select
     entry_id,
     report_id,
@@ -19,11 +19,12 @@
     receipt_description,
     trip_reference,
     comment,
+    customer_id,
     load_run_id,
     loaded_at,
     source_file,
     source_row_number,
     env
-from "larkfield_dev"."main"."raw_expense_reports"
-left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_expense_reports.employee_email)) = alias.alias_email
+from "larkfield_dev_larkfield"."main"."raw_expense_reports"
+left join "larkfield_dev_larkfield"."main"."email_alias_conversion" alias on lower(trim(raw_expense_reports.employee_email)) = alias.alias_email
   );

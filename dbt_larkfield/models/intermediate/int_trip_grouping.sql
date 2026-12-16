@@ -1,5 +1,5 @@
 with employees as (
-    select employee_id, work_email, legal_name, preferred_name from {{ ref('stg_hr_employees') }}
+    select employee_id, work_email, legal_name, preferred_name, customer_id from {{ ref('stg_hr_employees') }}
 ),
 tmc as (
     select 
@@ -8,7 +8,7 @@ tmc as (
         booking_id as record_id,
         coalesce(
             traveler_employee_id,
-            (select employee_id from employees where employees.work_email = tmc.traveler_email limit 1),
+            (select employee_id from employees where employees.work_email = tmc.traveler_email and employees.customer_id = tmc.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
         case 
@@ -17,12 +17,12 @@ tmc as (
         end as trip_id,
         case 
             when traveler_employee_id is not null then 1.0
-            when exists (select 1 from employees where employees.work_email = tmc.traveler_email) then 0.9
+            when exists (select 1 from employees where employees.work_email = tmc.traveler_email and employees.customer_id = tmc.customer_id) then 0.9
             else 0.6
         end as confidence,
         case 
             when traveler_employee_id is not null then 'Matched via traveler_employee_id'
-            when exists (select 1 from employees where employees.work_email = tmc.traveler_email) then 'Matched via traveler email'
+            when exists (select 1 from employees where employees.work_email = tmc.traveler_email and employees.customer_id = tmc.customer_id) then 'Matched via traveler email'
             else 'Unresolved employee ID, matched via name/email fallback'
         end as rationale,
         trip_start_date,
@@ -33,6 +33,7 @@ tmc as (
         record_locator,
         booking_id,
         total_booked_amount_usd as spend_usd,
+        customer_id,
         load_run_id,
         loaded_at,
         env
@@ -44,11 +45,11 @@ flights as (
         'flight_segments.csv' as source_file,
         fs.segment_id as record_id,
         coalesce(
-            (select employee_id from employees where lower(fs.traveler_name) like '%' || lower(preferred_name) || '%' limit 1),
+            (select employee_id from employees where lower(fs.traveler_name) like '%' || lower(preferred_name) || '%' and employees.customer_id = fs.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
         coalesce(
-            (select t.trip_id from tmc t where t.record_locator = fs.record_locator limit 1),
+            (select t.trip_id from tmc t where t.record_locator = fs.record_locator and t.customer_id = fs.customer_id limit 1),
             'NO_TRIP'
         ) as trip_id,
         0.8 as confidence,
@@ -61,6 +62,7 @@ flights as (
         fs.record_locator,
         cast(null as varchar) as booking_id,
         fs.fare_usd as spend_usd,
+        fs.customer_id,
         fs.load_run_id,
         fs.loaded_at,
         fs.env
@@ -72,12 +74,12 @@ hotels as (
         'hotel_stays.csv' as source_file,
         hs.stay_id as record_id,
         coalesce(
-            (select employee_id from employees where lower(hs.traveler_name) like '%' || lower(preferred_name) || '%' limit 1),
+            (select employee_id from employees where lower(hs.traveler_name) like '%' || lower(preferred_name) || '%' and employees.customer_id = hs.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
         coalesce(
-            (select t.trip_id from tmc t where t.booking_id = hs.booking_id limit 1),
-            (select t.trip_id from tmc t where t.destination_city = hs.hotel_city and hs.check_in between t.trip_start_date and t.trip_end_date limit 1),
+            (select t.trip_id from tmc t where t.booking_id = hs.booking_id and t.customer_id = hs.customer_id limit 1),
+            (select t.trip_id from tmc t where t.destination_city = hs.hotel_city and hs.check_in between t.trip_start_date and t.trip_end_date and t.customer_id = hs.customer_id limit 1),
             'NO_TRIP'
         ) as trip_id,
         case when hs.booking_id is not null then 0.9 else 0.6 end as confidence,
@@ -90,6 +92,7 @@ hotels as (
         cast(null as varchar) as record_locator,
         hs.booking_id,
         (hs.nights * hs.nightly_rate_usd + hs.taxes_fees_usd) as spend_usd,
+        hs.customer_id,
         hs.load_run_id,
         hs.loaded_at,
         hs.env
@@ -101,12 +104,12 @@ searches as (
         'obt_searches.csv' as source_file,
         s.search_id as record_id,
         coalesce(
-            (select employee_id from employees where employees.work_email = s.requester_email limit 1),
+            (select employee_id from employees where employees.work_email = s.requester_email and employees.customer_id = s.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
         case 
             when s.action = 'Booked' and s.booking_reference is not null then 
-                coalesce((select t.trip_id from tmc t where t.record_locator = s.booking_reference limit 1), 'NO_TRIP')
+                coalesce((select t.trip_id from tmc t where t.record_locator = s.booking_reference and t.customer_id = s.customer_id limit 1), 'NO_TRIP')
             else 'NO_TRIP'
         end as trip_id,
         0.9 as confidence,
@@ -119,6 +122,7 @@ searches as (
         s.booking_reference as record_locator,
         cast(null as varchar) as booking_id,
         s.selected_airfare_usd as spend_usd,
+        s.customer_id,
         s.load_run_id,
         s.loaded_at,
         s.env
@@ -130,11 +134,11 @@ cards as (
         'card_transactions.csv' as source_file,
         c.card_txn_id as record_id,
         coalesce(
-            (select employee_id from employees where employees.work_email = c.employee_email limit 1),
+            (select employee_id from employees where employees.work_email = c.employee_email and employees.customer_id = c.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
         coalesce(
-            (select t.trip_id from tmc t where c.transaction_date between t.trip_start_date - interval 3 day and t.trip_end_date + interval 3 day and c.merchant_city = t.destination_city limit 1),
+            (select t.trip_id from tmc t where c.transaction_date between t.trip_start_date - interval 3 day and t.trip_end_date + interval 3 day and c.merchant_city = t.destination_city and t.customer_id = c.customer_id limit 1),
             'NO_TRIP'
         ) as trip_id,
         0.7 as confidence,
@@ -147,6 +151,7 @@ cards as (
         cast(null as varchar) as record_locator,
         cast(null as varchar) as booking_id,
         c.amount_usd as spend_usd,
+        c.customer_id,
         c.load_run_id,
         c.loaded_at,
         c.env
@@ -159,12 +164,12 @@ expenses as (
         e.entry_id as record_id,
         coalesce(
             e.employee_number,
-            (select employee_id from employees where employees.work_email = e.employee_email limit 1),
+            (select employee_id from employees where employees.work_email = e.employee_email and employees.customer_id = e.customer_id limit 1),
             'UNKNOWN'
         ) as employee_id,
         coalesce(
-            (select t.trip_id from tmc t where t.record_locator = e.trip_reference limit 1),
-            (select t.trip_id from tmc t where e.txn_date between t.trip_start_date - interval 3 day and t.trip_end_date + interval 3 day and e.location_city = t.destination_city limit 1),
+            (select t.trip_id from tmc t where t.record_locator = e.trip_reference and t.customer_id = e.customer_id limit 1),
+            (select t.trip_id from tmc t where e.txn_date between t.trip_start_date - interval 3 day and t.trip_end_date + interval 3 day and e.location_city = t.destination_city and t.customer_id = e.customer_id limit 1),
             'NO_TRIP'
         ) as trip_id,
         case when e.trip_reference is not null then 0.9 else 0.6 end as confidence,
@@ -177,6 +182,7 @@ expenses as (
         e.trip_reference as record_locator,
         cast(null as varchar) as booking_id,
         e.amount_reporting as spend_usd,
+        e.customer_id,
         e.load_run_id,
         e.loaded_at,
         e.env

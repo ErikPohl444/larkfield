@@ -1,6 +1,6 @@
 # Codebase Walkthrough (`WALKTHROUGH.md`)
 
-This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, key logic, and instructions for execution across environments (`dev`, `stage`, `prod`).
+This document provides a comprehensive walkthrough of every component in the `larkfield` repository, detailing its purpose, architecture, multi-customer tenant design, environment wiring, and instructions for execution.
 
 ---
 
@@ -8,7 +8,8 @@ This document provides a comprehensive walkthrough of every component in the `la
 
 ```text
 larkfield/
-├── inbound/                      # Raw CSV extracts from 6 source systems + reference tables
+├── inbound/                      # Multi-customer tenant inbound subfolders
+│   └── larkfield/                # Larkfield Bio raw CSV extracts (6 systems + reference tables)
 ├── results/                      # Final case study deliverables and guides
 │   ├── linked_records.csv
 │   ├── trip_summary.csv
@@ -23,12 +24,13 @@ larkfield/
 │   ├── dbt_project.yml
 │   ├── profiles.yml              # Three-environment DuckDB targets (dev, stage, prod)
 │   ├── seeds/
+│   │   ├── customers.csv         # Customer tenant configuration seed
 │   │   └── email_alias_conversion.csv # Standard seed conversion table for email aliases
 │   ├── models/
 │   │   ├── staging/              # Cleaned and typed source views
 │   │   ├── intermediate/         # Entity resolution, trip grouping, and emissions calculation
 │   │   └── marts/                # Final deliverables (linked records, trip summary, review items, exceptions)
-└── run_pipeline.py               # Thin Python orchestrator script
+└── run_pipeline.py               # Thin Python orchestrator script with multi-tenant and multi-env support
 ```
 
 ---
@@ -36,15 +38,15 @@ larkfield/
 ## 2. Component Reference
 
 ### A. Orchestration & Runner (`run_pipeline.py`)
-- **What it does:** Acts as the thin Python orchestrator. It parses CLI flags (`--env dev|stage|prod`), connects to the environment-specific DuckDB database (`larkfield_{env}.duckdb`), computes SHA256 hashes of inbound CSVs, ingests raw tables with traceability metadata (`load_run_id`, `loaded_at`, `source_file`, `source_row_number`, `file_sha256`, `env`), executes `dbt seed`, `dbt run`, and `dbt test`, exports query results to `results/`, and generates executive summaries and documentation.
+- **What it does:** Acts as the thin Python orchestrator supporting multi-tenant customer separation (`--customer larkfield`) and environment targets (`--env dev|stage|prod`). It reads from `inbound/{customer}/`, computes SHA256 hashes, ingests raw tables with tenant and environment traceability (`customer_id`, `load_run_id`, `loaded_at`, `source_file`, `source_row_number`, `file_sha256`, `env`), executes `dbt seed`, `dbt run`, and `dbt test`, exports query results to `results/`, and generates executive summaries and documentation.
 - **How it does it:** Uses standard library `duckdb`, `subprocess`, `hashlib`, and `csv`.
 
-### B. Seed Conversion Table (`dbt_larkfield/seeds/email_alias_conversion.csv`)
-- **What it does:** Standard conversion table mapping legacy or abbreviated email aliases (e.g., `ana.munoz@old-larkfield.com`, `ananya.i@larkfieldbio.com`) to canonical `work_email` records.
-- **How it does it:** Loaded into DuckDB as a dbt seed table and joined in staging models (`stg_tmc_bookings`, `stg_card_transactions`, `stg_expense_reports`, `stg_obt_searches`) to ensure zero in-code hardcoding.
+### B. Customer & Alias Seeds (`dbt_larkfield/seeds/`)
+- **`customers.csv`:** Defines multi-tenant customer metadata (`customer_id`, `customer_name`, `home_currency`, `default_policy_set`, `status`).
+- **`email_alias_conversion.csv`:** Standard conversion table mapping legacy or abbreviated email aliases (e.g., `ana.munoz@old-larkfield.com`, `ananya.i@larkfieldbio.com`) to canonical `work_email` records without hardcoding.
 
 ### C. Staging Layer (`dbt_larkfield/models/staging/`)
-- **What it does:** Cleans, casts, and normalizes raw tables into typed views, attaching traceability and environment metadata.
+- **What it does:** Cleans, casts, and normalizes raw tables into typed views, attaching `customer_id`, traceability, and environment metadata.
 - **Key Files:** `stg_hr_employees.sql`, `stg_tmc_bookings.sql`, `stg_obt_searches.sql`, `stg_flight_segments.sql`, `stg_hotel_stays.sql`, `stg_card_transactions.sql`, `stg_expense_reports.sql`, `stg_airports.sql`, `stg_emission_factors.sql`, `stg_hotel_rate_caps.sql`, `stg_travel_policy_rules.sql`, and `schema.yml`.
 
 ### D. Intermediate Layer (`dbt_larkfield/models/intermediate/`)
@@ -61,17 +63,14 @@ larkfield/
 
 ---
 
-## 3. How to Run Across Environments
+## 3. How to Run Across Customers and Environments
 
-1. **Default (`dev`):**
+1. **Default (`--customer larkfield --env dev`):**
    ```bash
    python run_pipeline.py
    ```
-2. **Stage:**
+2. **Specify Customer and Environment:**
    ```bash
-   python run_pipeline.py --env stage
-   ```
-3. **Prod:**
-   ```bash
-   python run_pipeline.py --env prod
+   python run_pipeline.py --customer larkfield --env stage
+   python run_pipeline.py --customer larkfield --env prod
    ```
