@@ -1,0 +1,1960 @@
+{
+  "airports.csv": {
+    "row_count": 26,
+    "column_count": 6,
+    "weighted_nonconform_pct": 20.0,
+    "unweighted_nonconform_pct": 16.67,
+    "columns": {
+      "airport_code": {
+        "total_rows": 26,
+        "null_count": 0,
+        "distinct_count": 26,
+        "conforming_count": 26,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AMS",
+          "ATL",
+          "AUS",
+          "BER",
+          "BKK"
+        ]
+      },
+      "airport_name": {
+        "total_rows": 26,
+        "null_count": 0,
+        "distinct_count": 26,
+        "conforming_count": 26,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Adolfo Suarez Madrid-Barajas",
+          "Amsterdam Schiphol",
+          "Austin-Bergstrom",
+          "Berlin Brandenburg",
+          "Boston Logan"
+        ]
+      },
+      "city": {
+        "total_rows": 26,
+        "null_count": 0,
+        "distinct_count": 25,
+        "conforming_count": 26,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Amsterdam",
+          "Atlanta",
+          "Austin",
+          "Bangkok",
+          "Bengaluru"
+        ]
+      },
+      "country": {
+        "total_rows": 26,
+        "null_count": 0,
+        "distinct_count": 13,
+        "conforming_count": 0,
+        "non_conforming_count": 26,
+        "not_conform_pct": 100.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AE",
+          "AU",
+          "DE",
+          "ES",
+          "FR"
+        ]
+      },
+      "latitude": {
+        "total_rows": 26,
+        "null_count": 0,
+        "distinct_count": 26,
+        "conforming_count": 26,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "-33.9399",
+          "1.3644",
+          "13.1986",
+          "13.6900",
+          "25.2532"
+        ]
+      },
+      "longitude": {
+        "total_rows": 26,
+        "null_count": 0,
+        "distinct_count": 26,
+        "conforming_count": 26,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "-0.4543",
+          "-104.6737",
+          "-115.1537",
+          "-118.4085",
+          "-122.3088"
+        ]
+      }
+    }
+  },
+  "card_transactions.csv": {
+    "row_count": 45,
+    "column_count": 13,
+    "weighted_nonconform_pct": 9.23,
+    "unweighted_nonconform_pct": 7.69,
+    "columns": {
+      "card_txn_id": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 45,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "C2001",
+          "C2002",
+          "C2003",
+          "C2004",
+          "C2005"
+        ]
+      },
+      "employee_name_on_card": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 19,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AN Munoz",
+          "Ananya Iyer",
+          "Benjamin Adeyemi",
+          "Chris Walsh",
+          "Claire Wong"
+        ]
+      },
+      "employee_email": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 19,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "ana.munoz@old-larkfield.com",
+          "ananya.iyer@larkfieldbio.com",
+          "ben.adeyemi@larkfieldbio.com",
+          "claire.wong@larkfieldbio.com",
+          "cwalsh@larkfieldbio.com"
+        ]
+      },
+      "transaction_date": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 39,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-02-14",
+          "2025-03-03",
+          "2025-03-04",
+          "2025-03-05",
+          "2025-03-06"
+        ]
+      },
+      "post_date": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 41,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-02-16",
+          "2025-03-05",
+          "2025-03-08",
+          "2025-03-10",
+          "2025-03-11"
+        ]
+      },
+      "merchant_name": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 40,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Alaska Airlines",
+          "American Airlines",
+          "Austin Central Marriott",
+          "Berlin Central Hotel",
+          "British Airways"
+        ]
+      },
+      "merchant_city": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 25,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Amsterdam",
+          "Atlanta",
+          "Austin",
+          "Bangkok",
+          "Bengaluru"
+        ]
+      },
+      "merchant_country": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 13,
+        "conforming_count": 0,
+        "non_conforming_count": 45,
+        "not_conform_pct": 100.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AE",
+          "AU",
+          "DE",
+          "ES",
+          "FR"
+        ]
+      },
+      "amount_usd": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 43,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "-1920",
+          "1190",
+          "1197",
+          "1355",
+          "1410"
+        ]
+      },
+      "currency": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 1,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "USD"
+        ]
+      },
+      "merchant_category": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 10,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Airfare",
+          "Airfare refund",
+          "Fees",
+          "Ground transport",
+          "Lodging"
+        ]
+      },
+      "card_last4": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 19,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "1001",
+          "1002",
+          "1003",
+          "1004",
+          "1005"
+        ]
+      },
+      "approval_code": {
+        "total_rows": 45,
+        "null_count": 0,
+        "distinct_count": 45,
+        "conforming_count": 45,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "A109103",
+          "A151821",
+          "A227907",
+          "A235339",
+          "A255570"
+        ]
+      }
+    }
+  },
+  "emission_factors.csv": {
+    "row_count": 23,
+    "column_count": 6,
+    "weighted_nonconform_pct": 25.16,
+    "unweighted_nonconform_pct": 23.91,
+    "columns": {
+      "activity": {
+        "total_rows": 23,
+        "null_count": 0,
+        "distinct_count": 3,
+        "conforming_count": 23,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "flight",
+          "hotel",
+          "rail"
+        ]
+      },
+      "category": {
+        "total_rows": 23,
+        "null_count": 0,
+        "distinct_count": 17,
+        "conforming_count": 23,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "AE",
+          "AU",
+          "DE",
+          "ES",
+          "FR"
+        ]
+      },
+      "cabin": {
+        "total_rows": 23,
+        "null_count": 15,
+        "distinct_count": 5,
+        "conforming_count": 8,
+        "non_conforming_count": 15,
+        "not_conform_pct": 65.22,
+        "weight": 1.5,
+        "sample_values": [
+          "",
+          "Business",
+          "Economy",
+          "First",
+          "Premium Economy"
+        ]
+      },
+      "unit": {
+        "total_rows": 23,
+        "null_count": 0,
+        "distinct_count": 2,
+        "conforming_count": 23,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "passenger_km",
+          "room_night"
+        ]
+      },
+      "kgco2e_per_unit": {
+        "total_rows": 23,
+        "null_count": 0,
+        "distinct_count": 19,
+        "conforming_count": 23,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "0.035",
+          "0.148",
+          "0.151",
+          "0.227",
+          "0.237"
+        ]
+      },
+      "notes": {
+        "total_rows": 23,
+        "null_count": 18,
+        "distinct_count": 6,
+        "conforming_count": 5,
+        "non_conforming_count": 18,
+        "not_conform_pct": 78.26,
+        "weight": 1.0,
+        "sample_values": [
+          "",
+          "Segment distance 3700 km or more",
+          "Segment distance under 3700 km",
+          "Short haul first uses the business factor",
+          "Short haul premium economy uses the economy factor"
+        ]
+      }
+    }
+  },
+  "expense_reports.csv": {
+    "row_count": 43,
+    "column_count": 16,
+    "weighted_nonconform_pct": 22.08,
+    "unweighted_nonconform_pct": 19.48,
+    "columns": {
+      "Entry ID": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 43,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "X3001",
+          "X3002",
+          "X3003",
+          "X3004",
+          "X3005"
+        ]
+      },
+      "Report ID": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 20,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "R5001",
+          "R5002",
+          "R5003",
+          "R5004",
+          "R5005"
+        ]
+      },
+      "Employee Name": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Ana Munoz",
+          "Ananya Iyer",
+          "Benjamin Adeyemi",
+          "C. Walsh",
+          "Claire Wong"
+        ]
+      },
+      "Employee Email": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "ana.munoz@larkfieldbio.com",
+          "ananya.iyer@larkfieldbio.com",
+          "ben.adeyemi@larkfieldbio.com",
+          "claire.wong@larkfieldbio.com",
+          "cwalsh@larkfieldbio.com"
+        ]
+      },
+      "Employee Number": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "E1001",
+          "E1002",
+          "E1003",
+          "E1004",
+          "E1005"
+        ]
+      },
+      "Txn Date": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 37,
+        "conforming_count": 0,
+        "non_conforming_count": 43,
+        "not_conform_pct": 100.0,
+        "weight": 3.0,
+        "sample_values": [
+          "02-May-2025",
+          "03-Mar-2025",
+          "04-Mar-2025",
+          "05-Jun-2025",
+          "05-Mar-2025"
+        ]
+      },
+      "Vendor": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 38,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "Alaska Airlines",
+          "American Airlines",
+          "Austin Central Marriott",
+          "Berlin Central Hotel",
+          "British Airways"
+        ]
+      },
+      "Location City": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 25,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Amsterdam",
+          "Atlanta",
+          "Austin",
+          "Bangkok",
+          "Bengaluru"
+        ]
+      },
+      "Location Country": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 13,
+        "conforming_count": 0,
+        "non_conforming_count": 43,
+        "not_conform_pct": 100.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AE",
+          "AU",
+          "DE",
+          "ES",
+          "FR"
+        ]
+      },
+      "Amount (Reporting)": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 40,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "1190",
+          "1197",
+          "1355",
+          "1410",
+          "1414"
+        ]
+      },
+      "Reporting Currency": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 1,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "USD"
+        ]
+      },
+      "Expense Type": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 9,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "Airfare",
+          "Fees",
+          "Ground transport",
+          "Guest travel",
+          "Lodging"
+        ]
+      },
+      "Approval Status": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 2,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Approved",
+          "Pending"
+        ]
+      },
+      "Receipt Description": {
+        "total_rows": 43,
+        "null_count": 0,
+        "distinct_count": 40,
+        "conforming_count": 43,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "3 nights @ 489 + taxes.",
+          "AA e-ticket NYC2HX.",
+          "AA ticket DAL4JS.",
+          "AS e-ticket LAS9GO.",
+          "BA ticket LON7ML."
+        ]
+      },
+      "Trip Reference": {
+        "total_rows": 43,
+        "null_count": 6,
+        "distinct_count": 17,
+        "conforming_count": 37,
+        "non_conforming_count": 6,
+        "not_conform_pct": 13.95,
+        "weight": 3.0,
+        "sample_values": [
+          "",
+          "AUS4QP",
+          "BER8CT",
+          "DAL4JS",
+          "DEN4JY"
+        ]
+      },
+      "Comment": {
+        "total_rows": 43,
+        "null_count": 42,
+        "distinct_count": 2,
+        "conforming_count": 1,
+        "non_conforming_count": 42,
+        "not_conform_pct": 97.67,
+        "weight": 1.0,
+        "sample_values": [
+          "",
+          "Manager note: conference hotel sold out."
+        ]
+      }
+    }
+  },
+  "flight_segments.csv": {
+    "row_count": 33,
+    "column_count": 16,
+    "weighted_nonconform_pct": 15.82,
+    "unweighted_nonconform_pct": 13.07,
+    "columns": {
+      "segment_id": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 33,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "F1001",
+          "F1002",
+          "F1003",
+          "F1004",
+          "F1005"
+        ]
+      },
+      "booking_id": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "B1001",
+          "B1002",
+          "B1003",
+          "B1004",
+          "B1005"
+        ]
+      },
+      "record_locator": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AUS4QP",
+          "BER8CT",
+          "DAL4JS",
+          "DEN4JY",
+          "H8M2KQ"
+        ]
+      },
+      "traveler_name": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "A. Munoz",
+          "Ananya I.",
+          "Ben Adeyemi",
+          "C Wong",
+          "Chris Walsh"
+        ]
+      },
+      "depart_date": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 31,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-03-03",
+          "2025-03-08",
+          "2025-03-10",
+          "2025-03-13",
+          "2025-03-15"
+        ]
+      },
+      "depart_time": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 32,
+        "conforming_count": 0,
+        "non_conforming_count": 33,
+        "not_conform_pct": 100.0,
+        "weight": 3.0,
+        "sample_values": [
+          "03:05",
+          "04:10",
+          "07:00",
+          "07:05",
+          "07:30"
+        ]
+      },
+      "arrive_date": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 31,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-03-03",
+          "2025-03-09",
+          "2025-03-10",
+          "2025-03-13",
+          "2025-03-15"
+        ]
+      },
+      "arrive_time": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 31,
+        "conforming_count": 0,
+        "non_conforming_count": 33,
+        "not_conform_pct": 100.0,
+        "weight": 3.0,
+        "sample_values": [
+          "00:30",
+          "04:50",
+          "05:55",
+          "07:50",
+          "09:20"
+        ]
+      },
+      "depart_airport": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 23,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AMS",
+          "ATL",
+          "AUS",
+          "BER",
+          "BLR"
+        ]
+      },
+      "arrive_airport": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 23,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AMS",
+          "ATL",
+          "AUS",
+          "BER",
+          "BLR"
+        ]
+      },
+      "carrier": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 12,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "AA",
+          "AS",
+          "BA",
+          "DL",
+          "EK"
+        ]
+      },
+      "flight_number": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 33,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "AA1372",
+          "AA1373",
+          "AA234",
+          "AA235",
+          "AS624"
+        ]
+      },
+      "cabin": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 2,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Economy",
+          "Premium Economy"
+        ]
+      },
+      "ticket_status": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 3,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Canceled",
+          "Held",
+          "Ticketed"
+        ]
+      },
+      "ticket_number": {
+        "total_rows": 33,
+        "null_count": 3,
+        "distinct_count": 31,
+        "conforming_count": 30,
+        "non_conforming_count": 3,
+        "not_conform_pct": 9.09,
+        "weight": 1.0,
+        "sample_values": [
+          "",
+          "0160001002",
+          "0160001003",
+          "0160001004",
+          "0160001005"
+        ]
+      },
+      "fare_usd": {
+        "total_rows": 33,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 33,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "0",
+          "120.0",
+          "157.5",
+          "165.0",
+          "175.0"
+        ]
+      }
+    }
+  },
+  "hotel_rate_caps.csv": {
+    "row_count": 16,
+    "column_count": 2,
+    "weighted_nonconform_pct": 0.0,
+    "unweighted_nonconform_pct": 0.0,
+    "columns": {
+      "city": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Austin",
+          "Bangkok",
+          "Berlin",
+          "Dallas",
+          "Denver"
+        ]
+      },
+      "max_nightly_rate_usd": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 14,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "220",
+          "225",
+          "240",
+          "260",
+          "275"
+        ]
+      }
+    }
+  },
+  "hotel_stays.csv": {
+    "row_count": 18,
+    "column_count": 12,
+    "weighted_nonconform_pct": 1.36,
+    "unweighted_nonconform_pct": 0.93,
+    "columns": {
+      "stay_id": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "H1001",
+          "H1002",
+          "H1003",
+          "H1004",
+          "H1005"
+        ]
+      },
+      "booking_id": {
+        "total_rows": 18,
+        "null_count": 2,
+        "distinct_count": 17,
+        "conforming_count": 16,
+        "non_conforming_count": 2,
+        "not_conform_pct": 11.11,
+        "weight": 3.0,
+        "sample_values": [
+          "",
+          "B1001",
+          "B1002",
+          "B1003",
+          "B1004"
+        ]
+      },
+      "traveler_name": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "A. Munoz",
+          "Ananya I.",
+          "Ben Adeyemi",
+          "C Wong",
+          "Chris Walsh"
+        ]
+      },
+      "hotel_name": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Austin Central Marriott",
+          "Berlin Central Hotel",
+          "Cosmopolitan Las Vegas",
+          "Denver Renaissance",
+          "Denver Union Hotel"
+        ]
+      },
+      "hotel_city": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 14,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Austin",
+          "Berlin",
+          "Dallas",
+          "Denver",
+          "Las Vegas"
+        ]
+      },
+      "check_in": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 17,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "2025-03-03",
+          "2025-03-10",
+          "2025-03-15",
+          "2025-03-20",
+          "2025-04-02"
+        ]
+      },
+      "check_out": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 17,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "2025-03-08",
+          "2025-03-13",
+          "2025-03-17",
+          "2025-03-24",
+          "2025-04-07"
+        ]
+      },
+      "nights": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 5,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "7"
+        ]
+      },
+      "nightly_rate_usd": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 14,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "180",
+          "198",
+          "205",
+          "210",
+          "225"
+        ]
+      },
+      "taxes_fees_usd": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 17,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "117.6",
+          "147.0",
+          "165.2",
+          "173.6",
+          "184.8"
+        ]
+      },
+      "booking_status": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 1,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Confirmed"
+        ]
+      },
+      "source_channel": {
+        "total_rows": 18,
+        "null_count": 0,
+        "distinct_count": 5,
+        "conforming_count": 18,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Agent",
+          "Direct",
+          "HotelDirect",
+          "OBT",
+          "TMC"
+        ]
+      }
+    }
+  },
+  "hr_employees.csv": {
+    "row_count": 24,
+    "column_count": 13,
+    "weighted_nonconform_pct": 20.63,
+    "unweighted_nonconform_pct": 16.67,
+    "columns": {
+      "employee_id": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 24,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "E1001",
+          "E1002",
+          "E1003",
+          "E1004",
+          "E1005"
+        ]
+      },
+      "legal_name": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 24,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Am\u00e9lie Laurent",
+          "Ana Mu\u00f1oz",
+          "Ananya Iyer",
+          "Benjamin Adeyemi",
+          "Chris Walsh"
+        ]
+      },
+      "preferred_name": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 24,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Am\u00e9lie",
+          "Ana",
+          "Ananya",
+          "Ben",
+          "Chris"
+        ]
+      },
+      "work_email": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 24,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "amelie.laurent@larkfieldbio.com",
+          "ana.munoz@larkfieldbio.com",
+          "ananya.iyer@larkfieldbio.com",
+          "ben.adeyemi@larkfieldbio.com",
+          "claire.wong@larkfieldbio.com"
+        ]
+      },
+      "department": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 12,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "Customer Success",
+          "Engineering",
+          "Executive",
+          "Finance",
+          "Legal"
+        ]
+      },
+      "cost_center": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 12,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "CC-100 Executive",
+          "CC-120 Finance",
+          "CC-130 People",
+          "CC-140 Legal",
+          "CC-160 Ops"
+        ]
+      },
+      "manager_id": {
+        "total_rows": 24,
+        "null_count": 5,
+        "distinct_count": 7,
+        "conforming_count": 19,
+        "non_conforming_count": 5,
+        "not_conform_pct": 20.83,
+        "weight": 3.0,
+        "sample_values": [
+          "",
+          "E1007",
+          "E1009",
+          "E1017",
+          "E1018"
+        ]
+      },
+      "office_city": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 19,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Amsterdam",
+          "Atlanta",
+          "Austin",
+          "Bengaluru",
+          "Boston"
+        ]
+      },
+      "country": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 10,
+        "conforming_count": 0,
+        "non_conforming_count": 24,
+        "not_conform_pct": 100.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AE",
+          "EG",
+          "ES",
+          "FR",
+          "GB"
+        ]
+      },
+      "employment_status": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 2,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Active",
+          "Inactive"
+        ]
+      },
+      "start_date": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 24,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2016-01-11",
+          "2017-03-13",
+          "2018-04-09",
+          "2018-05-21",
+          "2019-06-03"
+        ]
+      },
+      "end_date": {
+        "total_rows": 24,
+        "null_count": 23,
+        "distinct_count": 2,
+        "conforming_count": 1,
+        "non_conforming_count": 23,
+        "not_conform_pct": 95.83,
+        "weight": 3.0,
+        "sample_values": [
+          "",
+          "2025-04-01"
+        ]
+      },
+      "title": {
+        "total_rows": 24,
+        "null_count": 0,
+        "distinct_count": 23,
+        "conforming_count": 24,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "Account Executive",
+          "Account Manager",
+          "Chief Operating Officer",
+          "Commercial Counsel",
+          "Controller"
+        ]
+      }
+    }
+  },
+  "obt_searches.csv": {
+    "row_count": 21,
+    "column_count": 15,
+    "weighted_nonconform_pct": 2.38,
+    "unweighted_nonconform_pct": 1.9,
+    "columns": {
+      "search_id": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 21,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "S4001",
+          "S4002",
+          "S4003",
+          "S4004",
+          "S4005"
+        ]
+      },
+      "search_timestamp": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 20,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-02-04 13:48",
+          "2025-02-17 13:48",
+          "2025-02-19 09:12",
+          "2025-03-06 09:12",
+          "2025-03-08 09:12"
+        ]
+      },
+      "requester_name": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 21,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Amelie Laurent",
+          "Ana Munoz",
+          "Ananya Iyer",
+          "Ben Adeyemi",
+          "Chris Walsh"
+        ]
+      },
+      "requester_email": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 21,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "amelie.laurent@larkfieldbio.com",
+          "ana.munoz@larkfieldbio.com",
+          "ananya.iyer@larkfieldbio.com",
+          "ben.adeyemi@larkfieldbio.com",
+          "claire.wong@larkfieldbio.com"
+        ]
+      },
+      "origin_airport": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 17,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AMS",
+          "ATL",
+          "AUS",
+          "BLR",
+          "BOS"
+        ]
+      },
+      "destination_airport": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AUS",
+          "BER",
+          "CDG",
+          "DEN",
+          "DFW"
+        ]
+      },
+      "depart_date": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 19,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-03-03",
+          "2025-03-10",
+          "2025-03-12",
+          "2025-03-15",
+          "2025-03-20"
+        ]
+      },
+      "return_date": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-03-08",
+          "2025-03-13",
+          "2025-03-17",
+          "2025-03-24",
+          "2025-03-28"
+        ]
+      },
+      "lowest_airfare_usd": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "1050",
+          "120",
+          "1320",
+          "1650",
+          "180"
+        ]
+      },
+      "selected_airfare_usd": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "0",
+          "1190",
+          "1410",
+          "1780",
+          "1920"
+        ]
+      },
+      "selected_hotel_rate_usd": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "180",
+          "190",
+          "198",
+          "205",
+          "210"
+        ]
+      },
+      "policy_status": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 2,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Exception",
+          "In policy"
+        ]
+      },
+      "result_count": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 18,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "12",
+          "16",
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      "action": {
+        "total_rows": 21,
+        "null_count": 0,
+        "distinct_count": 5,
+        "conforming_count": 21,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Abandoned",
+          "Agent booked",
+          "Booked",
+          "Held",
+          "Rebooked"
+        ]
+      },
+      "booking_reference": {
+        "total_rows": 21,
+        "null_count": 6,
+        "distinct_count": 16,
+        "conforming_count": 15,
+        "non_conforming_count": 6,
+        "not_conform_pct": 28.57,
+        "weight": 3.0,
+        "sample_values": [
+          "",
+          "AUS4QP",
+          "BER8CT",
+          "DAL4JS",
+          "DEN4JY"
+        ]
+      }
+    }
+  },
+  "tmc_bookings.csv": {
+    "row_count": 16,
+    "column_count": 18,
+    "weighted_nonconform_pct": 1.69,
+    "unweighted_nonconform_pct": 1.39,
+    "columns": {
+      "booking_id": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "B1001",
+          "B1002",
+          "B1003",
+          "B1004",
+          "B1005"
+        ]
+      },
+      "traveler_name": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "A. Munoz",
+          "Ananya I.",
+          "Ben Adeyemi",
+          "C Wong",
+          "Chris Walsh"
+        ]
+      },
+      "traveler_email": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "ana.munoz@old-larkfield.com",
+          "ananya.i@larkfieldbio.com",
+          "ben.adeyemi@larkfieldbio.com",
+          "claire.wong@larkfieldbio.com",
+          "cwalsh@larkfieldbio.com"
+        ]
+      },
+      "traveler_employee_id": {
+        "total_rows": 16,
+        "null_count": 4,
+        "distinct_count": 13,
+        "conforming_count": 12,
+        "non_conforming_count": 4,
+        "not_conform_pct": 25.0,
+        "weight": 3.0,
+        "sample_values": [
+          "",
+          "E1002",
+          "E1003",
+          "E1004",
+          "E1007"
+        ]
+      },
+      "booking_date": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 15,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-02-14",
+          "2025-03-03",
+          "2025-03-06",
+          "2025-03-07",
+          "2025-03-21"
+        ]
+      },
+      "trip_start_date": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 15,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-03-03",
+          "2025-03-10",
+          "2025-03-15",
+          "2025-03-20",
+          "2025-04-02"
+        ]
+      },
+      "trip_end_date": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 15,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "2025-03-08",
+          "2025-03-13",
+          "2025-03-17",
+          "2025-03-24",
+          "2025-04-07"
+        ]
+      },
+      "origin_airport": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 14,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AMS",
+          "ATL",
+          "BLR",
+          "DAL",
+          "DEN"
+        ]
+      },
+      "destination_airport": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 14,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AUS",
+          "BER",
+          "DEN",
+          "DFW",
+          "HND"
+        ]
+      },
+      "destination_city": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 14,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Austin",
+          "Berlin",
+          "Dallas",
+          "Denver",
+          "Las Vegas"
+        ]
+      },
+      "record_locator": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "AUS4QP",
+          "BER8CT",
+          "DAL4JS",
+          "DEN4JY",
+          "H8M2KQ"
+        ]
+      },
+      "source_channel": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 2,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Agent",
+          "OBT"
+        ]
+      },
+      "booking_status": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 3,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Exchanged",
+          "On hold",
+          "Ticketed"
+        ]
+      },
+      "itinerary_type": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 1,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "Flight+hotel"
+        ]
+      },
+      "total_booked_amount_usd": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "1050",
+          "1680",
+          "1775",
+          "1980",
+          "2032"
+        ]
+      },
+      "currency": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 1,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "USD"
+        ]
+      },
+      "trip_purpose": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 15,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.5,
+        "sample_values": [
+          "Board prep",
+          "Client renewal",
+          "Client workshop",
+          "Growth offsite",
+          "Guest speaker travel"
+        ]
+      },
+      "project_code": {
+        "total_rows": 16,
+        "null_count": 0,
+        "distinct_count": 16,
+        "conforming_count": 16,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "CUST-BER",
+          "CUST-MIA",
+          "ENG-HIRE",
+          "ENG-ML",
+          "EXEC-EVENT"
+        ]
+      }
+    }
+  },
+  "travel_policy_rules.csv": {
+    "row_count": 7,
+    "column_count": 3,
+    "weighted_nonconform_pct": 0.0,
+    "unweighted_nonconform_pct": 0.0,
+    "columns": {
+      "rule_id": {
+        "total_rows": 7,
+        "null_count": 0,
+        "distinct_count": 7,
+        "conforming_count": 7,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05"
+        ]
+      },
+      "rule_name": {
+        "total_rows": 7,
+        "null_count": 0,
+        "distinct_count": 7,
+        "conforming_count": 7,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 3.0,
+        "sample_values": [
+          "Advance purchase",
+          "Eligibility",
+          "Expense claims",
+          "Hotel city cap",
+          "Hotel nights"
+        ]
+      },
+      "description": {
+        "total_rows": 7,
+        "null_count": 0,
+        "distinct_count": 7,
+        "conforming_count": 7,
+        "non_conforming_count": 0,
+        "not_conform_pct": 0.0,
+        "weight": 1.0,
+        "sample_values": [
+          "Book air and hotel through the TMC or the booking tool.",
+          "Book flights at least 7 days before domestic travel and 14 days before international travel.",
+          "Claim every corporate card charge on an expense report with a receipt.",
+          "Hotel nights are reimbursable only when needed for business.",
+          "Nightly hotel rates should not exceed the cap for the city in hotel_rate_caps.csv. Rates above the cap need manager approval."
+        ]
+      }
+    }
+  }
+}
