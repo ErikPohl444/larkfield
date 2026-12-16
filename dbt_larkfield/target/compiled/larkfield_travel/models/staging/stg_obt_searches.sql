@@ -1,0 +1,23 @@
+select
+    search_id,
+    try_cast(search_timestamp as timestamp) as search_timestamp,
+    requester_name,
+    lower(trim(requester_email)) as raw_requester_email,
+    coalesce(alias.canonical_email, lower(trim(requester_email))) as requester_email,
+    origin_airport,
+    destination_airport,
+    try_cast(depart_date as date) as depart_date,
+    try_cast(return_date as date) as return_date,
+    try_cast(lowest_airfare_usd as decimal(10,2)) as lowest_airfare_usd,
+    try_cast(selected_airfare_usd as decimal(10,2)) as selected_airfare_usd,
+    try_cast(selected_hotel_rate_usd as decimal(10,2)) as selected_hotel_rate_usd,
+    policy_status,
+    try_cast(result_count as integer) as result_count,
+    action,
+    booking_reference,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield"."main"."raw_obt_searches"
+left join "larkfield"."main"."email_domain_aliases" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email

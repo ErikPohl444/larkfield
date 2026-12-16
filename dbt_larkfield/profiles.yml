@@ -1,0 +1,7 @@
+larkfield_travel:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '/Users/erikpohl/repos/larkfield/larkfield.duckdb'
+      threads: 4

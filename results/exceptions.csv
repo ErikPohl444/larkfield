@@ -1,0 +1,11 @@
+source_file,row_number,record_id,exception_type,rejection_reason,run_id,loaded_at
+flight_segments.csv,1,F1019,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+flight_segments.csv,2,F1020,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+flight_segments.csv,3,F1027,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+flight_segments.csv,4,F1028,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+flight_segments.csv,5,F1029,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+flight_segments.csv,6,F1030,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+flight_segments.csv,7,F1031,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+hotel_stays.csv,1,H1011,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+hotel_stays.csv,2,H1013,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587
+hotel_stays.csv,3,H1018,Unresolved Employee ID,Employee ID was null or unresolvable in HR roster,RUN-20261216-174107,2026-12-16 17:41:07.092587

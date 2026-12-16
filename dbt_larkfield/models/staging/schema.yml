@@ -1,0 +1,53 @@
+version: 2
+
+sources:
+  - name: larkfield_raw
+    schema: main
+    tables:
+      - name: raw_hr_employees
+      - name: raw_tmc_bookings
+      - name: raw_obt_searches
+      - name: raw_flight_segments
+      - name: raw_hotel_stays
+      - name: raw_card_transactions
+      - name: raw_expense_reports
+      - name: raw_airports
+      - name: raw_emission_factors
+      - name: raw_hotel_rate_caps
+      - name: raw_travel_policy_rules
+
+models:
+  - name: stg_hr_employees
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+      - name: work_email
+        tests: [unique, not_null]
+  - name: stg_tmc_bookings
+    columns:
+      - name: booking_id
+        tests: [unique, not_null]
+  - name: stg_obt_searches
+    columns:
+      - name: search_id
+        tests: [unique, not_null]
+  - name: stg_flight_segments
+    columns:
+      - name: segment_id
+        tests: [unique, not_null]
+  - name: stg_hotel_stays
+    columns:
+      - name: stay_id
+        tests: [unique, not_null]
+  - name: stg_card_transactions
+    columns:
+      - name: card_txn_id
+        tests: [unique, not_null]
+  - name: stg_expense_reports
+    columns:
+      - name: entry_id
+        tests: [unique, not_null]
+  - name: stg_airports
+    columns:
+      - name: airport_code
+        tests: [unique, not_null]

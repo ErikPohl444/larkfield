@@ -1,0 +1,11 @@
+
+    
+    
+    truncate table "larkfield"."main"."email_domain_aliases";
+    -- dbt seed --
+    
+          COPY "larkfield"."main"."email_domain_aliases" FROM '/Users/erikpohl/repos/larkfield/dbt_larkfield/seeds/email_domain_aliases.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

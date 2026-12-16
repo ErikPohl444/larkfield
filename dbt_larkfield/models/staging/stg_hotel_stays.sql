@@ -1,0 +1,18 @@
+select
+    stay_id,
+    booking_id,
+    traveler_name,
+    hotel_name,
+    hotel_city,
+    try_cast(check_in as date) as check_in,
+    try_cast(check_out as date) as check_out,
+    try_cast(nights as integer) as nights,
+    try_cast(nightly_rate_usd as decimal(10,2)) as nightly_rate_usd,
+    try_cast(taxes_fees_usd as decimal(10,2)) as taxes_fees_usd,
+    booking_status,
+    source_channel,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from {{ source('larkfield_raw', 'raw_hotel_stays') }}

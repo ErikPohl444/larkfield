@@ -1,0 +1,25 @@
+
+  
+  create view "larkfield"."main"."stg_card_transactions__dbt_tmp" as (
+    select
+    card_txn_id,
+    employee_name_on_card,
+    lower(trim(employee_email)) as raw_employee_email,
+    coalesce(alias.canonical_email, lower(trim(employee_email))) as employee_email,
+    try_cast(transaction_date as date) as transaction_date,
+    try_cast(post_date as date) as post_date,
+    merchant_name,
+    merchant_city,
+    merchant_country,
+    try_cast(amount_usd as decimal(10,2)) as amount_usd,
+    currency,
+    merchant_category,
+    card_last4,
+    approval_code,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield"."main"."raw_card_transactions"
+left join "larkfield"."main"."email_domain_aliases" alias on lower(trim(raw_card_transactions.employee_email)) = alias.alias_email
+  );

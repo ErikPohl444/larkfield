@@ -1,0 +1,28 @@
+
+  
+  create view "larkfield"."main"."stg_expense_reports__dbt_tmp" as (
+    select
+    entry_id,
+    report_id,
+    employee_name,
+    lower(trim(employee_email)) as raw_employee_email,
+    coalesce(alias.canonical_email, lower(trim(employee_email))) as employee_email,
+    employee_number,
+    try_cast(strptime(txn_date, '%d-%b-%Y') as date) as txn_date,
+    vendor,
+    location_city,
+    location_country,
+    try_cast(amount_reporting as decimal(10,2)) as amount_reporting,
+    reporting_currency,
+    expense_type,
+    approval_status,
+    receipt_description,
+    trip_reference,
+    comment,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield"."main"."raw_expense_reports"
+left join "larkfield"."main"."email_domain_aliases" alias on lower(trim(raw_expense_reports.employee_email)) = alias.alias_email
+  );

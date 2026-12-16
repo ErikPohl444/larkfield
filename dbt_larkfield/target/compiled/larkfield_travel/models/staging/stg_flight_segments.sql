@@ -1,0 +1,22 @@
+select
+    segment_id,
+    booking_id,
+    record_locator,
+    traveler_name,
+    try_cast(depart_date as date) as depart_date,
+    depart_time,
+    try_cast(arrive_date as date) as arrive_date,
+    arrive_time,
+    depart_airport,
+    arrive_airport,
+    carrier,
+    flight_number,
+    cabin,
+    ticket_status,
+    ticket_number,
+    try_cast(fare_usd as decimal(10,2)) as fare_usd,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield"."main"."raw_flight_segments"
