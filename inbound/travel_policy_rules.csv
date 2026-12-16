@@ -1,0 +1,8 @@
+rule_id,rule_name,description
+P01,Hotel city cap,Nightly hotel rates should not exceed the cap for the city in hotel_rate_caps.csv. Rates above the cap need manager approval.
+P02,Advance purchase,Book flights at least 7 days before domestic travel and 14 days before international travel.
+P03,Managed booking,Book air and hotel through the TMC or the booking tool.
+P04,Expense claims,Claim every corporate card charge on an expense report with a receipt.
+P05,Eligibility,Only active employees may book travel or claim expenses.
+P06,Personal expenses,Personal expenses are not reimbursable.
+P07,Hotel nights,Hotel nights are reimbursable only when needed for business.
