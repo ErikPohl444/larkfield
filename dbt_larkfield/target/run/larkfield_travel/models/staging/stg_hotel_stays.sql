@@ -1,6 +1,6 @@
 
   
-  create view "larkfield"."main"."stg_hotel_stays__dbt_tmp" as (
+  create view "larkfield_dev"."main"."stg_hotel_stays__dbt_tmp" as (
     select
     stay_id,
     booking_id,
@@ -17,6 +17,7 @@
     load_run_id,
     loaded_at,
     source_file,
-    source_row_number
-from "larkfield"."main"."raw_hotel_stays"
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_hotel_stays"
   );

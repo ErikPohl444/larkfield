@@ -4,7 +4,7 @@
     
 
     create  table
-      "larkfield"."main"."int_entity_resolution__dbt_tmp"
+      "larkfield_dev"."main"."int_entity_resolution__dbt_tmp"
   
     as (
       select
@@ -13,7 +13,7 @@
     emp.work_email,
     'HR_DIRECT' as match_method,
     1.0 as confidence
-from "larkfield"."main"."stg_hr_employees" emp
+from "larkfield_dev"."main"."stg_hr_employees" emp
 union all
 -- We can build a comprehensive view or mapping for all source records
 select 

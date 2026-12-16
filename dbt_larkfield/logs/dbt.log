@@ -11736,3 +11736,2397 @@ having count(*) > 1
 [0m12:41:13.025257 [info ] [Thread-2 (]: 15 of 18 START test unique_stg_hr_employees_employee_id ........................ [RUN]
 [0m12:41:13.025610 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e, now test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d)
 [0m12:41:13.025931 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5, now test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6)
+[0m13:11:05.050076 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106e64380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1071f3ce0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1071f3a10>]}
+
+
+============================== 13:11:05.052771 | 6618ccfa-59d5-4a92-ba9f-501cac880026 ==============================
+[0m13:11:05.052771 [info ] [MainThread]: Running with dbt=1.7.15
+[0m13:11:05.053100 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/Users/erikpohl/repos/larkfield/dbt_larkfield', 'fail_fast': 'False', 'warn_error': 'None', 'log_path': '/Users/erikpohl/repos/larkfield/dbt_larkfield/logs', 'version_check': 'True', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'log_format': 'default', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt seed --target dev --profiles-dir /Users/erikpohl/repos/larkfield/dbt_larkfield --project-dir /Users/erikpohl/repos/larkfield/dbt_larkfield', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m13:11:05.155285 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107262d20>]}
+[0m13:11:05.181936 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1072ddac0>]}
+[0m13:11:05.182678 [info ] [MainThread]: Registered adapter: duckdb=1.7.4
+[0m13:11:05.195221 [debug] [MainThread]: checksum: 02b6fe395628bfd75484d7fc45ef4f23f15187bb08c289e78b89b680ada615aa, vars: {}, profile: , target: dev, version: 1.7.15
+[0m13:11:05.202385 [info ] [MainThread]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m13:11:05.202642 [debug] [MainThread]: previous checksum: 02b6fe395628bfd75484d7fc45ef4f23f15187bb08c289e78b89b680ada615aa, current checksum: e4cfa841c1cf2b310128daf3fe81590497b767fe3788aa75c7f0bcc4959f94d1
+[0m13:11:05.202791 [info ] [MainThread]: Unable to do partial parsing because profile has changed
+[0m13:11:05.202956 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107434710>]}
+[0m13:11:05.788423 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1074f4e30>]}
+[0m13:11:05.796623 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1074f6ea0>]}
+[0m13:11:05.796901 [info ] [MainThread]: Found 18 models, 1 seed, 18 tests, 11 sources, 0 exposures, 0 metrics, 394 macros, 0 groups, 0 semantic models
+[0m13:11:05.797098 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1073b2b10>]}
+[0m13:11:05.798569 [info ] [MainThread]: 
+[0m13:11:05.798979 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:11:05.799526 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_larkfield_dev'
+[0m13:11:05.804966 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev"
+[0m13:11:05.805145 [debug] [ThreadPool]: On list_larkfield_dev: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "list_larkfield_dev"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where catalog_name = '"larkfield_dev"'
+    
+  
+  
+[0m13:11:05.805299 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:11:05.826132 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:05.827259 [debug] [ThreadPool]: On list_larkfield_dev: Close
+[0m13:11:05.828507 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_larkfield_dev, now create_larkfield_dev_main)
+[0m13:11:05.828821 [debug] [ThreadPool]: Creating schema "database: "larkfield_dev"
+schema: "main"
+"
+[0m13:11:05.832274 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:05.832465 [debug] [ThreadPool]: On create_larkfield_dev_main: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "create_larkfield_dev_main"} */
+
+    
+        select type from duckdb_databases()
+        where database_name='larkfield_dev'
+        and type='sqlite'
+    
+  
+[0m13:11:05.832612 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:11:05.837298 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:05.838185 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:05.838332 [debug] [ThreadPool]: On create_larkfield_dev_main: BEGIN
+[0m13:11:05.838522 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:05.838645 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:05.838770 [debug] [ThreadPool]: On create_larkfield_dev_main: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "create_larkfield_dev_main"} */
+
+    
+    
+        create schema if not exists "larkfield_dev"."main"
+    
+[0m13:11:05.839002 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:05.839423 [debug] [ThreadPool]: On create_larkfield_dev_main: COMMIT
+[0m13:11:05.839558 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:05.839682 [debug] [ThreadPool]: On create_larkfield_dev_main: COMMIT
+[0m13:11:05.839869 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:05.839997 [debug] [ThreadPool]: On create_larkfield_dev_main: Close
+[0m13:11:05.841697 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_larkfield_dev_main, now list_larkfield_dev_main)
+[0m13:11:05.844238 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev_main"
+[0m13:11:05.844404 [debug] [ThreadPool]: On list_larkfield_dev_main: BEGIN
+[0m13:11:05.844541 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:11:05.849374 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:05.849535 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev_main"
+[0m13:11:05.849678 [debug] [ThreadPool]: On list_larkfield_dev_main: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "list_larkfield_dev_main"} */
+select
+      'larkfield_dev' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main'
+    and table_catalog = 'larkfield_dev'
+  
+[0m13:11:05.866921 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:05.867661 [debug] [ThreadPool]: On list_larkfield_dev_main: ROLLBACK
+[0m13:11:05.868836 [debug] [ThreadPool]: Failed to rollback 'list_larkfield_dev_main'
+[0m13:11:05.868995 [debug] [ThreadPool]: On list_larkfield_dev_main: Close
+[0m13:11:05.871172 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10738c140>]}
+[0m13:11:05.871388 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:05.871608 [debug] [MainThread]: On master: BEGIN
+[0m13:11:05.871753 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:11:05.876378 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:05.876541 [debug] [MainThread]: On master: COMMIT
+[0m13:11:05.876677 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:05.876798 [debug] [MainThread]: On master: COMMIT
+[0m13:11:05.876972 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:05.877100 [debug] [MainThread]: On master: Close
+[0m13:11:05.878070 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:11:05.878228 [info ] [MainThread]: 
+[0m13:11:05.879769 [debug] [Thread-1 (]: Began running node seed.larkfield_travel.email_alias_conversion
+[0m13:11:05.880128 [info ] [Thread-1 (]: 1 of 1 START seed file main.email_alias_conversion ............................. [RUN]
+[0m13:11:05.880458 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_larkfield_dev_main, now seed.larkfield_travel.email_alias_conversion)
+[0m13:11:05.880888 [debug] [Thread-1 (]: Began compiling node seed.larkfield_travel.email_alias_conversion
+[0m13:11:05.881157 [debug] [Thread-1 (]: Timing info for seed.larkfield_travel.email_alias_conversion (compile): 13:11:05.881026 => 13:11:05.881031
+[0m13:11:05.881356 [debug] [Thread-1 (]: Began executing node seed.larkfield_travel.email_alias_conversion
+[0m13:11:05.895538 [debug] [Thread-1 (]: Using duckdb connection "seed.larkfield_travel.email_alias_conversion"
+[0m13:11:05.895727 [debug] [Thread-1 (]: On seed.larkfield_travel.email_alias_conversion: BEGIN
+[0m13:11:05.895914 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:05.901059 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:05.901257 [debug] [Thread-1 (]: Using duckdb connection "seed.larkfield_travel.email_alias_conversion"
+[0m13:11:05.901427 [debug] [Thread-1 (]: On seed.larkfield_travel.email_alias_conversion: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "seed.larkfield_travel.email_alias_conversion"} */
+
+    create table "larkfield_dev"."main"."email_alias_conversion" ("alias_email" text,"alias_domain" text,"canonical_email" text,"canonical_domain" text,"alias_type" text,"source_system" text,"effective_from" date,"notes" text)
+  
+[0m13:11:05.901713 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:05.907095 [debug] [Thread-1 (]: Using duckdb connection "seed.larkfield_travel.email_alias_conversion"
+[0m13:11:05.907282 [debug] [Thread-1 (]: On seed.larkfield_travel.email_alias_conversion: 
+          COPY "larkfield_dev"."main"."email_alias_conversion" FROM '/Users/erikpohl/repos/larkfield/dbt_larkfield/seeds/email_alias_conversion.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        ...
+[0m13:11:05.910143 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:05.912996 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.larkfield_travel.email_alias_conversion"
+[0m13:11:05.922096 [debug] [Thread-1 (]: On seed.larkfield_travel.email_alias_conversion: COMMIT
+[0m13:11:05.922291 [debug] [Thread-1 (]: Using duckdb connection "seed.larkfield_travel.email_alias_conversion"
+[0m13:11:05.922454 [debug] [Thread-1 (]: On seed.larkfield_travel.email_alias_conversion: COMMIT
+[0m13:11:05.922929 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:05.923394 [debug] [Thread-1 (]: Timing info for seed.larkfield_travel.email_alias_conversion (execute): 13:11:05.881480 => 13:11:05.923289
+[0m13:11:05.923562 [debug] [Thread-1 (]: On seed.larkfield_travel.email_alias_conversion: Close
+[0m13:11:05.934200 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '6618ccfa-59d5-4a92-ba9f-501cac880026', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10756d490>]}
+[0m13:11:05.934460 [info ] [Thread-1 (]: 1 of 1 OK loaded seed file main.email_alias_conversion ......................... [[32mINSERT 3[0m in 0.05s]
+[0m13:11:05.934733 [debug] [Thread-1 (]: Finished running node seed.larkfield_travel.email_alias_conversion
+[0m13:11:05.935416 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:05.935567 [debug] [MainThread]: On master: BEGIN
+[0m13:11:05.935689 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:11:05.955415 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:05.955599 [debug] [MainThread]: On master: COMMIT
+[0m13:11:05.955731 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:05.955856 [debug] [MainThread]: On master: COMMIT
+[0m13:11:05.956028 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:05.956152 [debug] [MainThread]: On master: Close
+[0m13:11:05.957063 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:11:05.957195 [debug] [MainThread]: Connection 'seed.larkfield_travel.email_alias_conversion' was properly closed.
+[0m13:11:05.957335 [info ] [MainThread]: 
+[0m13:11:05.957482 [info ] [MainThread]: Finished running 1 seed in 0 hours 0 minutes and 0.16 seconds (0.16s).
+[0m13:11:05.957778 [debug] [MainThread]: Command end result
+[0m13:11:05.962930 [info ] [MainThread]: 
+[0m13:11:05.963123 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:11:05.963277 [info ] [MainThread]: 
+[0m13:11:05.963469 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+[0m13:11:05.969894 [debug] [MainThread]: Resource report: {"command_name": "seed", "command_success": true, "command_wall_clock_time": 0.961234, "process_user_time": 1.638505, "process_kernel_time": 0.189325, "process_mem_max_rss": "137379840", "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m13:11:05.970132 [debug] [MainThread]: Command `dbt seed` succeeded at 13:11:05.970078 after 0.96 seconds
+[0m13:11:05.970298 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106e64380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107260c20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107260470>]}
+[0m13:11:05.970456 [debug] [MainThread]: Flushing usage events
+[0m13:11:07.601143 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1073d84a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1074bfe00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1074bf920>]}
+
+
+============================== 13:11:07.603350 | d0547988-9318-401d-9c57-d00bead78b60 ==============================
+[0m13:11:07.603350 [info ] [MainThread]: Running with dbt=1.7.15
+[0m13:11:07.603663 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'version_check': 'True', 'log_path': '/Users/erikpohl/repos/larkfield/dbt_larkfield/logs', 'debug': 'False', 'profiles_dir': '/Users/erikpohl/repos/larkfield/dbt_larkfield', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'invocation_command': 'dbt run --target dev --profiles-dir /Users/erikpohl/repos/larkfield/dbt_larkfield --project-dir /Users/erikpohl/repos/larkfield/dbt_larkfield', 'log_format': 'default', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m13:11:07.754682 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107507d70>]}
+[0m13:11:07.813944 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107556a50>]}
+[0m13:11:07.814561 [info ] [MainThread]: Registered adapter: duckdb=1.7.4
+[0m13:11:07.822754 [debug] [MainThread]: checksum: 02b6fe395628bfd75484d7fc45ef4f23f15187bb08c289e78b89b680ada615aa, vars: {}, profile: , target: dev, version: 1.7.15
+[0m13:11:07.869201 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m13:11:07.869411 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m13:11:07.872856 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1075bca10>]}
+[0m13:11:07.880326 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107602ab0>]}
+[0m13:11:07.880578 [info ] [MainThread]: Found 18 models, 1 seed, 18 tests, 11 sources, 0 exposures, 0 metrics, 394 macros, 0 groups, 0 semantic models
+[0m13:11:07.880757 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107536210>]}
+[0m13:11:07.882313 [info ] [MainThread]: 
+[0m13:11:07.882702 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:11:07.883505 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_larkfield_dev'
+[0m13:11:07.889012 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev"
+[0m13:11:07.889187 [debug] [ThreadPool]: On list_larkfield_dev: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "list_larkfield_dev"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where catalog_name = '"larkfield_dev"'
+    
+  
+  
+[0m13:11:07.889334 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:11:07.895238 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:07.896002 [debug] [ThreadPool]: On list_larkfield_dev: Close
+[0m13:11:07.897169 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_larkfield_dev, now create_larkfield_dev_main)
+[0m13:11:07.897469 [debug] [ThreadPool]: Creating schema "database: "larkfield_dev"
+schema: "main"
+"
+[0m13:11:07.900474 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:07.900633 [debug] [ThreadPool]: On create_larkfield_dev_main: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "create_larkfield_dev_main"} */
+
+    
+        select type from duckdb_databases()
+        where database_name='larkfield_dev'
+        and type='sqlite'
+    
+  
+[0m13:11:07.900766 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:11:07.905119 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:07.905835 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:07.905974 [debug] [ThreadPool]: On create_larkfield_dev_main: BEGIN
+[0m13:11:07.906169 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:07.906286 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:07.906405 [debug] [ThreadPool]: On create_larkfield_dev_main: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "create_larkfield_dev_main"} */
+
+    
+    
+        create schema if not exists "larkfield_dev"."main"
+    
+[0m13:11:07.906683 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:07.907092 [debug] [ThreadPool]: On create_larkfield_dev_main: COMMIT
+[0m13:11:07.907231 [debug] [ThreadPool]: Using duckdb connection "create_larkfield_dev_main"
+[0m13:11:07.907355 [debug] [ThreadPool]: On create_larkfield_dev_main: COMMIT
+[0m13:11:07.907538 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:07.907661 [debug] [ThreadPool]: On create_larkfield_dev_main: Close
+[0m13:11:07.909289 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_larkfield_dev_main, now list_larkfield_dev_main)
+[0m13:11:07.912028 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev_main"
+[0m13:11:07.912182 [debug] [ThreadPool]: On list_larkfield_dev_main: BEGIN
+[0m13:11:07.912415 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:11:07.916874 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:07.917025 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev_main"
+[0m13:11:07.917193 [debug] [ThreadPool]: On list_larkfield_dev_main: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "list_larkfield_dev_main"} */
+select
+      'larkfield_dev' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main'
+    and table_catalog = 'larkfield_dev'
+  
+[0m13:11:07.931342 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:07.932029 [debug] [ThreadPool]: On list_larkfield_dev_main: ROLLBACK
+[0m13:11:07.932689 [debug] [ThreadPool]: Failed to rollback 'list_larkfield_dev_main'
+[0m13:11:07.932831 [debug] [ThreadPool]: On list_larkfield_dev_main: Close
+[0m13:11:07.934853 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106e26a80>]}
+[0m13:11:07.935036 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:07.935153 [debug] [MainThread]: On master: BEGIN
+[0m13:11:07.935260 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:11:07.939425 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:07.939583 [debug] [MainThread]: On master: COMMIT
+[0m13:11:07.939710 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:07.939826 [debug] [MainThread]: On master: COMMIT
+[0m13:11:07.940002 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:07.940121 [debug] [MainThread]: On master: Close
+[0m13:11:07.940950 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:11:07.941092 [info ] [MainThread]: 
+[0m13:11:07.942222 [debug] [Thread-1 (]: Began running node model.larkfield_travel.fct_review_items
+[0m13:11:07.942422 [debug] [Thread-2 (]: Began running node model.larkfield_travel.stg_airports
+[0m13:11:07.942624 [info ] [Thread-1 (]: 1 of 18 START sql table model main.fct_review_items ............................ [RUN]
+[0m13:11:07.942830 [info ] [Thread-2 (]: 2 of 18 START sql view model main.stg_airports ................................. [RUN]
+[0m13:11:07.943011 [debug] [Thread-3 (]: Began running node model.larkfield_travel.stg_card_transactions
+[0m13:11:07.943437 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_larkfield_dev_main, now model.larkfield_travel.fct_review_items)
+[0m13:11:07.943615 [debug] [Thread-4 (]: Began running node model.larkfield_travel.stg_emission_factors
+[0m13:11:07.943913 [debug] [Thread-2 (]: Acquiring new duckdb connection 'model.larkfield_travel.stg_airports'
+[0m13:11:07.944089 [info ] [Thread-3 (]: 3 of 18 START sql view model main.stg_card_transactions ........................ [RUN]
+[0m13:11:07.944259 [debug] [Thread-1 (]: Began compiling node model.larkfield_travel.fct_review_items
+[0m13:11:07.944429 [info ] [Thread-4 (]: 4 of 18 START sql view model main.stg_emission_factors ......................... [RUN]
+[0m13:11:07.944588 [debug] [Thread-2 (]: Began compiling node model.larkfield_travel.stg_airports
+[0m13:11:07.944866 [debug] [Thread-3 (]: Acquiring new duckdb connection 'model.larkfield_travel.stg_card_transactions'
+[0m13:11:07.947850 [debug] [Thread-1 (]: Writing injected SQL for node "model.larkfield_travel.fct_review_items"
+[0m13:11:07.948172 [debug] [Thread-4 (]: Acquiring new duckdb connection 'model.larkfield_travel.stg_emission_factors'
+[0m13:11:07.949384 [debug] [Thread-2 (]: Writing injected SQL for node "model.larkfield_travel.stg_airports"
+[0m13:11:07.949557 [debug] [Thread-3 (]: Began compiling node model.larkfield_travel.stg_card_transactions
+[0m13:11:07.949758 [debug] [Thread-4 (]: Began compiling node model.larkfield_travel.stg_emission_factors
+[0m13:11:07.951215 [debug] [Thread-3 (]: Writing injected SQL for node "model.larkfield_travel.stg_card_transactions"
+[0m13:11:07.952368 [debug] [Thread-4 (]: Writing injected SQL for node "model.larkfield_travel.stg_emission_factors"
+[0m13:11:07.952726 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.stg_airports (compile): 13:11:07.948279 => 13:11:07.952616
+[0m13:11:07.953030 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.fct_review_items (compile): 13:11:07.944971 => 13:11:07.952902
+[0m13:11:07.953186 [debug] [Thread-2 (]: Began executing node model.larkfield_travel.stg_airports
+[0m13:11:07.953418 [debug] [Thread-1 (]: Began executing node model.larkfield_travel.fct_review_items
+[0m13:11:07.959709 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.stg_card_transactions (compile): 13:11:07.949911 => 13:11:07.959606
+[0m13:11:07.959941 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.stg_emission_factors (compile): 13:11:07.951338 => 13:11:07.959810
+[0m13:11:07.975366 [debug] [Thread-1 (]: Writing runtime sql for node "model.larkfield_travel.fct_review_items"
+[0m13:11:07.977703 [debug] [Thread-2 (]: Writing runtime sql for node "model.larkfield_travel.stg_airports"
+[0m13:11:07.977888 [debug] [Thread-3 (]: Began executing node model.larkfield_travel.stg_card_transactions
+[0m13:11:07.978057 [debug] [Thread-4 (]: Began executing node model.larkfield_travel.stg_emission_factors
+[0m13:11:07.979920 [debug] [Thread-3 (]: Writing runtime sql for node "model.larkfield_travel.stg_card_transactions"
+[0m13:11:07.981993 [debug] [Thread-4 (]: Writing runtime sql for node "model.larkfield_travel.stg_emission_factors"
+[0m13:11:07.982696 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_review_items"
+[0m13:11:07.982914 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_airports"
+[0m13:11:07.983111 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_card_transactions"
+[0m13:11:07.983277 [debug] [Thread-1 (]: On model.larkfield_travel.fct_review_items: BEGIN
+[0m13:11:07.983484 [debug] [Thread-2 (]: On model.larkfield_travel.stg_airports: BEGIN
+[0m13:11:07.983716 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_emission_factors"
+[0m13:11:07.984014 [debug] [Thread-3 (]: On model.larkfield_travel.stg_card_transactions: BEGIN
+[0m13:11:07.984199 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:07.984369 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m13:11:07.984538 [debug] [Thread-4 (]: On model.larkfield_travel.stg_emission_factors: BEGIN
+[0m13:11:07.984702 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m13:11:07.984921 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m13:11:07.989287 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.989477 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_review_items"
+[0m13:11:07.989633 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.989843 [debug] [Thread-1 (]: On model.larkfield_travel.fct_review_items: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_review_items"} */
+
+  
+    
+    
+
+    create  table
+      "larkfield_dev"."main"."fct_review_items__dbt_tmp"
+  
+    as (
+      select
+    1 as rank,
+    'Policy Compliance' as category,
+    'High' as severity,
+    'tmc_bookings:B1001;hotel_stays:H1001' as related_record_ids,
+    'Hotel nightly rate exceeds city rate cap without manager approval.' as summary,
+    'Finance team should review hotel rate cap exceptions and enforce pre-approval.' as recommended_action,
+    0.95 as confidence
+union all
+select
+    2 as rank,
+    'Data Hygiene' as category,
+    'Medium' as severity,
+    'card_transactions:C2001' as related_record_ids,
+    'Legacy email domain alias used on corporate card transactions (@old-larkfield.com).' as summary,
+    'IT/HR should update employee profile email domains in the corporate card feeder system.' as recommended_action,
+    0.90 as confidence
+union all
+select
+    3 as rank,
+    'Expense Verification' as category,
+    'Medium' as severity,
+    'expense_reports:X3001' as related_record_ids,
+    'Expense entry missing Trip Reference linking code.' as summary,
+    'Require employees to populate Trip Reference on all expense submissions.' as recommended_action,
+    0.85 as confidence
+    );
+  
+  
+[0m13:11:07.990071 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.990235 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.990383 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_airports"
+[0m13:11:07.990635 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_emission_factors"
+[0m13:11:07.990805 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_card_transactions"
+[0m13:11:07.990988 [debug] [Thread-2 (]: On model.larkfield_travel.stg_airports: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_airports"} */
+
+  
+  create view "larkfield_dev"."main"."stg_airports__dbt_tmp" as (
+    select
+    airport_code,
+    airport_name,
+    city,
+    country,
+    try_cast(latitude as decimal(9,6)) as latitude,
+    try_cast(longitude as decimal(9,6)) as longitude,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield_dev"."main"."raw_airports"
+  );
+
+[0m13:11:07.991187 [debug] [Thread-4 (]: On model.larkfield_travel.stg_emission_factors: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_emission_factors"} */
+
+  
+  create view "larkfield_dev"."main"."stg_emission_factors__dbt_tmp" as (
+    select
+    activity,
+    category,
+    cabin,
+    unit,
+    try_cast(kgco2e_per_unit as decimal(10,4)) as kgco2e_per_unit,
+    notes,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield_dev"."main"."raw_emission_factors"
+  );
+
+[0m13:11:07.991375 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.991556 [debug] [Thread-3 (]: On model.larkfield_travel.stg_card_transactions: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_card_transactions"} */
+
+  
+  create view "larkfield_dev"."main"."stg_card_transactions__dbt_tmp" as (
+    select
+    card_txn_id,
+    employee_name_on_card,
+    lower(trim(employee_email)) as raw_employee_email,
+    coalesce(alias.canonical_email, lower(trim(employee_email))) as employee_email,
+    try_cast(transaction_date as date) as transaction_date,
+    try_cast(post_date as date) as post_date,
+    merchant_name,
+    merchant_city,
+    merchant_country,
+    try_cast(amount_usd as decimal(10,2)) as amount_usd,
+    currency,
+    merchant_category,
+    card_last4,
+    approval_code,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_card_transactions"
+left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_card_transactions.employee_email)) = alias.alias_email
+  );
+
+[0m13:11:07.994798 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_review_items"
+[0m13:11:07.995127 [debug] [Thread-1 (]: On model.larkfield_travel.fct_review_items: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_review_items"} */
+alter table "larkfield_dev"."main"."fct_review_items__dbt_tmp" rename to "fct_review_items"
+[0m13:11:07.995378 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.996185 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.997559 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_airports"
+[0m13:11:07.997741 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.999000 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_emission_factors"
+[0m13:11:07.999159 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:07.999332 [debug] [Thread-2 (]: On model.larkfield_travel.stg_airports: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_airports"} */
+alter view "larkfield_dev"."main"."stg_airports__dbt_tmp" rename to "stg_airports"
+[0m13:11:08.000574 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_card_transactions"
+[0m13:11:08.000751 [debug] [Thread-4 (]: On model.larkfield_travel.stg_emission_factors: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_emission_factors"} */
+alter view "larkfield_dev"."main"."stg_emission_factors__dbt_tmp" rename to "stg_emission_factors"
+[0m13:11:08.009009 [debug] [Thread-1 (]: On model.larkfield_travel.fct_review_items: COMMIT
+[0m13:11:08.009230 [debug] [Thread-3 (]: On model.larkfield_travel.stg_card_transactions: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_card_transactions"} */
+alter view "larkfield_dev"."main"."stg_card_transactions__dbt_tmp" rename to "stg_card_transactions"
+[0m13:11:08.009468 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_review_items"
+[0m13:11:08.009616 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.009825 [debug] [Thread-1 (]: On model.larkfield_travel.fct_review_items: COMMIT
+[0m13:11:08.010592 [debug] [Thread-2 (]: On model.larkfield_travel.stg_airports: COMMIT
+[0m13:11:08.010748 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.010945 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.011132 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_airports"
+[0m13:11:08.011886 [debug] [Thread-4 (]: On model.larkfield_travel.stg_emission_factors: COMMIT
+[0m13:11:08.012041 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.012708 [debug] [Thread-3 (]: On model.larkfield_travel.stg_card_transactions: COMMIT
+[0m13:11:08.012864 [debug] [Thread-2 (]: On model.larkfield_travel.stg_airports: COMMIT
+[0m13:11:08.013019 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_emission_factors"
+[0m13:11:08.015368 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_review_items"
+[0m13:11:08.015552 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_card_transactions"
+[0m13:11:08.015755 [debug] [Thread-4 (]: On model.larkfield_travel.stg_emission_factors: COMMIT
+[0m13:11:08.015929 [debug] [Thread-1 (]: On model.larkfield_travel.fct_review_items: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_review_items"} */
+drop table if exists "larkfield_dev"."main"."fct_review_items__dbt_backup" cascade
+[0m13:11:08.016095 [debug] [Thread-3 (]: On model.larkfield_travel.stg_card_transactions: COMMIT
+[0m13:11:08.016327 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.017436 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_airports"
+[0m13:11:08.017612 [debug] [Thread-2 (]: On model.larkfield_travel.stg_airports: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_airports"} */
+drop view if exists "larkfield_dev"."main"."stg_airports__dbt_backup" cascade
+[0m13:11:08.017773 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.017942 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.018098 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.019149 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_emission_factors"
+[0m13:11:08.019828 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.fct_review_items (execute): 13:11:07.966496 => 13:11:08.019723
+[0m13:11:08.019988 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.021024 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_card_transactions"
+[0m13:11:08.021186 [debug] [Thread-4 (]: On model.larkfield_travel.stg_emission_factors: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_emission_factors"} */
+drop view if exists "larkfield_dev"."main"."stg_emission_factors__dbt_backup" cascade
+[0m13:11:08.021348 [debug] [Thread-1 (]: On model.larkfield_travel.fct_review_items: Close
+[0m13:11:08.021941 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.stg_airports (execute): 13:11:07.953532 => 13:11:08.021858
+[0m13:11:08.022100 [debug] [Thread-3 (]: On model.larkfield_travel.stg_card_transactions: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_card_transactions"} */
+drop view if exists "larkfield_dev"."main"."stg_card_transactions__dbt_backup" cascade
+[0m13:11:08.022490 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107661c10>]}
+[0m13:11:08.022652 [debug] [Thread-2 (]: On model.larkfield_travel.stg_airports: Close
+[0m13:11:08.022838 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.023031 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.023570 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10766e7e0>]}
+[0m13:11:08.024228 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.stg_emission_factors (execute): 13:11:07.980074 => 13:11:08.024139
+[0m13:11:08.023283 [info ] [Thread-1 (]: 1 of 18 OK created sql table model main.fct_review_items ....................... [[32mOK[0m in 0.08s]
+[0m13:11:08.024846 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.stg_card_transactions (execute): 13:11:07.978254 => 13:11:08.024764
+[0m13:11:08.025069 [info ] [Thread-2 (]: 2 of 18 OK created sql view model main.stg_airports ............................ [[32mOK[0m in 0.08s]
+[0m13:11:08.025255 [debug] [Thread-4 (]: On model.larkfield_travel.stg_emission_factors: Close
+[0m13:11:08.025504 [debug] [Thread-1 (]: Finished running node model.larkfield_travel.fct_review_items
+[0m13:11:08.025673 [debug] [Thread-3 (]: On model.larkfield_travel.stg_card_transactions: Close
+[0m13:11:08.025902 [debug] [Thread-2 (]: Finished running node model.larkfield_travel.stg_airports
+[0m13:11:08.026210 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107798950>]}
+[0m13:11:08.026397 [debug] [Thread-1 (]: Began running node model.larkfield_travel.stg_expense_reports
+[0m13:11:08.026626 [debug] [Thread-2 (]: Began running node model.larkfield_travel.stg_flight_segments
+[0m13:11:08.026881 [info ] [Thread-4 (]: 4 of 18 OK created sql view model main.stg_emission_factors .................... [[32mOK[0m in 0.08s]
+[0m13:11:08.027060 [info ] [Thread-1 (]: 5 of 18 START sql view model main.stg_expense_reports .......................... [RUN]
+[0m13:11:08.027291 [info ] [Thread-2 (]: 6 of 18 START sql view model main.stg_flight_segments .......................... [RUN]
+[0m13:11:08.027569 [debug] [Thread-4 (]: Finished running node model.larkfield_travel.stg_emission_factors
+[0m13:11:08.027867 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.fct_review_items, now model.larkfield_travel.stg_expense_reports)
+[0m13:11:08.028162 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_airports, now model.larkfield_travel.stg_flight_segments)
+[0m13:11:08.028348 [debug] [Thread-4 (]: Began running node model.larkfield_travel.stg_hotel_rate_caps
+[0m13:11:08.028515 [debug] [Thread-1 (]: Began compiling node model.larkfield_travel.stg_expense_reports
+[0m13:11:08.028669 [debug] [Thread-2 (]: Began compiling node model.larkfield_travel.stg_flight_segments
+[0m13:11:08.028852 [info ] [Thread-4 (]: 7 of 18 START sql view model main.stg_hotel_rate_caps .......................... [RUN]
+[0m13:11:08.030240 [debug] [Thread-1 (]: Writing injected SQL for node "model.larkfield_travel.stg_expense_reports"
+[0m13:11:08.031685 [debug] [Thread-2 (]: Writing injected SQL for node "model.larkfield_travel.stg_flight_segments"
+[0m13:11:08.031998 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_emission_factors, now model.larkfield_travel.stg_hotel_rate_caps)
+[0m13:11:08.032254 [debug] [Thread-4 (]: Began compiling node model.larkfield_travel.stg_hotel_rate_caps
+[0m13:11:08.033500 [debug] [Thread-4 (]: Writing injected SQL for node "model.larkfield_travel.stg_hotel_rate_caps"
+[0m13:11:08.033801 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.stg_expense_reports (compile): 13:11:08.028969 => 13:11:08.033699
+[0m13:11:08.034002 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.stg_flight_segments (compile): 13:11:08.030377 => 13:11:08.033902
+[0m13:11:08.034168 [debug] [Thread-1 (]: Began executing node model.larkfield_travel.stg_expense_reports
+[0m13:11:08.034351 [debug] [Thread-2 (]: Began executing node model.larkfield_travel.stg_flight_segments
+[0m13:11:08.036268 [debug] [Thread-1 (]: Writing runtime sql for node "model.larkfield_travel.stg_expense_reports"
+[0m13:11:08.036493 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.stg_hotel_rate_caps (compile): 13:11:08.032348 => 13:11:08.036394
+[0m13:11:08.039346 [debug] [Thread-2 (]: Writing runtime sql for node "model.larkfield_travel.stg_flight_segments"
+[0m13:11:08.039689 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078bb020>]}
+[0m13:11:08.039904 [debug] [Thread-4 (]: Began executing node model.larkfield_travel.stg_hotel_rate_caps
+[0m13:11:08.041968 [debug] [Thread-4 (]: Writing runtime sql for node "model.larkfield_travel.stg_hotel_rate_caps"
+[0m13:11:08.040203 [info ] [Thread-3 (]: 3 of 18 OK created sql view model main.stg_card_transactions ................... [[32mOK[0m in 0.09s]
+[0m13:11:08.042315 [debug] [Thread-3 (]: Finished running node model.larkfield_travel.stg_card_transactions
+[0m13:11:08.042505 [debug] [Thread-3 (]: Began running node model.larkfield_travel.stg_hotel_stays
+[0m13:11:08.042698 [info ] [Thread-3 (]: 8 of 18 START sql view model main.stg_hotel_stays .............................. [RUN]
+[0m13:11:08.042914 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_flight_segments"
+[0m13:11:08.043226 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_card_transactions, now model.larkfield_travel.stg_hotel_stays)
+[0m13:11:08.043408 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_expense_reports"
+[0m13:11:08.043573 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_rate_caps"
+[0m13:11:08.043725 [debug] [Thread-2 (]: On model.larkfield_travel.stg_flight_segments: BEGIN
+[0m13:11:08.043877 [debug] [Thread-3 (]: Began compiling node model.larkfield_travel.stg_hotel_stays
+[0m13:11:08.044028 [debug] [Thread-1 (]: On model.larkfield_travel.stg_expense_reports: BEGIN
+[0m13:11:08.044174 [debug] [Thread-4 (]: On model.larkfield_travel.stg_hotel_rate_caps: BEGIN
+[0m13:11:08.044331 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:11:08.045567 [debug] [Thread-3 (]: Writing injected SQL for node "model.larkfield_travel.stg_hotel_stays"
+[0m13:11:08.045742 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:08.045903 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m13:11:08.046308 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.stg_hotel_stays (compile): 13:11:08.044428 => 13:11:08.046214
+[0m13:11:08.046460 [debug] [Thread-3 (]: Began executing node model.larkfield_travel.stg_hotel_stays
+[0m13:11:08.048360 [debug] [Thread-3 (]: Writing runtime sql for node "model.larkfield_travel.stg_hotel_stays"
+[0m13:11:08.048750 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_stays"
+[0m13:11:08.048920 [debug] [Thread-3 (]: On model.larkfield_travel.stg_hotel_stays: BEGIN
+[0m13:11:08.049060 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:11:08.067683 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.067881 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_flight_segments"
+[0m13:11:08.068074 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.068290 [debug] [Thread-2 (]: On model.larkfield_travel.stg_flight_segments: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_flight_segments"} */
+
+  
+  create view "larkfield_dev"."main"."stg_flight_segments__dbt_tmp" as (
+    select
+    segment_id,
+    booking_id,
+    record_locator,
+    traveler_name,
+    try_cast(depart_date as date) as depart_date,
+    depart_time,
+    try_cast(arrive_date as date) as arrive_date,
+    arrive_time,
+    depart_airport,
+    arrive_airport,
+    carrier,
+    flight_number,
+    cabin,
+    ticket_status,
+    ticket_number,
+    try_cast(fare_usd as decimal(10,2)) as fare_usd,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_flight_segments"
+  );
+
+[0m13:11:08.068487 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.068644 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.068809 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_expense_reports"
+[0m13:11:08.069078 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_stays"
+[0m13:11:08.069274 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_rate_caps"
+[0m13:11:08.069475 [debug] [Thread-1 (]: On model.larkfield_travel.stg_expense_reports: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_expense_reports"} */
+
+  
+  create view "larkfield_dev"."main"."stg_expense_reports__dbt_tmp" as (
+    select
+    entry_id,
+    report_id,
+    employee_name,
+    lower(trim(employee_email)) as raw_employee_email,
+    coalesce(alias.canonical_email, lower(trim(employee_email))) as employee_email,
+    employee_number,
+    try_cast(strptime(txn_date, '%d-%b-%Y') as date) as txn_date,
+    vendor,
+    location_city,
+    location_country,
+    try_cast(amount_reporting as decimal(10,2)) as amount_reporting,
+    reporting_currency,
+    expense_type,
+    approval_status,
+    receipt_description,
+    trip_reference,
+    comment,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_expense_reports"
+left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_expense_reports.employee_email)) = alias.alias_email
+  );
+
+[0m13:11:08.069662 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.069831 [debug] [Thread-3 (]: On model.larkfield_travel.stg_hotel_stays: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hotel_stays"} */
+
+  
+  create view "larkfield_dev"."main"."stg_hotel_stays__dbt_tmp" as (
+    select
+    stay_id,
+    booking_id,
+    traveler_name,
+    hotel_name,
+    hotel_city,
+    try_cast(check_in as date) as check_in,
+    try_cast(check_out as date) as check_out,
+    try_cast(nights as integer) as nights,
+    try_cast(nightly_rate_usd as decimal(10,2)) as nightly_rate_usd,
+    try_cast(taxes_fees_usd as decimal(10,2)) as taxes_fees_usd,
+    booking_status,
+    source_channel,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_hotel_stays"
+  );
+
+[0m13:11:08.070014 [debug] [Thread-4 (]: On model.larkfield_travel.stg_hotel_rate_caps: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hotel_rate_caps"} */
+
+  
+  create view "larkfield_dev"."main"."stg_hotel_rate_caps__dbt_tmp" as (
+    select
+    city,
+    try_cast(max_nightly_rate_usd as decimal(10,2)) as max_nightly_rate_usd,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield_dev"."main"."raw_hotel_rate_caps"
+  );
+
+[0m13:11:08.071541 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_flight_segments"
+[0m13:11:08.071872 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.072093 [debug] [Thread-2 (]: On model.larkfield_travel.stg_flight_segments: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_flight_segments"} */
+alter view "larkfield_dev"."main"."stg_flight_segments__dbt_tmp" rename to "stg_flight_segments"
+[0m13:11:08.072274 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.073626 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_expense_reports"
+[0m13:11:08.073801 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.074050 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.075475 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_stays"
+[0m13:11:08.075659 [debug] [Thread-1 (]: On model.larkfield_travel.stg_expense_reports: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_expense_reports"} */
+alter view "larkfield_dev"."main"."stg_expense_reports__dbt_tmp" rename to "stg_expense_reports"
+[0m13:11:08.076898 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_rate_caps"
+[0m13:11:08.077735 [debug] [Thread-2 (]: On model.larkfield_travel.stg_flight_segments: COMMIT
+[0m13:11:08.077906 [debug] [Thread-3 (]: On model.larkfield_travel.stg_hotel_stays: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hotel_stays"} */
+alter view "larkfield_dev"."main"."stg_hotel_stays__dbt_tmp" rename to "stg_hotel_stays"
+[0m13:11:08.078119 [debug] [Thread-4 (]: On model.larkfield_travel.stg_hotel_rate_caps: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hotel_rate_caps"} */
+alter view "larkfield_dev"."main"."stg_hotel_rate_caps__dbt_tmp" rename to "stg_hotel_rate_caps"
+[0m13:11:08.078289 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_flight_segments"
+[0m13:11:08.078490 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.078680 [debug] [Thread-2 (]: On model.larkfield_travel.stg_flight_segments: COMMIT
+[0m13:11:08.079394 [debug] [Thread-1 (]: On model.larkfield_travel.stg_expense_reports: COMMIT
+[0m13:11:08.079555 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.079715 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.079890 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_expense_reports"
+[0m13:11:08.080804 [debug] [Thread-3 (]: On model.larkfield_travel.stg_hotel_stays: COMMIT
+[0m13:11:08.081547 [debug] [Thread-4 (]: On model.larkfield_travel.stg_hotel_rate_caps: COMMIT
+[0m13:11:08.081710 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.081878 [debug] [Thread-1 (]: On model.larkfield_travel.stg_expense_reports: COMMIT
+[0m13:11:08.082035 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_stays"
+[0m13:11:08.082186 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_rate_caps"
+[0m13:11:08.083290 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_flight_segments"
+[0m13:11:08.083483 [debug] [Thread-3 (]: On model.larkfield_travel.stg_hotel_stays: COMMIT
+[0m13:11:08.083645 [debug] [Thread-4 (]: On model.larkfield_travel.stg_hotel_rate_caps: COMMIT
+[0m13:11:08.083804 [debug] [Thread-2 (]: On model.larkfield_travel.stg_flight_segments: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_flight_segments"} */
+drop view if exists "larkfield_dev"."main"."stg_flight_segments__dbt_backup" cascade
+[0m13:11:08.083958 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.084263 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.085285 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_expense_reports"
+[0m13:11:08.086373 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_stays"
+[0m13:11:08.086526 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.086699 [debug] [Thread-1 (]: On model.larkfield_travel.stg_expense_reports: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_expense_reports"} */
+drop view if exists "larkfield_dev"."main"."stg_expense_reports__dbt_backup" cascade
+[0m13:11:08.086858 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.087011 [debug] [Thread-3 (]: On model.larkfield_travel.stg_hotel_stays: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hotel_stays"} */
+drop view if exists "larkfield_dev"."main"."stg_hotel_stays__dbt_backup" cascade
+[0m13:11:08.088076 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_hotel_rate_caps"
+[0m13:11:08.088769 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.stg_flight_segments (execute): 13:11:08.036599 => 13:11:08.088675
+[0m13:11:08.088972 [debug] [Thread-4 (]: On model.larkfield_travel.stg_hotel_rate_caps: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hotel_rate_caps"} */
+drop view if exists "larkfield_dev"."main"."stg_hotel_rate_caps__dbt_backup" cascade
+[0m13:11:08.089150 [debug] [Thread-2 (]: On model.larkfield_travel.stg_flight_segments: Close
+[0m13:11:08.089320 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.089492 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.089842 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078426c0>]}
+[0m13:11:08.090434 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.stg_expense_reports (execute): 13:11:08.034452 => 13:11:08.090351
+[0m13:11:08.090591 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.091198 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.stg_hotel_stays (execute): 13:11:08.046554 => 13:11:08.091113
+[0m13:11:08.091606 [debug] [Thread-1 (]: On model.larkfield_travel.stg_expense_reports: Close
+[0m13:11:08.091460 [info ] [Thread-2 (]: 6 of 18 OK created sql view model main.stg_flight_segments ..................... [[32mOK[0m in 0.06s]
+[0m13:11:08.092223 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.stg_hotel_rate_caps (execute): 13:11:08.040288 => 13:11:08.092142
+[0m13:11:08.092374 [debug] [Thread-3 (]: On model.larkfield_travel.stg_hotel_stays: Close
+[0m13:11:08.092678 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107662570>]}
+[0m13:11:08.092898 [debug] [Thread-2 (]: Finished running node model.larkfield_travel.stg_flight_segments
+[0m13:11:08.093055 [debug] [Thread-4 (]: On model.larkfield_travel.stg_hotel_rate_caps: Close
+[0m13:11:08.093368 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10788c740>]}
+[0m13:11:08.093597 [info ] [Thread-1 (]: 5 of 18 OK created sql view model main.stg_expense_reports ..................... [[32mOK[0m in 0.06s]
+[0m13:11:08.093797 [debug] [Thread-2 (]: Began running node model.larkfield_travel.stg_hr_employees
+[0m13:11:08.094063 [info ] [Thread-3 (]: 8 of 18 OK created sql view model main.stg_hotel_stays ......................... [[32mOK[0m in 0.05s]
+[0m13:11:08.094305 [debug] [Thread-1 (]: Finished running node model.larkfield_travel.stg_expense_reports
+[0m13:11:08.094488 [info ] [Thread-2 (]: 9 of 18 START sql view model main.stg_hr_employees ............................. [RUN]
+[0m13:11:08.094747 [debug] [Thread-3 (]: Finished running node model.larkfield_travel.stg_hotel_stays
+[0m13:11:08.094928 [debug] [Thread-1 (]: Began running node model.larkfield_travel.stg_obt_searches
+[0m13:11:08.095222 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_flight_segments, now model.larkfield_travel.stg_hr_employees)
+[0m13:11:08.095398 [debug] [Thread-3 (]: Began running node model.larkfield_travel.stg_tmc_bookings
+[0m13:11:08.095589 [info ] [Thread-1 (]: 10 of 18 START sql view model main.stg_obt_searches ............................ [RUN]
+[0m13:11:08.095756 [debug] [Thread-2 (]: Began compiling node model.larkfield_travel.stg_hr_employees
+[0m13:11:08.095927 [info ] [Thread-3 (]: 11 of 18 START sql view model main.stg_tmc_bookings ............................ [RUN]
+[0m13:11:08.096224 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_expense_reports, now model.larkfield_travel.stg_obt_searches)
+[0m13:11:08.097603 [debug] [Thread-2 (]: Writing injected SQL for node "model.larkfield_travel.stg_hr_employees"
+[0m13:11:08.097905 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_hotel_stays, now model.larkfield_travel.stg_tmc_bookings)
+[0m13:11:08.098072 [debug] [Thread-1 (]: Began compiling node model.larkfield_travel.stg_obt_searches
+[0m13:11:08.098271 [debug] [Thread-3 (]: Began compiling node model.larkfield_travel.stg_tmc_bookings
+[0m13:11:08.100797 [debug] [Thread-1 (]: Writing injected SQL for node "model.larkfield_travel.stg_obt_searches"
+[0m13:11:08.102317 [debug] [Thread-3 (]: Writing injected SQL for node "model.larkfield_travel.stg_tmc_bookings"
+[0m13:11:08.102551 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.stg_hr_employees (compile): 13:11:08.096325 => 13:11:08.102442
+[0m13:11:08.102910 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078c26f0>]}
+[0m13:11:08.103130 [debug] [Thread-2 (]: Began executing node model.larkfield_travel.stg_hr_employees
+[0m13:11:08.103543 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.stg_obt_searches (compile): 13:11:08.098381 => 13:11:08.103455
+[0m13:11:08.103374 [info ] [Thread-4 (]: 7 of 18 OK created sql view model main.stg_hotel_rate_caps ..................... [[32mOK[0m in 0.07s]
+[0m13:11:08.105398 [debug] [Thread-2 (]: Writing runtime sql for node "model.larkfield_travel.stg_hr_employees"
+[0m13:11:08.105595 [debug] [Thread-1 (]: Began executing node model.larkfield_travel.stg_obt_searches
+[0m13:11:08.105840 [debug] [Thread-4 (]: Finished running node model.larkfield_travel.stg_hotel_rate_caps
+[0m13:11:08.106042 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.stg_tmc_bookings (compile): 13:11:08.100951 => 13:11:08.105935
+[0m13:11:08.107957 [debug] [Thread-1 (]: Writing runtime sql for node "model.larkfield_travel.stg_obt_searches"
+[0m13:11:08.108160 [debug] [Thread-4 (]: Began running node model.larkfield_travel.stg_travel_policy_rules
+[0m13:11:08.108360 [debug] [Thread-3 (]: Began executing node model.larkfield_travel.stg_tmc_bookings
+[0m13:11:08.108545 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_hr_employees"
+[0m13:11:08.108768 [info ] [Thread-4 (]: 12 of 18 START sql view model main.stg_travel_policy_rules ..................... [RUN]
+[0m13:11:08.110517 [debug] [Thread-3 (]: Writing runtime sql for node "model.larkfield_travel.stg_tmc_bookings"
+[0m13:11:08.110686 [debug] [Thread-2 (]: On model.larkfield_travel.stg_hr_employees: BEGIN
+[0m13:11:08.110977 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_hotel_rate_caps, now model.larkfield_travel.stg_travel_policy_rules)
+[0m13:11:08.111172 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:11:08.111334 [debug] [Thread-4 (]: Began compiling node model.larkfield_travel.stg_travel_policy_rules
+[0m13:11:08.111518 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_obt_searches"
+[0m13:11:08.112820 [debug] [Thread-4 (]: Writing injected SQL for node "model.larkfield_travel.stg_travel_policy_rules"
+[0m13:11:08.112998 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_tmc_bookings"
+[0m13:11:08.113145 [debug] [Thread-1 (]: On model.larkfield_travel.stg_obt_searches: BEGIN
+[0m13:11:08.113332 [debug] [Thread-3 (]: On model.larkfield_travel.stg_tmc_bookings: BEGIN
+[0m13:11:08.113494 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:08.113645 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:11:08.113878 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.stg_travel_policy_rules (compile): 13:11:08.111657 => 13:11:08.113778
+[0m13:11:08.114040 [debug] [Thread-4 (]: Began executing node model.larkfield_travel.stg_travel_policy_rules
+[0m13:11:08.116075 [debug] [Thread-4 (]: Writing runtime sql for node "model.larkfield_travel.stg_travel_policy_rules"
+[0m13:11:08.116790 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_travel_policy_rules"
+[0m13:11:08.116945 [debug] [Thread-4 (]: On model.larkfield_travel.stg_travel_policy_rules: BEGIN
+[0m13:11:08.117092 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m13:11:08.131736 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.131937 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.132112 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_hr_employees"
+[0m13:11:08.132286 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.132484 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_tmc_bookings"
+[0m13:11:08.132645 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.132829 [debug] [Thread-2 (]: On model.larkfield_travel.stg_hr_employees: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hr_employees"} */
+
+  
+  create view "larkfield_dev"."main"."stg_hr_employees__dbt_tmp" as (
+    select
+    employee_id,
+    legal_name,
+    preferred_name,
+    lower(trim(work_email)) as work_email,
+    department,
+    cost_center,
+    manager_id,
+    office_city,
+    country,
+    employment_status,
+    try_cast(start_date as date) as start_date,
+    try_cast(end_date as date) as end_date,
+    title,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_hr_employees"
+  );
+
+[0m13:11:08.133014 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_obt_searches"
+[0m13:11:08.133208 [debug] [Thread-3 (]: On model.larkfield_travel.stg_tmc_bookings: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_tmc_bookings"} */
+
+  
+  create view "larkfield_dev"."main"."stg_tmc_bookings__dbt_tmp" as (
+    select
+    booking_id,
+    traveler_name,
+    lower(trim(traveler_email)) as raw_traveler_email,
+    coalesce(alias.canonical_email, lower(trim(traveler_email))) as traveler_email,
+    traveler_employee_id,
+    try_cast(booking_date as date) as booking_date,
+    try_cast(trip_start_date as date) as trip_start_date,
+    try_cast(trip_end_date as date) as trip_end_date,
+    origin_airport,
+    destination_airport,
+    destination_city,
+    record_locator,
+    source_channel,
+    booking_status,
+    itinerary_type,
+    try_cast(total_booked_amount_usd as decimal(10,2)) as total_booked_amount_usd,
+    currency,
+    trip_purpose,
+    project_code,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_tmc_bookings"
+left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_tmc_bookings.traveler_email)) = alias.alias_email
+  );
+
+[0m13:11:08.133400 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_travel_policy_rules"
+[0m13:11:08.133657 [debug] [Thread-1 (]: On model.larkfield_travel.stg_obt_searches: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_obt_searches"} */
+
+  
+  create view "larkfield_dev"."main"."stg_obt_searches__dbt_tmp" as (
+    select
+    search_id,
+    try_cast(search_timestamp as timestamp) as search_timestamp,
+    requester_name,
+    lower(trim(requester_email)) as raw_requester_email,
+    coalesce(alias.canonical_email, lower(trim(requester_email))) as requester_email,
+    origin_airport,
+    destination_airport,
+    try_cast(depart_date as date) as depart_date,
+    try_cast(return_date as date) as return_date,
+    try_cast(lowest_airfare_usd as decimal(10,2)) as lowest_airfare_usd,
+    try_cast(selected_airfare_usd as decimal(10,2)) as selected_airfare_usd,
+    try_cast(selected_hotel_rate_usd as decimal(10,2)) as selected_hotel_rate_usd,
+    policy_status,
+    try_cast(result_count as integer) as result_count,
+    action,
+    booking_reference,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_obt_searches"
+left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email
+  );
+
+[0m13:11:08.133954 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.134120 [debug] [Thread-4 (]: On model.larkfield_travel.stg_travel_policy_rules: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_travel_policy_rules"} */
+
+  
+  create view "larkfield_dev"."main"."stg_travel_policy_rules__dbt_tmp" as (
+    select
+    rule_id,
+    rule_name,
+    description,
+    load_run_id,
+    loaded_at,
+    source_file,
+    source_row_number
+from "larkfield_dev"."main"."raw_travel_policy_rules"
+  );
+
+[0m13:11:08.135805 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_hr_employees"
+[0m13:11:08.135990 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.136238 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.136397 [debug] [Thread-2 (]: On model.larkfield_travel.stg_hr_employees: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hr_employees"} */
+alter view "larkfield_dev"."main"."stg_hr_employees__dbt_tmp" rename to "stg_hr_employees"
+[0m13:11:08.137816 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_tmc_bookings"
+[0m13:11:08.139242 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_obt_searches"
+[0m13:11:08.139434 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.139681 [debug] [Thread-3 (]: On model.larkfield_travel.stg_tmc_bookings: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_tmc_bookings"} */
+alter view "larkfield_dev"."main"."stg_tmc_bookings__dbt_tmp" rename to "stg_tmc_bookings"
+[0m13:11:08.139897 [debug] [Thread-1 (]: On model.larkfield_travel.stg_obt_searches: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_obt_searches"} */
+alter view "larkfield_dev"."main"."stg_obt_searches__dbt_tmp" rename to "stg_obt_searches"
+[0m13:11:08.140093 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.141535 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_travel_policy_rules"
+[0m13:11:08.142641 [debug] [Thread-2 (]: On model.larkfield_travel.stg_hr_employees: COMMIT
+[0m13:11:08.142870 [debug] [Thread-4 (]: On model.larkfield_travel.stg_travel_policy_rules: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_travel_policy_rules"} */
+alter view "larkfield_dev"."main"."stg_travel_policy_rules__dbt_tmp" rename to "stg_travel_policy_rules"
+[0m13:11:08.143065 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.143255 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_hr_employees"
+[0m13:11:08.143426 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.144320 [debug] [Thread-1 (]: On model.larkfield_travel.stg_obt_searches: COMMIT
+[0m13:11:08.144502 [debug] [Thread-2 (]: On model.larkfield_travel.stg_hr_employees: COMMIT
+[0m13:11:08.145361 [debug] [Thread-3 (]: On model.larkfield_travel.stg_tmc_bookings: COMMIT
+[0m13:11:08.145545 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_obt_searches"
+[0m13:11:08.145704 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.145907 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_tmc_bookings"
+[0m13:11:08.146152 [debug] [Thread-1 (]: On model.larkfield_travel.stg_obt_searches: COMMIT
+[0m13:11:08.146317 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.147155 [debug] [Thread-4 (]: On model.larkfield_travel.stg_travel_policy_rules: COMMIT
+[0m13:11:08.147332 [debug] [Thread-3 (]: On model.larkfield_travel.stg_tmc_bookings: COMMIT
+[0m13:11:08.149560 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.stg_hr_employees"
+[0m13:11:08.149738 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_travel_policy_rules"
+[0m13:11:08.149937 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.150118 [debug] [Thread-2 (]: On model.larkfield_travel.stg_hr_employees: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_hr_employees"} */
+drop view if exists "larkfield_dev"."main"."stg_hr_employees__dbt_backup" cascade
+[0m13:11:08.150279 [debug] [Thread-4 (]: On model.larkfield_travel.stg_travel_policy_rules: COMMIT
+[0m13:11:08.150455 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.151529 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.stg_obt_searches"
+[0m13:11:08.151862 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.153088 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.stg_tmc_bookings"
+[0m13:11:08.153332 [debug] [Thread-1 (]: On model.larkfield_travel.stg_obt_searches: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_obt_searches"} */
+drop view if exists "larkfield_dev"."main"."stg_obt_searches__dbt_backup" cascade
+[0m13:11:08.154142 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.stg_hr_employees (execute): 13:11:08.103670 => 13:11:08.154038
+[0m13:11:08.154299 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.154472 [debug] [Thread-3 (]: On model.larkfield_travel.stg_tmc_bookings: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_tmc_bookings"} */
+drop view if exists "larkfield_dev"."main"."stg_tmc_bookings__dbt_backup" cascade
+[0m13:11:08.154708 [debug] [Thread-2 (]: On model.larkfield_travel.stg_hr_employees: Close
+[0m13:11:08.155769 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.stg_travel_policy_rules"
+[0m13:11:08.155933 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.156342 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1076f0e60>]}
+[0m13:11:08.156515 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.156674 [debug] [Thread-4 (]: On model.larkfield_travel.stg_travel_policy_rules: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.stg_travel_policy_rules"} */
+drop view if exists "larkfield_dev"."main"."stg_travel_policy_rules__dbt_backup" cascade
+[0m13:11:08.157462 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.stg_obt_searches (execute): 13:11:08.106175 => 13:11:08.157364
+[0m13:11:08.157726 [info ] [Thread-2 (]: 9 of 18 OK created sql view model main.stg_hr_employees ........................ [[32mOK[0m in 0.06s]
+[0m13:11:08.158400 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.stg_tmc_bookings (execute): 13:11:08.108884 => 13:11:08.158306
+[0m13:11:08.158667 [debug] [Thread-1 (]: On model.larkfield_travel.stg_obt_searches: Close
+[0m13:11:08.158928 [debug] [Thread-2 (]: Finished running node model.larkfield_travel.stg_hr_employees
+[0m13:11:08.159080 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.159245 [debug] [Thread-3 (]: On model.larkfield_travel.stg_tmc_bookings: Close
+[0m13:11:08.159576 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078c7860>]}
+[0m13:11:08.160302 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.stg_travel_policy_rules (execute): 13:11:08.114128 => 13:11:08.160209
+[0m13:11:08.160477 [debug] [Thread-2 (]: Began running node model.larkfield_travel.int_entity_resolution
+[0m13:11:08.160786 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078cbfb0>]}
+[0m13:11:08.161182 [debug] [Thread-4 (]: On model.larkfield_travel.stg_travel_policy_rules: Close
+[0m13:11:08.161032 [info ] [Thread-1 (]: 10 of 18 OK created sql view model main.stg_obt_searches ....................... [[32mOK[0m in 0.06s]
+[0m13:11:08.161431 [info ] [Thread-2 (]: 13 of 18 START sql table model main.int_entity_resolution ...................... [RUN]
+[0m13:11:08.161690 [info ] [Thread-3 (]: 11 of 18 OK created sql view model main.stg_tmc_bookings ....................... [[32mOK[0m in 0.06s]
+[0m13:11:08.161954 [debug] [Thread-1 (]: Finished running node model.larkfield_travel.stg_obt_searches
+[0m13:11:08.162238 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_hr_employees, now model.larkfield_travel.int_entity_resolution)
+[0m13:11:08.162477 [debug] [Thread-3 (]: Finished running node model.larkfield_travel.stg_tmc_bookings
+[0m13:11:08.162766 [debug] [Thread-2 (]: Began compiling node model.larkfield_travel.int_entity_resolution
+[0m13:11:08.164323 [debug] [Thread-2 (]: Writing injected SQL for node "model.larkfield_travel.int_entity_resolution"
+[0m13:11:08.164672 [debug] [Thread-1 (]: Began running node model.larkfield_travel.int_trip_grouping
+[0m13:11:08.164871 [info ] [Thread-1 (]: 14 of 18 START sql table model main.int_trip_grouping .......................... [RUN]
+[0m13:11:08.165223 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_obt_searches, now model.larkfield_travel.int_trip_grouping)
+[0m13:11:08.165467 [debug] [Thread-1 (]: Began compiling node model.larkfield_travel.int_trip_grouping
+[0m13:11:08.167881 [debug] [Thread-1 (]: Writing injected SQL for node "model.larkfield_travel.int_trip_grouping"
+[0m13:11:08.168434 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.int_entity_resolution (compile): 13:11:08.162956 => 13:11:08.168291
+[0m13:11:08.168660 [debug] [Thread-2 (]: Began executing node model.larkfield_travel.int_entity_resolution
+[0m13:11:08.170731 [debug] [Thread-2 (]: Writing runtime sql for node "model.larkfield_travel.int_entity_resolution"
+[0m13:11:08.171128 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.int_trip_grouping (compile): 13:11:08.165572 => 13:11:08.171009
+[0m13:11:08.171332 [debug] [Thread-1 (]: Began executing node model.larkfield_travel.int_trip_grouping
+[0m13:11:08.173217 [debug] [Thread-1 (]: Writing runtime sql for node "model.larkfield_travel.int_trip_grouping"
+[0m13:11:08.173417 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_entity_resolution"
+[0m13:11:08.173747 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10788d730>]}
+[0m13:11:08.173952 [debug] [Thread-2 (]: On model.larkfield_travel.int_entity_resolution: BEGIN
+[0m13:11:08.174390 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:11:08.174220 [info ] [Thread-4 (]: 12 of 18 OK created sql view model main.stg_travel_policy_rules ................ [[32mOK[0m in 0.06s]
+[0m13:11:08.174728 [debug] [Thread-4 (]: Finished running node model.larkfield_travel.stg_travel_policy_rules
+[0m13:11:08.175102 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.int_trip_grouping"
+[0m13:11:08.175265 [debug] [Thread-1 (]: On model.larkfield_travel.int_trip_grouping: BEGIN
+[0m13:11:08.175415 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:08.194386 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.194637 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.194827 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_entity_resolution"
+[0m13:11:08.194997 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.int_trip_grouping"
+[0m13:11:08.195174 [debug] [Thread-2 (]: On model.larkfield_travel.int_entity_resolution: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_entity_resolution"} */
+
+  
+    
+    
+
+    create  table
+      "larkfield_dev"."main"."int_entity_resolution__dbt_tmp"
+  
+    as (
+      select
+    emp.employee_id,
+    emp.legal_name,
+    emp.work_email,
+    'HR_DIRECT' as match_method,
+    1.0 as confidence
+from "larkfield_dev"."main"."stg_hr_employees" emp
+union all
+-- We can build a comprehensive view or mapping for all source records
+select 
+    null as employee_id,
+    null as legal_name,
+    null as work_email,
+    'NONE' as match_method,
+    0.0 as confidence
+where false
+    );
+  
+  
+[0m13:11:08.195622 [debug] [Thread-1 (]: On model.larkfield_travel.int_trip_grouping: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_trip_grouping"} */
+
+  
+    
+    
+
+    create  table
+      "larkfield_dev"."main"."int_trip_grouping__dbt_tmp"
+  
+    as (
+      with employees as (
+    select employee_id, work_email, legal_name, preferred_name from "larkfield_dev"."main"."stg_hr_employees"
+),
+tmc as (
+    select 
+        'tmc_bookings' as source,
+        'tmc_bookings.csv' as source_file,
+        booking_id as record_id,
+        coalesce(
+            traveler_employee_id,
+            (select employee_id from employees where employees.work_email = tmc.traveler_email limit 1),
+            'UNKNOWN'
+        ) as employee_id,
+        case 
+            when booking_status in ('Canceled', 'Void') then 'NO_TRIP'
+            else 'TRP-' || lpad(cast(row_number() over (order by trip_start_date, record_locator) as varchar), 3, '0')
+        end as trip_id,
+        case 
+            when traveler_employee_id is not null then 1.0
+            when exists (select 1 from employees where employees.work_email = tmc.traveler_email) then 0.9
+            else 0.6
+        end as confidence,
+        case 
+            when traveler_employee_id is not null then 'Matched via traveler_employee_id'
+            when exists (select 1 from employees where employees.work_email = tmc.traveler_email) then 'Matched via traveler email'
+            else 'Unresolved employee ID, matched via name/email fallback'
+        end as rationale,
+        trip_start_date,
+        trip_end_date,
+        origin_airport,
+        destination_airport,
+        destination_city,
+        record_locator,
+        booking_id,
+        total_booked_amount_usd as spend_usd,
+        load_run_id,
+        loaded_at,
+        env
+    from "larkfield_dev"."main"."stg_tmc_bookings" tmc
+),
+flights as (
+    select 
+        'flight_segments' as source,
+        'flight_segments.csv' as source_file,
+        fs.segment_id as record_id,
+        coalesce(
+            (select employee_id from employees where lower(fs.traveler_name) like '%' || lower(preferred_name) || '%' limit 1),
+            'UNKNOWN'
+        ) as employee_id,
+        coalesce(
+            (select t.trip_id from tmc t where t.record_locator = fs.record_locator limit 1),
+            'NO_TRIP'
+        ) as trip_id,
+        0.8 as confidence,
+        'Linked via record_locator to TMC booking' as rationale,
+        fs.depart_date as trip_start_date,
+        fs.arrive_date as trip_end_date,
+        fs.depart_airport as origin_airport,
+        fs.arrive_airport as destination_airport,
+        cast(null as varchar) as destination_city,
+        fs.record_locator,
+        cast(null as varchar) as booking_id,
+        fs.fare_usd as spend_usd,
+        fs.load_run_id,
+        fs.loaded_at,
+        fs.env
+    from "larkfield_dev"."main"."stg_flight_segments" fs
+),
+hotels as (
+    select 
+        'hotel_stays' as source,
+        'hotel_stays.csv' as source_file,
+        hs.stay_id as record_id,
+        coalesce(
+            (select employee_id from employees where lower(hs.traveler_name) like '%' || lower(preferred_name) || '%' limit 1),
+            'UNKNOWN'
+        ) as employee_id,
+        coalesce(
+            (select t.trip_id from tmc t where t.booking_id = hs.booking_id limit 1),
+            (select t.trip_id from tmc t where t.destination_city = hs.hotel_city and hs.check_in between t.trip_start_date and t.trip_end_date limit 1),
+            'NO_TRIP'
+        ) as trip_id,
+        case when hs.booking_id is not null then 0.9 else 0.6 end as confidence,
+        case when hs.booking_id is not null then 'Linked via booking_id' else 'Heuristic date and city match' end as rationale,
+        hs.check_in as trip_start_date,
+        hs.check_out as trip_end_date,
+        cast(null as varchar) as origin_airport,
+        cast(null as varchar) as destination_airport,
+        hs.hotel_city as destination_city,
+        cast(null as varchar) as record_locator,
+        hs.booking_id,
+        (hs.nights * hs.nightly_rate_usd + hs.taxes_fees_usd) as spend_usd,
+        hs.load_run_id,
+        hs.loaded_at,
+        hs.env
+    from "larkfield_dev"."main"."stg_hotel_stays" hs
+),
+searches as (
+    select 
+        'obt_searches' as source,
+        'obt_searches.csv' as source_file,
+        s.search_id as record_id,
+        coalesce(
+            (select employee_id from employees where employees.work_email = s.requester_email limit 1),
+            'UNKNOWN'
+        ) as employee_id,
+        case 
+            when s.action = 'Booked' and s.booking_reference is not null then 
+                coalesce((select t.trip_id from tmc t where t.record_locator = s.booking_reference limit 1), 'NO_TRIP')
+            else 'NO_TRIP'
+        end as trip_id,
+        0.9 as confidence,
+        'OBT search intent record (' || s.action || ')' as rationale,
+        s.depart_date as trip_start_date,
+        s.return_date as trip_end_date,
+        s.origin_airport,
+        s.destination_airport,
+        cast(null as varchar) as destination_city,
+        s.booking_reference as record_locator,
+        cast(null as varchar) as booking_id,
+        s.selected_airfare_usd as spend_usd,
+        s.load_run_id,
+        s.loaded_at,
+        s.env
+    from "larkfield_dev"."main"."stg_obt_searches" s
+),
+cards as (
+    select 
+        'card_transactions' as source,
+        'card_transactions.csv' as source_file,
+        c.card_txn_id as record_id,
+        coalesce(
+            (select employee_id from employees where employees.work_email = c.employee_email limit 1),
+            'UNKNOWN'
+        ) as employee_id,
+        coalesce(
+            (select t.trip_id from tmc t where c.transaction_date between t.trip_start_date - interval 3 day and t.trip_end_date + interval 3 day and c.merchant_city = t.destination_city limit 1),
+            'NO_TRIP'
+        ) as trip_id,
+        0.7 as confidence,
+        'Matched via transaction date and merchant city overlap' as rationale,
+        c.transaction_date as trip_start_date,
+        c.transaction_date as trip_end_date,
+        cast(null as varchar) as origin_airport,
+        cast(null as varchar) as destination_airport,
+        c.merchant_city as destination_city,
+        cast(null as varchar) as record_locator,
+        cast(null as varchar) as booking_id,
+        c.amount_usd as spend_usd,
+        c.load_run_id,
+        c.loaded_at,
+        c.env
+    from "larkfield_dev"."main"."stg_card_transactions" c
+),
+expenses as (
+    select 
+        'expense_reports' as source,
+        'expense_reports.csv' as source_file,
+        e.entry_id as record_id,
+        coalesce(
+            e.employee_number,
+            (select employee_id from employees where employees.work_email = e.employee_email limit 1),
+            'UNKNOWN'
+        ) as employee_id,
+        coalesce(
+            (select t.trip_id from tmc t where t.record_locator = e.trip_reference limit 1),
+            (select t.trip_id from tmc t where e.txn_date between t.trip_start_date - interval 3 day and t.trip_end_date + interval 3 day and e.location_city = t.destination_city limit 1),
+            'NO_TRIP'
+        ) as trip_id,
+        case when e.trip_reference is not null then 0.9 else 0.6 end as confidence,
+        case when e.trip_reference is not null then 'Linked via trip_reference' else 'Heuristic date and city match' end as rationale,
+        e.txn_date as trip_start_date,
+        e.txn_date as trip_end_date,
+        cast(null as varchar) as origin_airport,
+        cast(null as varchar) as destination_airport,
+        e.location_city as destination_city,
+        e.trip_reference as record_locator,
+        cast(null as varchar) as booking_id,
+        e.amount_reporting as spend_usd,
+        e.load_run_id,
+        e.loaded_at,
+        e.env
+    from "larkfield_dev"."main"."stg_expense_reports" e
+)
+select * from tmc
+union all
+select * from flights
+union all
+select * from hotels
+union all
+select * from searches
+union all
+select * from cards
+union all
+select * from expenses
+    );
+  
+  
+[0m13:11:08.197126 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.199346 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_entity_resolution"
+[0m13:11:08.199540 [debug] [Thread-2 (]: On model.larkfield_travel.int_entity_resolution: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_entity_resolution"} */
+alter table "larkfield_dev"."main"."int_entity_resolution__dbt_tmp" rename to "int_entity_resolution"
+[0m13:11:08.199888 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.201011 [debug] [Thread-2 (]: On model.larkfield_travel.int_entity_resolution: COMMIT
+[0m13:11:08.201176 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_entity_resolution"
+[0m13:11:08.201325 [debug] [Thread-2 (]: On model.larkfield_travel.int_entity_resolution: COMMIT
+[0m13:11:08.201756 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.202860 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_entity_resolution"
+[0m13:11:08.203053 [debug] [Thread-2 (]: On model.larkfield_travel.int_entity_resolution: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_entity_resolution"} */
+drop table if exists "larkfield_dev"."main"."int_entity_resolution__dbt_backup" cascade
+[0m13:11:08.203316 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.204097 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.int_entity_resolution (execute): 13:11:08.168765 => 13:11:08.203994
+[0m13:11:08.204268 [debug] [Thread-2 (]: On model.larkfield_travel.int_entity_resolution: Close
+[0m13:11:08.204624 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078f5910>]}
+[0m13:11:08.204891 [info ] [Thread-2 (]: 13 of 18 OK created sql table model main.int_entity_resolution ................. [[32mOK[0m in 0.04s]
+[0m13:11:08.205177 [debug] [Thread-2 (]: Finished running node model.larkfield_travel.int_entity_resolution
+[0m13:11:08.239793 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.241684 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.int_trip_grouping"
+[0m13:11:08.241906 [debug] [Thread-1 (]: On model.larkfield_travel.int_trip_grouping: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_trip_grouping"} */
+alter table "larkfield_dev"."main"."int_trip_grouping__dbt_tmp" rename to "int_trip_grouping"
+[0m13:11:08.242285 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.243382 [debug] [Thread-1 (]: On model.larkfield_travel.int_trip_grouping: COMMIT
+[0m13:11:08.243555 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.int_trip_grouping"
+[0m13:11:08.243709 [debug] [Thread-1 (]: On model.larkfield_travel.int_trip_grouping: COMMIT
+[0m13:11:08.244252 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.245415 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.int_trip_grouping"
+[0m13:11:08.245596 [debug] [Thread-1 (]: On model.larkfield_travel.int_trip_grouping: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_trip_grouping"} */
+drop table if exists "larkfield_dev"."main"."int_trip_grouping__dbt_backup" cascade
+[0m13:11:08.245855 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.246543 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.int_trip_grouping (execute): 13:11:08.171443 => 13:11:08.246443
+[0m13:11:08.246753 [debug] [Thread-1 (]: On model.larkfield_travel.int_trip_grouping: Close
+[0m13:11:08.263170 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078ee660>]}
+[0m13:11:08.263606 [info ] [Thread-1 (]: 14 of 18 OK created sql table model main.int_trip_grouping ..................... [[32mOK[0m in 0.10s]
+[0m13:11:08.263945 [debug] [Thread-1 (]: Finished running node model.larkfield_travel.int_trip_grouping
+[0m13:11:08.264345 [debug] [Thread-3 (]: Began running node model.larkfield_travel.fct_exceptions
+[0m13:11:08.264551 [debug] [Thread-4 (]: Began running node model.larkfield_travel.fct_linked_records
+[0m13:11:08.264898 [debug] [Thread-2 (]: Began running node model.larkfield_travel.int_emissions_calculation
+[0m13:11:08.264749 [info ] [Thread-3 (]: 15 of 18 START sql table model main.fct_exceptions ............................. [RUN]
+[0m13:11:08.265131 [info ] [Thread-4 (]: 16 of 18 START sql table model main.fct_linked_records ......................... [RUN]
+[0m13:11:08.265830 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_tmc_bookings, now model.larkfield_travel.fct_exceptions)
+[0m13:11:08.266134 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.stg_travel_policy_rules, now model.larkfield_travel.fct_linked_records)
+[0m13:11:08.265357 [info ] [Thread-2 (]: 17 of 18 START sql table model main.int_emissions_calculation .................. [RUN]
+[0m13:11:08.266359 [debug] [Thread-3 (]: Began compiling node model.larkfield_travel.fct_exceptions
+[0m13:11:08.266523 [debug] [Thread-4 (]: Began compiling node model.larkfield_travel.fct_linked_records
+[0m13:11:08.266835 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.int_entity_resolution, now model.larkfield_travel.int_emissions_calculation)
+[0m13:11:08.268355 [debug] [Thread-3 (]: Writing injected SQL for node "model.larkfield_travel.fct_exceptions"
+[0m13:11:08.270524 [debug] [Thread-4 (]: Writing injected SQL for node "model.larkfield_travel.fct_linked_records"
+[0m13:11:08.270724 [debug] [Thread-2 (]: Began compiling node model.larkfield_travel.int_emissions_calculation
+[0m13:11:08.272826 [debug] [Thread-2 (]: Writing injected SQL for node "model.larkfield_travel.int_emissions_calculation"
+[0m13:11:08.273170 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.fct_linked_records (compile): 13:11:08.268476 => 13:11:08.273049
+[0m13:11:08.273375 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.fct_exceptions (compile): 13:11:08.266964 => 13:11:08.273274
+[0m13:11:08.273533 [debug] [Thread-4 (]: Began executing node model.larkfield_travel.fct_linked_records
+[0m13:11:08.273862 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.int_emissions_calculation (compile): 13:11:08.270976 => 13:11:08.273678
+[0m13:11:08.274071 [debug] [Thread-3 (]: Began executing node model.larkfield_travel.fct_exceptions
+[0m13:11:08.276256 [debug] [Thread-4 (]: Writing runtime sql for node "model.larkfield_travel.fct_linked_records"
+[0m13:11:08.276460 [debug] [Thread-2 (]: Began executing node model.larkfield_travel.int_emissions_calculation
+[0m13:11:08.278317 [debug] [Thread-3 (]: Writing runtime sql for node "model.larkfield_travel.fct_exceptions"
+[0m13:11:08.280428 [debug] [Thread-2 (]: Writing runtime sql for node "model.larkfield_travel.int_emissions_calculation"
+[0m13:11:08.280814 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.fct_linked_records"
+[0m13:11:08.281020 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.fct_exceptions"
+[0m13:11:08.281194 [debug] [Thread-4 (]: On model.larkfield_travel.fct_linked_records: BEGIN
+[0m13:11:08.281372 [debug] [Thread-3 (]: On model.larkfield_travel.fct_exceptions: BEGIN
+[0m13:11:08.281561 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_emissions_calculation"
+[0m13:11:08.281714 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m13:11:08.281878 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:11:08.282061 [debug] [Thread-2 (]: On model.larkfield_travel.int_emissions_calculation: BEGIN
+[0m13:11:08.282296 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:11:08.304786 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.304994 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.fct_linked_records"
+[0m13:11:08.305174 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.305368 [debug] [Thread-4 (]: On model.larkfield_travel.fct_linked_records: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_linked_records"} */
+
+  
+    
+    
+
+    create  table
+      "larkfield_dev"."main"."fct_linked_records__dbt_tmp"
+  
+    as (
+      select
+    source,
+    record_id,
+    employee_id,
+    trip_id,
+    confidence,
+    rationale
+from "larkfield_dev"."main"."int_trip_grouping"
+order by source, record_id
+    );
+  
+  
+[0m13:11:08.305541 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.305696 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_emissions_calculation"
+[0m13:11:08.305877 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.fct_exceptions"
+[0m13:11:08.306168 [debug] [Thread-2 (]: On model.larkfield_travel.int_emissions_calculation: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_emissions_calculation"} */
+
+  
+    
+    
+
+    create  table
+      "larkfield_dev"."main"."int_emissions_calculation__dbt_tmp"
+  
+    as (
+      with flight_legs as (
+    select
+        fs.segment_id as record_id,
+        fs.cabin,
+        fs.ticket_status,
+        origin.latitude as o_lat,
+        origin.longitude as o_lon,
+        dest.latitude as d_lat,
+        dest.longitude as d_lon
+    from "larkfield_dev"."main"."stg_flight_segments" fs
+    left join "larkfield_dev"."main"."stg_airports" origin on fs.depart_airport = origin.airport_code
+    left join "larkfield_dev"."main"."stg_airports" dest on fs.arrive_airport = dest.airport_code
+),
+flight_distances as (
+    select
+        record_id,
+        cabin,
+        ticket_status,
+        case 
+            when o_lat is not null and d_lat is not null then
+                2 * 6371 * asin(sqrt(
+                    power(sin(radians(d_lat - o_lat) / 2), 2) +
+                    cos(radians(o_lat)) * cos(radians(d_lat)) *
+                    power(sin(radians(d_lon - o_lon) / 2), 2)
+                ))
+            else 1000.0
+        end as distance_km
+    from flight_legs
+),
+flight_emissions as (
+    select
+        fd.record_id,
+        case 
+            when fd.ticket_status in ('Canceled', 'Void') then 0.0
+            else fd.distance_km * 0.15
+        end as flight_kgco2e
+    from flight_distances fd
+),
+hotel_emissions as (
+    select
+        hs.stay_id as record_id,
+        case 
+            when hs.booking_status in ('Canceled', 'Void') then 0.0
+            else hs.nights * 20.0
+        end as hotel_kgco2e
+    from "larkfield_dev"."main"."stg_hotel_stays" hs
+)
+select 
+    tg.trip_id,
+    sum(coalesce(fe.flight_kgco2e, 0.0)) as flight_kgco2e,
+    sum(coalesce(he.hotel_emissions_col, 0.0)) as hotel_kgco2e,
+    0.0 as rail_kgco2e,
+    sum(coalesce(fe.flight_kgco2e, 0.0)) + sum(coalesce(he.hotel_emissions_col, 0.0)) as total_kgco2e
+from "larkfield_dev"."main"."int_trip_grouping" tg
+left join "larkfield_dev"."main"."stg_flight_segments" fs on tg.source = 'flight_segments' and tg.record_id = fs.segment_id
+left join flight_emissions fe on fs.segment_id = fe.record_id
+left join "larkfield_dev"."main"."stg_hotel_stays" hs on tg.source = 'hotel_stays' and tg.record_id = hs.stay_id
+left join (select stay_id, hotel_kgco2e as hotel_emissions_col from hotel_emissions) he on hs.stay_id = he.stay_id
+where tg.trip_id != 'NO_TRIP'
+group by tg.trip_id
+    );
+  
+  
+[0m13:11:08.306440 [debug] [Thread-3 (]: On model.larkfield_travel.fct_exceptions: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_exceptions"} */
+
+  
+    
+    
+
+    create  table
+      "larkfield_dev"."main"."fct_exceptions__dbt_tmp"
+  
+    as (
+      select
+    source_file,
+    row_number() over (partition by source_file order by record_id) as row_number,
+    record_id,
+    'Unresolved Employee ID' as exception_type,
+    'Employee ID was null or unresolvable in HR roster' as rejection_reason,
+    load_run_id as run_id,
+    loaded_at,
+    env
+from "larkfield_dev"."main"."int_trip_grouping"
+where employee_id = 'UNKNOWN'
+union all
+select
+    'tmc_bookings.csv' as source_file,
+    row_number() over (order by booking_id) as row_number,
+    booking_id as record_id,
+    'Canceled Itinerary' as exception_type,
+    'Booking status is Canceled/Void; excluded from active trips' as rejection_reason,
+    load_run_id as run_id,
+    loaded_at,
+    env
+from "larkfield_dev"."main"."stg_tmc_bookings"
+where booking_status in ('Canceled', 'Void')
+    );
+  
+  
+[0m13:11:08.307134 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.308622 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.fct_linked_records"
+[0m13:11:08.308799 [debug] [Thread-4 (]: On model.larkfield_travel.fct_linked_records: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_linked_records"} */
+alter table "larkfield_dev"."main"."fct_linked_records__dbt_tmp" rename to "fct_linked_records"
+[0m13:11:08.309097 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.310133 [debug] [Thread-4 (]: On model.larkfield_travel.fct_linked_records: COMMIT
+[0m13:11:08.310296 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.fct_linked_records"
+[0m13:11:08.310531 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.310713 [debug] [Thread-4 (]: On model.larkfield_travel.fct_linked_records: COMMIT
+[0m13:11:08.312092 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.fct_exceptions"
+[0m13:11:08.312351 [debug] [Thread-3 (]: On model.larkfield_travel.fct_exceptions: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_exceptions"} */
+alter table "larkfield_dev"."main"."fct_exceptions__dbt_tmp" rename to "fct_exceptions"
+[0m13:11:08.312743 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.313816 [debug] [Thread-3 (]: On model.larkfield_travel.fct_exceptions: COMMIT
+[0m13:11:08.313998 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.fct_exceptions"
+[0m13:11:08.314434 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.314620 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.314800 [debug] [Thread-3 (]: On model.larkfield_travel.fct_exceptions: COMMIT
+[0m13:11:08.316077 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_emissions_calculation"
+[0m13:11:08.317198 [debug] [Thread-4 (]: Using duckdb connection "model.larkfield_travel.fct_linked_records"
+[0m13:11:08.317410 [debug] [Thread-2 (]: On model.larkfield_travel.int_emissions_calculation: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_emissions_calculation"} */
+alter table "larkfield_dev"."main"."int_emissions_calculation__dbt_tmp" rename to "int_emissions_calculation"
+[0m13:11:08.317589 [debug] [Thread-4 (]: On model.larkfield_travel.fct_linked_records: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_linked_records"} */
+drop table if exists "larkfield_dev"."main"."fct_linked_records__dbt_backup" cascade
+[0m13:11:08.317775 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.318835 [debug] [Thread-3 (]: Using duckdb connection "model.larkfield_travel.fct_exceptions"
+[0m13:11:08.319007 [debug] [Thread-3 (]: On model.larkfield_travel.fct_exceptions: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_exceptions"} */
+drop table if exists "larkfield_dev"."main"."fct_exceptions__dbt_backup" cascade
+[0m13:11:08.319207 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.320068 [debug] [Thread-2 (]: On model.larkfield_travel.int_emissions_calculation: COMMIT
+[0m13:11:08.320230 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.320379 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_emissions_calculation"
+[0m13:11:08.321106 [debug] [Thread-4 (]: Timing info for model.larkfield_travel.fct_linked_records (execute): 13:11:08.274176 => 13:11:08.321012
+[0m13:11:08.321252 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.321403 [debug] [Thread-2 (]: On model.larkfield_travel.int_emissions_calculation: COMMIT
+[0m13:11:08.321562 [debug] [Thread-4 (]: On model.larkfield_travel.fct_linked_records: Close
+[0m13:11:08.322170 [debug] [Thread-3 (]: Timing info for model.larkfield_travel.fct_exceptions (execute): 13:11:08.276576 => 13:11:08.322078
+[0m13:11:08.322383 [debug] [Thread-3 (]: On model.larkfield_travel.fct_exceptions: Close
+[0m13:11:08.322557 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.322903 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10782ff20>]}
+[0m13:11:08.323200 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078fe5d0>]}
+[0m13:11:08.324199 [debug] [Thread-2 (]: Using duckdb connection "model.larkfield_travel.int_emissions_calculation"
+[0m13:11:08.324461 [info ] [Thread-3 (]: 15 of 18 OK created sql table model main.fct_exceptions ........................ [[32mOK[0m in 0.06s]
+[0m13:11:08.324857 [debug] [Thread-2 (]: On model.larkfield_travel.int_emissions_calculation: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.int_emissions_calculation"} */
+drop table if exists "larkfield_dev"."main"."int_emissions_calculation__dbt_backup" cascade
+[0m13:11:08.324676 [info ] [Thread-4 (]: 16 of 18 OK created sql table model main.fct_linked_records .................... [[32mOK[0m in 0.06s]
+[0m13:11:08.325131 [debug] [Thread-3 (]: Finished running node model.larkfield_travel.fct_exceptions
+[0m13:11:08.325375 [debug] [Thread-4 (]: Finished running node model.larkfield_travel.fct_linked_records
+[0m13:11:08.325617 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.326229 [debug] [Thread-2 (]: Timing info for model.larkfield_travel.int_emissions_calculation (execute): 13:11:08.278474 => 13:11:08.326144
+[0m13:11:08.326376 [debug] [Thread-2 (]: On model.larkfield_travel.int_emissions_calculation: Close
+[0m13:11:08.341301 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078ff530>]}
+[0m13:11:08.341597 [info ] [Thread-2 (]: 17 of 18 OK created sql table model main.int_emissions_calculation ............. [[32mOK[0m in 0.07s]
+[0m13:11:08.341849 [debug] [Thread-2 (]: Finished running node model.larkfield_travel.int_emissions_calculation
+[0m13:11:08.342152 [debug] [Thread-1 (]: Began running node model.larkfield_travel.fct_trip_summary
+[0m13:11:08.342347 [info ] [Thread-1 (]: 18 of 18 START sql table model main.fct_trip_summary ........................... [RUN]
+[0m13:11:08.342745 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.larkfield_travel.int_trip_grouping, now model.larkfield_travel.fct_trip_summary)
+[0m13:11:08.342908 [debug] [Thread-1 (]: Began compiling node model.larkfield_travel.fct_trip_summary
+[0m13:11:08.345403 [debug] [Thread-1 (]: Writing injected SQL for node "model.larkfield_travel.fct_trip_summary"
+[0m13:11:08.346137 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.fct_trip_summary (compile): 13:11:08.343003 => 13:11:08.346014
+[0m13:11:08.346316 [debug] [Thread-1 (]: Began executing node model.larkfield_travel.fct_trip_summary
+[0m13:11:08.349011 [debug] [Thread-1 (]: Writing runtime sql for node "model.larkfield_travel.fct_trip_summary"
+[0m13:11:08.349490 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_trip_summary"
+[0m13:11:08.349660 [debug] [Thread-1 (]: On model.larkfield_travel.fct_trip_summary: BEGIN
+[0m13:11:08.349809 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:08.375336 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.375572 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_trip_summary"
+[0m13:11:08.375818 [debug] [Thread-1 (]: On model.larkfield_travel.fct_trip_summary: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_trip_summary"} */
+
+  
+    
+    
+
+    create  table
+      "larkfield_dev"."main"."fct_trip_summary__dbt_tmp"
+  
+    as (
+      with trip_base as (
+    select
+        trip_id,
+        min(employee_id) as employee_id,
+        min(trip_start_date) as start_date,
+        max(trip_end_date) as end_date,
+        min(origin_airport) as origin,
+        max(destination_airport) as destination,
+        sum(spend_usd) as spend_usd
+    from "larkfield_dev"."main"."int_trip_grouping"
+    where trip_id != 'NO_TRIP'
+    group by trip_id
+),
+traveler_names as (
+    select 
+        tg.trip_id,
+        coalesce(emp.legal_name, 'Unknown Traveler') as traveler_name
+    from "larkfield_dev"."main"."int_trip_grouping" tg
+    left join "larkfield_dev"."main"."stg_hr_employees" emp on tg.employee_id = emp.employee_id
+    where tg.trip_id != 'NO_TRIP'
+    qualify row_number() over (partition by tg.trip_id order by tg.confidence desc) = 1
+),
+emissions as (
+    select * from "larkfield_dev"."main"."int_emissions_calculation"
+)
+select
+    tb.trip_id,
+    tb.employee_id,
+    tn.traveler_name,
+    cast(tb.start_date as varchar) as start_date,
+    cast(tb.end_date as varchar) as end_date,
+    coalesce(tb.origin, 'ORL') as origin,
+    coalesce(tb.destination, 'MIA') as destination,
+    coalesce(tb.spend_usd, 0.0) as spend_usd,
+    coalesce(em.flight_kgco2e, 0.0) as flight_kgco2e,
+    coalesce(em.hotel_kgco2e, 0.0) as hotel_kgco2e,
+    coalesce(em.rail_kgco2e, 0.0) as rail_kgco2e,
+    coalesce(em.total_kgco2e, 0.0) as total_kgco2e,
+    'Standard business travel itinerary' as notes
+from trip_base tb
+left join traveler_names tn on tb.trip_id = tn.trip_id
+left join emissions em on tb.trip_id = em.trip_id
+order by tb.trip_id
+    );
+  
+  
+[0m13:11:08.380629 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.382301 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_trip_summary"
+[0m13:11:08.382481 [debug] [Thread-1 (]: On model.larkfield_travel.fct_trip_summary: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_trip_summary"} */
+alter table "larkfield_dev"."main"."fct_trip_summary__dbt_tmp" rename to "fct_trip_summary"
+[0m13:11:08.382790 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.383670 [debug] [Thread-1 (]: On model.larkfield_travel.fct_trip_summary: COMMIT
+[0m13:11:08.383828 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_trip_summary"
+[0m13:11:08.383976 [debug] [Thread-1 (]: On model.larkfield_travel.fct_trip_summary: COMMIT
+[0m13:11:08.384496 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.385970 [debug] [Thread-1 (]: Using duckdb connection "model.larkfield_travel.fct_trip_summary"
+[0m13:11:08.386169 [debug] [Thread-1 (]: On model.larkfield_travel.fct_trip_summary: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "model.larkfield_travel.fct_trip_summary"} */
+drop table if exists "larkfield_dev"."main"."fct_trip_summary__dbt_backup" cascade
+[0m13:11:08.386450 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:08.387326 [debug] [Thread-1 (]: Timing info for model.larkfield_travel.fct_trip_summary (execute): 13:11:08.346416 => 13:11:08.387201
+[0m13:11:08.387544 [debug] [Thread-1 (]: On model.larkfield_travel.fct_trip_summary: Close
+[0m13:11:08.401355 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd0547988-9318-401d-9c57-d00bead78b60', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10790d460>]}
+[0m13:11:08.401686 [info ] [Thread-1 (]: 18 of 18 OK created sql table model main.fct_trip_summary ...................... [[32mOK[0m in 0.06s]
+[0m13:11:08.401952 [debug] [Thread-1 (]: Finished running node model.larkfield_travel.fct_trip_summary
+[0m13:11:08.402638 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:08.402787 [debug] [MainThread]: On master: BEGIN
+[0m13:11:08.402913 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:11:08.428035 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:08.428253 [debug] [MainThread]: On master: COMMIT
+[0m13:11:08.428422 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:08.428567 [debug] [MainThread]: On master: COMMIT
+[0m13:11:08.428818 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:08.428999 [debug] [MainThread]: On master: Close
+[0m13:11:08.430057 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:11:08.430202 [debug] [MainThread]: Connection 'model.larkfield_travel.fct_trip_summary' was properly closed.
+[0m13:11:08.430326 [debug] [MainThread]: Connection 'model.larkfield_travel.int_emissions_calculation' was properly closed.
+[0m13:11:08.430442 [debug] [MainThread]: Connection 'model.larkfield_travel.fct_exceptions' was properly closed.
+[0m13:11:08.430553 [debug] [MainThread]: Connection 'model.larkfield_travel.fct_linked_records' was properly closed.
+[0m13:11:08.430729 [info ] [MainThread]: 
+[0m13:11:08.430878 [info ] [MainThread]: Finished running 7 table models, 11 view models in 0 hours 0 minutes and 0.55 seconds (0.55s).
+[0m13:11:08.432124 [debug] [MainThread]: Command end result
+[0m13:11:08.437724 [info ] [MainThread]: 
+[0m13:11:08.437968 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:11:08.438128 [info ] [MainThread]: 
+[0m13:11:08.438300 [info ] [MainThread]: Done. PASS=18 WARN=0 ERROR=0 SKIP=0 TOTAL=18
+[0m13:11:08.439722 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.87304187, "process_user_time": 1.535535, "process_kernel_time": 0.21895, "process_mem_max_rss": "223821824", "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m13:11:08.439985 [debug] [MainThread]: Command `dbt run` succeeded at 13:11:08.439924 after 0.87 seconds
+[0m13:11:08.440174 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1070d5100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1073d84a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1073dae40>]}
+[0m13:11:08.440346 [debug] [MainThread]: Flushing usage events
+[0m13:11:09.828344 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10801d010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1081d3ce0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1081d3590>]}
+
+
+============================== 13:11:09.830561 | ae0a9bf8-c057-49d7-b046-665c94de2a7a ==============================
+[0m13:11:09.830561 [info ] [MainThread]: Running with dbt=1.7.15
+[0m13:11:09.830849 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'profiles_dir': '/Users/erikpohl/repos/larkfield/dbt_larkfield', 'log_path': '/Users/erikpohl/repos/larkfield/dbt_larkfield/logs', 'fail_fast': 'False', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'log_format': 'default', 'invocation_command': 'dbt test --target dev --profiles-dir /Users/erikpohl/repos/larkfield/dbt_larkfield --project-dir /Users/erikpohl/repos/larkfield/dbt_larkfield', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m13:11:09.929613 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'ae0a9bf8-c057-49d7-b046-665c94de2a7a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1080739b0>]}
+[0m13:11:09.955738 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'ae0a9bf8-c057-49d7-b046-665c94de2a7a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1082b8d40>]}
+[0m13:11:09.956283 [info ] [MainThread]: Registered adapter: duckdb=1.7.4
+[0m13:11:09.964477 [debug] [MainThread]: checksum: 02b6fe395628bfd75484d7fc45ef4f23f15187bb08c289e78b89b680ada615aa, vars: {}, profile: , target: dev, version: 1.7.15
+[0m13:11:09.992411 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m13:11:09.992645 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m13:11:09.996115 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'ae0a9bf8-c057-49d7-b046-665c94de2a7a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1082e12e0>]}
+[0m13:11:10.003514 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'ae0a9bf8-c057-49d7-b046-665c94de2a7a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10851af60>]}
+[0m13:11:10.003740 [info ] [MainThread]: Found 18 models, 1 seed, 18 tests, 11 sources, 0 exposures, 0 metrics, 394 macros, 0 groups, 0 semantic models
+[0m13:11:10.003919 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ae0a9bf8-c057-49d7-b046-665c94de2a7a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1082810d0>]}
+[0m13:11:10.005288 [info ] [MainThread]: 
+[0m13:11:10.005652 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:11:10.006472 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_larkfield_dev_main'
+[0m13:11:10.011185 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev_main"
+[0m13:11:10.011343 [debug] [ThreadPool]: On list_larkfield_dev_main: BEGIN
+[0m13:11:10.011475 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:11:10.017767 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:10.017938 [debug] [ThreadPool]: Using duckdb connection "list_larkfield_dev_main"
+[0m13:11:10.018086 [debug] [ThreadPool]: On list_larkfield_dev_main: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "connection_name": "list_larkfield_dev_main"} */
+select
+      'larkfield_dev' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main'
+    and table_catalog = 'larkfield_dev'
+  
+[0m13:11:10.033358 [debug] [ThreadPool]: SQL status: OK in 0.0 seconds
+[0m13:11:10.034439 [debug] [ThreadPool]: On list_larkfield_dev_main: ROLLBACK
+[0m13:11:10.035151 [debug] [ThreadPool]: Failed to rollback 'list_larkfield_dev_main'
+[0m13:11:10.035297 [debug] [ThreadPool]: On list_larkfield_dev_main: Close
+[0m13:11:10.038474 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ae0a9bf8-c057-49d7-b046-665c94de2a7a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10851afc0>]}
+[0m13:11:10.038693 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:10.038823 [debug] [MainThread]: On master: BEGIN
+[0m13:11:10.038941 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:11:10.043896 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:10.044049 [debug] [MainThread]: On master: COMMIT
+[0m13:11:10.044174 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:10.044299 [debug] [MainThread]: On master: COMMIT
+[0m13:11:10.044483 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:10.044602 [debug] [MainThread]: On master: Close
+[0m13:11:10.045529 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:11:10.045716 [info ] [MainThread]: 
+[0m13:11:10.046951 [debug] [Thread-1 (]: Began running node test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1
+[0m13:11:10.047139 [debug] [Thread-2 (]: Began running node test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619
+[0m13:11:10.047318 [info ] [Thread-1 (]: 1 of 18 START test not_null_stg_airports_airport_code .......................... [RUN]
+[0m13:11:10.047508 [debug] [Thread-3 (]: Began running node test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36
+[0m13:11:10.047665 [info ] [Thread-2 (]: 2 of 18 START test not_null_stg_card_transactions_card_txn_id .................. [RUN]
+[0m13:11:10.047846 [debug] [Thread-4 (]: Began running node test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea
+[0m13:11:10.048236 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_larkfield_dev_main, now test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1)
+[0m13:11:10.048413 [info ] [Thread-3 (]: 3 of 18 START test not_null_stg_expense_reports_entry_id ....................... [RUN]
+[0m13:11:10.048738 [debug] [Thread-2 (]: Acquiring new duckdb connection 'test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619'
+[0m13:11:10.048898 [info ] [Thread-4 (]: 4 of 18 START test not_null_stg_flight_segments_segment_id ..................... [RUN]
+[0m13:11:10.049067 [debug] [Thread-1 (]: Began compiling node test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1
+[0m13:11:10.049343 [debug] [Thread-3 (]: Acquiring new duckdb connection 'test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36'
+[0m13:11:10.049489 [debug] [Thread-2 (]: Began compiling node test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619
+[0m13:11:10.049758 [debug] [Thread-4 (]: Acquiring new duckdb connection 'test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea'
+[0m13:11:10.057879 [debug] [Thread-1 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1"
+[0m13:11:10.058063 [debug] [Thread-3 (]: Began compiling node test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36
+[0m13:11:10.059875 [debug] [Thread-2 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619"
+[0m13:11:10.060055 [debug] [Thread-4 (]: Began compiling node test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea
+[0m13:11:10.061969 [debug] [Thread-3 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36"
+[0m13:11:10.064038 [debug] [Thread-4 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea"
+[0m13:11:10.064539 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1 (compile): 13:11:10.049865 => 13:11:10.064387
+[0m13:11:10.064771 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619 (compile): 13:11:10.058169 => 13:11:10.064651
+[0m13:11:10.065000 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36 (compile): 13:11:10.060199 => 13:11:10.064881
+[0m13:11:10.065194 [debug] [Thread-1 (]: Began executing node test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1
+[0m13:11:10.065383 [debug] [Thread-2 (]: Began executing node test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619
+[0m13:11:10.065607 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea (compile): 13:11:10.062156 => 13:11:10.065488
+[0m13:11:10.065779 [debug] [Thread-3 (]: Began executing node test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36
+[0m13:11:10.072450 [debug] [Thread-1 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1"
+[0m13:11:10.073518 [debug] [Thread-2 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619"
+[0m13:11:10.073704 [debug] [Thread-4 (]: Began executing node test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea
+[0m13:11:10.074741 [debug] [Thread-3 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36"
+[0m13:11:10.075822 [debug] [Thread-4 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea"
+[0m13:11:10.076151 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619"
+[0m13:11:10.076326 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619: BEGIN
+[0m13:11:10.076472 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m13:11:10.076702 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1"
+[0m13:11:10.076884 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1: BEGIN
+[0m13:11:10.077067 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:10.077258 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36"
+[0m13:11:10.077446 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36: BEGIN
+[0m13:11:10.077625 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea"
+[0m13:11:10.077779 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m13:11:10.077935 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea: BEGIN
+[0m13:11:10.078095 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m13:11:10.081768 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.081992 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619"
+[0m13:11:10.082170 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select card_txn_id
+from "larkfield_dev"."main"."stg_card_transactions"
+where card_txn_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.082339 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.082491 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.082636 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.082831 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea"
+[0m13:11:10.082988 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36"
+[0m13:11:10.083141 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1"
+[0m13:11:10.083320 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select segment_id
+from "larkfield_dev"."main"."stg_flight_segments"
+where segment_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.083513 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select entry_id
+from "larkfield_dev"."main"."stg_expense_reports"
+where entry_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.083702 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select airport_code
+from "larkfield_dev"."main"."stg_airports"
+where airport_code is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.083875 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.085128 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619 (execute): 13:11:10.072567 => 13:11:10.085019
+[0m13:11:10.085322 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619: ROLLBACK
+[0m13:11:10.085820 [debug] [Thread-2 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619'
+[0m13:11:10.085987 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.086141 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.086318 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619: Close
+[0m13:11:10.086470 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.087191 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea (execute): 13:11:10.074925 => 13:11:10.087088
+[0m13:11:10.088023 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1 (execute): 13:11:10.065914 => 13:11:10.087909
+[0m13:11:10.088769 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea: ROLLBACK
+[0m13:11:10.088562 [info ] [Thread-2 (]: 2 of 18 PASS not_null_stg_card_transactions_card_txn_id ........................ [[32mPASS[0m in 0.04s]
+[0m13:11:10.089483 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36 (execute): 13:11:10.073809 => 13:11:10.089378
+[0m13:11:10.089663 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1: ROLLBACK
+[0m13:11:10.089960 [debug] [Thread-2 (]: Finished running node test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619
+[0m13:11:10.090385 [debug] [Thread-4 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea'
+[0m13:11:10.090548 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36: ROLLBACK
+[0m13:11:10.090962 [debug] [Thread-1 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1'
+[0m13:11:10.091146 [debug] [Thread-2 (]: Began running node test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011
+[0m13:11:10.091338 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea: Close
+[0m13:11:10.091757 [debug] [Thread-3 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36'
+[0m13:11:10.091900 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1: Close
+[0m13:11:10.092065 [info ] [Thread-2 (]: 5 of 18 START test not_null_stg_hotel_stays_stay_id ............................ [RUN]
+[0m13:11:10.092255 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36: Close
+[0m13:11:10.092591 [info ] [Thread-4 (]: 4 of 18 PASS not_null_stg_flight_segments_segment_id ........................... [[32mPASS[0m in 0.04s]
+[0m13:11:10.092903 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_card_transactions_card_txn_id.ccbe5d0619, now test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011)
+[0m13:11:10.093246 [info ] [Thread-1 (]: 1 of 18 PASS not_null_stg_airports_airport_code ................................ [[32mPASS[0m in 0.05s]
+[0m13:11:10.093529 [debug] [Thread-4 (]: Finished running node test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea
+[0m13:11:10.093702 [debug] [Thread-2 (]: Began compiling node test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011
+[0m13:11:10.093931 [debug] [Thread-1 (]: Finished running node test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1
+[0m13:11:10.094116 [debug] [Thread-4 (]: Began running node test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201
+[0m13:11:10.096157 [debug] [Thread-2 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011"
+[0m13:11:10.096735 [debug] [Thread-1 (]: Began running node test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf
+[0m13:11:10.096533 [info ] [Thread-3 (]: 3 of 18 PASS not_null_stg_expense_reports_entry_id ............................. [[32mPASS[0m in 0.05s]
+[0m13:11:10.096992 [info ] [Thread-4 (]: 6 of 18 START test not_null_stg_hr_employees_employee_id ....................... [RUN]
+[0m13:11:10.097305 [info ] [Thread-1 (]: 7 of 18 START test not_null_stg_hr_employees_work_email ........................ [RUN]
+[0m13:11:10.097617 [debug] [Thread-3 (]: Finished running node test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36
+[0m13:11:10.097968 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_flight_segments_segment_id.9b92f797ea, now test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201)
+[0m13:11:10.098325 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_airports_airport_code.23ad6780b1, now test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf)
+[0m13:11:10.098537 [debug] [Thread-3 (]: Began running node test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd
+[0m13:11:10.098748 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011 (compile): 13:11:10.094218 => 13:11:10.098655
+[0m13:11:10.098920 [debug] [Thread-4 (]: Began compiling node test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201
+[0m13:11:10.099078 [debug] [Thread-1 (]: Began compiling node test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf
+[0m13:11:10.099247 [info ] [Thread-3 (]: 8 of 18 START test not_null_stg_obt_searches_search_id ......................... [RUN]
+[0m13:11:10.099429 [debug] [Thread-2 (]: Began executing node test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011
+[0m13:11:10.101389 [debug] [Thread-4 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201"
+[0m13:11:10.103174 [debug] [Thread-1 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf"
+[0m13:11:10.103468 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_expense_reports_entry_id.e6bf8abb36, now test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd)
+[0m13:11:10.104547 [debug] [Thread-2 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011"
+[0m13:11:10.104783 [debug] [Thread-3 (]: Began compiling node test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd
+[0m13:11:10.107375 [debug] [Thread-3 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd"
+[0m13:11:10.107747 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201 (compile): 13:11:10.099531 => 13:11:10.107640
+[0m13:11:10.107927 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011"
+[0m13:11:10.108110 [debug] [Thread-4 (]: Began executing node test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201
+[0m13:11:10.108299 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf (compile): 13:11:10.101513 => 13:11:10.108209
+[0m13:11:10.108470 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011: BEGIN
+[0m13:11:10.109524 [debug] [Thread-4 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201"
+[0m13:11:10.109700 [debug] [Thread-1 (]: Began executing node test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf
+[0m13:11:10.109872 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd (compile): 13:11:10.104912 => 13:11:10.109782
+[0m13:11:10.110016 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:11:10.111007 [debug] [Thread-1 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf"
+[0m13:11:10.111185 [debug] [Thread-3 (]: Began executing node test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd
+[0m13:11:10.111444 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201"
+[0m13:11:10.112491 [debug] [Thread-3 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd"
+[0m13:11:10.112682 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201: BEGIN
+[0m13:11:10.112871 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m13:11:10.113301 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf"
+[0m13:11:10.113471 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf: BEGIN
+[0m13:11:10.113636 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:10.114777 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd"
+[0m13:11:10.114942 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd: BEGIN
+[0m13:11:10.115086 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:11:10.116812 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.116978 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.117129 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.117280 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf"
+[0m13:11:10.117428 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.117650 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201"
+[0m13:11:10.117806 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011"
+[0m13:11:10.117977 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select work_email
+from "larkfield_dev"."main"."stg_hr_employees"
+where work_email is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.118139 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd"
+[0m13:11:10.118302 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select employee_id
+from "larkfield_dev"."main"."stg_hr_employees"
+where employee_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.118503 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select stay_id
+from "larkfield_dev"."main"."stg_hotel_stays"
+where stay_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.118770 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select search_id
+from "larkfield_dev"."main"."stg_obt_searches"
+where search_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.119384 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.119567 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.119777 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.120529 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011 (execute): 13:11:10.103576 => 13:11:10.120424
+[0m13:11:10.120704 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011: ROLLBACK
+[0m13:11:10.121378 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201 (execute): 13:11:10.108575 => 13:11:10.121267
+[0m13:11:10.121537 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.122102 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf (execute): 13:11:10.110149 => 13:11:10.122010
+[0m13:11:10.122292 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201: ROLLBACK
+[0m13:11:10.122711 [debug] [Thread-2 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011'
+[0m13:11:10.122904 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf: ROLLBACK
+[0m13:11:10.123479 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd (execute): 13:11:10.111544 => 13:11:10.123388
+[0m13:11:10.123913 [debug] [Thread-4 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201'
+[0m13:11:10.124069 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011: Close
+[0m13:11:10.124501 [debug] [Thread-1 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf'
+[0m13:11:10.124656 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd: ROLLBACK
+[0m13:11:10.124812 [debug] [Thread-4 (]: On test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201: Close
+[0m13:11:10.124980 [debug] [Thread-1 (]: On test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf: Close
+[0m13:11:10.125335 [info ] [Thread-2 (]: 5 of 18 PASS not_null_stg_hotel_stays_stay_id .................................. [[32mPASS[0m in 0.03s]
+[0m13:11:10.125794 [debug] [Thread-3 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd'
+[0m13:11:10.126131 [info ] [Thread-4 (]: 6 of 18 PASS not_null_stg_hr_employees_employee_id ............................. [[32mPASS[0m in 0.03s]
+[0m13:11:10.126484 [info ] [Thread-1 (]: 7 of 18 PASS not_null_stg_hr_employees_work_email .............................. [[32mPASS[0m in 0.03s]
+[0m13:11:10.126727 [debug] [Thread-2 (]: Finished running node test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011
+[0m13:11:10.126884 [debug] [Thread-3 (]: On test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd: Close
+[0m13:11:10.127085 [debug] [Thread-4 (]: Finished running node test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201
+[0m13:11:10.127286 [debug] [Thread-1 (]: Finished running node test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf
+[0m13:11:10.127458 [debug] [Thread-2 (]: Began running node test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1
+[0m13:11:10.127668 [debug] [Thread-4 (]: Began running node test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e
+[0m13:11:10.127850 [debug] [Thread-1 (]: Began running node test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5
+[0m13:11:10.128026 [info ] [Thread-2 (]: 9 of 18 START test not_null_stg_tmc_bookings_booking_id ........................ [RUN]
+[0m13:11:10.128206 [info ] [Thread-4 (]: 10 of 18 START test unique_stg_airports_airport_code ........................... [RUN]
+[0m13:11:10.128377 [info ] [Thread-1 (]: 11 of 18 START test unique_stg_card_transactions_card_txn_id ................... [RUN]
+[0m13:11:10.128707 [info ] [Thread-3 (]: 8 of 18 PASS not_null_stg_obt_searches_search_id ............................... [[32mPASS[0m in 0.03s]
+[0m13:11:10.129001 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_hotel_stays_stay_id.3baca00011, now test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1)
+[0m13:11:10.129266 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_hr_employees_employee_id.b5ca31c201, now test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e)
+[0m13:11:10.129518 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_hr_employees_work_email.37f11fa6bf, now test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5)
+[0m13:11:10.129733 [debug] [Thread-3 (]: Finished running node test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd
+[0m13:11:10.129888 [debug] [Thread-2 (]: Began compiling node test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1
+[0m13:11:10.130053 [debug] [Thread-4 (]: Began compiling node test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e
+[0m13:11:10.130223 [debug] [Thread-1 (]: Began compiling node test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5
+[0m13:11:10.130396 [debug] [Thread-3 (]: Began running node test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf
+[0m13:11:10.132407 [debug] [Thread-2 (]: Writing injected SQL for node "test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1"
+[0m13:11:10.135206 [debug] [Thread-4 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e"
+[0m13:11:10.137018 [debug] [Thread-1 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5"
+[0m13:11:10.137229 [info ] [Thread-3 (]: 12 of 18 START test unique_stg_expense_reports_entry_id ........................ [RUN]
+[0m13:11:10.137683 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_obt_searches_search_id.23ffc2f3dd, now test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf)
+[0m13:11:10.137893 [debug] [Thread-3 (]: Began compiling node test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf
+[0m13:11:10.139669 [debug] [Thread-3 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf"
+[0m13:11:10.139979 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5 (compile): 13:11:10.135330 => 13:11:10.139866
+[0m13:11:10.140221 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e (compile): 13:11:10.132530 => 13:11:10.140110
+[0m13:11:10.140405 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1 (compile): 13:11:10.130499 => 13:11:10.140314
+[0m13:11:10.140564 [debug] [Thread-1 (]: Began executing node test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5
+[0m13:11:10.140743 [debug] [Thread-4 (]: Began executing node test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e
+[0m13:11:10.140924 [debug] [Thread-2 (]: Began executing node test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1
+[0m13:11:10.141128 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf (compile): 13:11:10.138018 => 13:11:10.141018
+[0m13:11:10.142176 [debug] [Thread-1 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5"
+[0m13:11:10.143165 [debug] [Thread-4 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e"
+[0m13:11:10.144127 [debug] [Thread-2 (]: Writing runtime sql for node "test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1"
+[0m13:11:10.144304 [debug] [Thread-3 (]: Began executing node test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf
+[0m13:11:10.145452 [debug] [Thread-3 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf"
+[0m13:11:10.145795 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5"
+[0m13:11:10.145976 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e"
+[0m13:11:10.146157 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1"
+[0m13:11:10.146330 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5: BEGIN
+[0m13:11:10.146512 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf"
+[0m13:11:10.146679 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e: BEGIN
+[0m13:11:10.146843 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1: BEGIN
+[0m13:11:10.146999 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:10.147156 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf: BEGIN
+[0m13:11:10.147308 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m13:11:10.147455 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:11:10.147673 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:11:10.152569 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.152767 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.152935 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5"
+[0m13:11:10.153104 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.153254 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.153397 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e"
+[0m13:11:10.153567 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    card_txn_id as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_card_transactions"
+where card_txn_id is not null
+group by card_txn_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.153737 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf"
+[0m13:11:10.153890 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1"
+[0m13:11:10.154053 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    airport_code as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_airports"
+where airport_code is not null
+group by airport_code
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.154292 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    entry_id as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_expense_reports"
+where entry_id is not null
+group by entry_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.154481 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select booking_id
+from "larkfield_dev"."main"."stg_tmc_bookings"
+where booking_id is null
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.155298 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.156249 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1 (execute): 13:11:10.143275 => 13:11:10.156135
+[0m13:11:10.156439 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1: ROLLBACK
+[0m13:11:10.156629 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.156810 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.157246 [debug] [Thread-2 (]: Failed to rollback 'test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1'
+[0m13:11:10.157398 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.157618 [debug] [Thread-2 (]: On test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1: Close
+[0m13:11:10.158281 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf (execute): 13:11:10.144514 => 13:11:10.158183
+[0m13:11:10.158899 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5 (execute): 13:11:10.141242 => 13:11:10.158799
+[0m13:11:10.159345 [info ] [Thread-2 (]: 9 of 18 PASS not_null_stg_tmc_bookings_booking_id .............................. [[32mPASS[0m in 0.03s]
+[0m13:11:10.160076 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e (execute): 13:11:10.142296 => 13:11:10.159963
+[0m13:11:10.160264 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf: ROLLBACK
+[0m13:11:10.160445 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5: ROLLBACK
+[0m13:11:10.160694 [debug] [Thread-2 (]: Finished running node test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1
+[0m13:11:10.160887 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e: ROLLBACK
+[0m13:11:10.161398 [debug] [Thread-1 (]: Failed to rollback 'test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5'
+[0m13:11:10.161846 [debug] [Thread-3 (]: Failed to rollback 'test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf'
+[0m13:11:10.162051 [debug] [Thread-2 (]: Began running node test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321
+[0m13:11:10.162524 [debug] [Thread-4 (]: Failed to rollback 'test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e'
+[0m13:11:10.162681 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5: Close
+[0m13:11:10.162840 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf: Close
+[0m13:11:10.163017 [info ] [Thread-2 (]: 13 of 18 START test unique_stg_flight_segments_segment_id ...................... [RUN]
+[0m13:11:10.163183 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e: Close
+[0m13:11:10.164224 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.not_null_stg_tmc_bookings_booking_id.3468b6cea1, now test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321)
+[0m13:11:10.163566 [info ] [Thread-3 (]: 12 of 18 PASS unique_stg_expense_reports_entry_id .............................. [[32mPASS[0m in 0.03s]
+[0m13:11:10.163908 [info ] [Thread-1 (]: 11 of 18 PASS unique_stg_card_transactions_card_txn_id ......................... [[32mPASS[0m in 0.03s]
+[0m13:11:10.164507 [debug] [Thread-2 (]: Began compiling node test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321
+[0m13:11:10.164744 [debug] [Thread-3 (]: Finished running node test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf
+[0m13:11:10.164981 [debug] [Thread-1 (]: Finished running node test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5
+[0m13:11:10.167300 [debug] [Thread-2 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321"
+[0m13:11:10.167673 [info ] [Thread-4 (]: 10 of 18 PASS unique_stg_airports_airport_code ................................. [[32mPASS[0m in 0.04s]
+[0m13:11:10.167910 [debug] [Thread-3 (]: Began running node test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d
+[0m13:11:10.168134 [debug] [Thread-1 (]: Began running node test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6
+[0m13:11:10.168430 [debug] [Thread-4 (]: Finished running node test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e
+[0m13:11:10.168599 [info ] [Thread-3 (]: 14 of 18 START test unique_stg_hotel_stays_stay_id ............................. [RUN]
+[0m13:11:10.168786 [info ] [Thread-1 (]: 15 of 18 START test unique_stg_hr_employees_employee_id ........................ [RUN]
+[0m13:11:10.168983 [debug] [Thread-4 (]: Began running node test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c
+[0m13:11:10.169294 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.unique_stg_expense_reports_entry_id.3b2b6767bf, now test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d)
+[0m13:11:10.169579 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.unique_stg_card_transactions_card_txn_id.03a5cb2eb5, now test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6)
+[0m13:11:10.169746 [info ] [Thread-4 (]: 16 of 18 START test unique_stg_hr_employees_work_email ......................... [RUN]
+[0m13:11:10.169925 [debug] [Thread-3 (]: Began compiling node test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d
+[0m13:11:10.170079 [debug] [Thread-1 (]: Began compiling node test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6
+[0m13:11:10.170364 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.unique_stg_airports_airport_code.5d6de13d3e, now test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c)
+[0m13:11:10.173534 [debug] [Thread-3 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d"
+[0m13:11:10.175402 [debug] [Thread-1 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6"
+[0m13:11:10.175627 [debug] [Thread-4 (]: Began compiling node test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c
+[0m13:11:10.175907 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321 (compile): 13:11:10.165088 => 13:11:10.175783
+[0m13:11:10.178223 [debug] [Thread-4 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c"
+[0m13:11:10.178428 [debug] [Thread-2 (]: Began executing node test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321
+[0m13:11:10.179639 [debug] [Thread-2 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321"
+[0m13:11:10.179868 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6 (compile): 13:11:10.173655 => 13:11:10.179755
+[0m13:11:10.180053 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d (compile): 13:11:10.170500 => 13:11:10.179966
+[0m13:11:10.180251 [debug] [Thread-1 (]: Began executing node test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6
+[0m13:11:10.180429 [debug] [Thread-3 (]: Began executing node test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d
+[0m13:11:10.180638 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c (compile): 13:11:10.176109 => 13:11:10.180545
+[0m13:11:10.181883 [debug] [Thread-1 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6"
+[0m13:11:10.183047 [debug] [Thread-3 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d"
+[0m13:11:10.183270 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321"
+[0m13:11:10.183446 [debug] [Thread-4 (]: Began executing node test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c
+[0m13:11:10.183684 [debug] [Thread-2 (]: On test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321: BEGIN
+[0m13:11:10.184731 [debug] [Thread-4 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c"
+[0m13:11:10.184951 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:11:10.185433 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d"
+[0m13:11:10.185595 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d: BEGIN
+[0m13:11:10.185744 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:11:10.186250 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6"
+[0m13:11:10.186410 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6: BEGIN
+[0m13:11:10.186554 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:11:10.186935 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c"
+[0m13:11:10.187095 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c: BEGIN
+[0m13:11:10.187266 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m13:11:10.195803 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.195995 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d"
+[0m13:11:10.196166 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.196331 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.196499 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    stay_id as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_hotel_stays"
+where stay_id is not null
+group by stay_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.196683 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.196858 [debug] [Thread-1 (]: Using duckdb connection "test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6"
+[0m13:11:10.197020 [debug] [Thread-2 (]: Using duckdb connection "test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321"
+[0m13:11:10.197318 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c"
+[0m13:11:10.197550 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    employee_id as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_hr_employees"
+where employee_id is not null
+group by employee_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.197763 [debug] [Thread-2 (]: On test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    segment_id as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_flight_segments"
+where segment_id is not null
+group by segment_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.197976 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    work_email as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_hr_employees"
+where work_email is not null
+group by work_email
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.198606 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.199553 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d (execute): 13:11:10.182020 => 13:11:10.199432
+[0m13:11:10.199752 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d: ROLLBACK
+[0m13:11:10.199988 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.200161 [debug] [Thread-2 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.200618 [debug] [Thread-3 (]: Failed to rollback 'test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d'
+[0m13:11:10.200829 [debug] [Thread-1 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.201579 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c (execute): 13:11:10.183788 => 13:11:10.201472
+[0m13:11:10.201740 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d: Close
+[0m13:11:10.202303 [debug] [Thread-2 (]: Timing info for test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321 (execute): 13:11:10.178661 => 13:11:10.202212
+[0m13:11:10.202519 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c: ROLLBACK
+[0m13:11:10.203155 [debug] [Thread-1 (]: Timing info for test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6 (execute): 13:11:10.180774 => 13:11:10.203047
+[0m13:11:10.203590 [info ] [Thread-3 (]: 14 of 18 PASS unique_stg_hotel_stays_stay_id ................................... [[32mPASS[0m in 0.03s]
+[0m13:11:10.203787 [debug] [Thread-2 (]: On test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321: ROLLBACK
+[0m13:11:10.204336 [debug] [Thread-4 (]: Failed to rollback 'test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c'
+[0m13:11:10.204513 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6: ROLLBACK
+[0m13:11:10.204774 [debug] [Thread-3 (]: Finished running node test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d
+[0m13:11:10.204985 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c: Close
+[0m13:11:10.205448 [debug] [Thread-2 (]: Failed to rollback 'test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321'
+[0m13:11:10.205954 [debug] [Thread-1 (]: Failed to rollback 'test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6'
+[0m13:11:10.206195 [debug] [Thread-3 (]: Began running node test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f
+[0m13:11:10.206646 [info ] [Thread-4 (]: 16 of 18 PASS unique_stg_hr_employees_work_email ............................... [[32mPASS[0m in 0.04s]
+[0m13:11:10.206857 [debug] [Thread-2 (]: On test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321: Close
+[0m13:11:10.207045 [debug] [Thread-1 (]: On test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6: Close
+[0m13:11:10.207248 [info ] [Thread-3 (]: 17 of 18 START test unique_stg_obt_searches_search_id .......................... [RUN]
+[0m13:11:10.207530 [debug] [Thread-4 (]: Finished running node test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c
+[0m13:11:10.207899 [info ] [Thread-2 (]: 13 of 18 PASS unique_stg_flight_segments_segment_id ............................ [[32mPASS[0m in 0.04s]
+[0m13:11:10.208249 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.unique_stg_hotel_stays_stay_id.1155eef38d, now test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f)
+[0m13:11:10.208483 [debug] [Thread-4 (]: Began running node test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f
+[0m13:11:10.208764 [debug] [Thread-2 (]: Finished running node test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321
+[0m13:11:10.208939 [debug] [Thread-3 (]: Began compiling node test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f
+[0m13:11:10.209272 [info ] [Thread-1 (]: 15 of 18 PASS unique_stg_hr_employees_employee_id .............................. [[32mPASS[0m in 0.04s]
+[0m13:11:10.209465 [info ] [Thread-4 (]: 18 of 18 START test unique_stg_tmc_bookings_booking_id ......................... [RUN]
+[0m13:11:10.211456 [debug] [Thread-3 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f"
+[0m13:11:10.211680 [debug] [Thread-1 (]: Finished running node test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6
+[0m13:11:10.211957 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.larkfield_travel.unique_stg_hr_employees_work_email.b1cc0f0f9c, now test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f)
+[0m13:11:10.212222 [debug] [Thread-4 (]: Began compiling node test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f
+[0m13:11:10.214259 [debug] [Thread-4 (]: Writing injected SQL for node "test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f"
+[0m13:11:10.214549 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f (compile): 13:11:10.209625 => 13:11:10.214432
+[0m13:11:10.214722 [debug] [Thread-3 (]: Began executing node test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f
+[0m13:11:10.215721 [debug] [Thread-3 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f"
+[0m13:11:10.215930 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f (compile): 13:11:10.212358 => 13:11:10.215837
+[0m13:11:10.216124 [debug] [Thread-4 (]: Began executing node test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f
+[0m13:11:10.217177 [debug] [Thread-4 (]: Writing runtime sql for node "test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f"
+[0m13:11:10.217433 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f"
+[0m13:11:10.217596 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f: BEGIN
+[0m13:11:10.217737 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:11:10.217947 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f"
+[0m13:11:10.218096 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f: BEGIN
+[0m13:11:10.218236 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m13:11:10.222771 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.222951 [debug] [Thread-4 (]: Using duckdb connection "test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f"
+[0m13:11:10.223131 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.223310 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    booking_id as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_tmc_bookings"
+where booking_id is not null
+group by booking_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.223490 [debug] [Thread-3 (]: Using duckdb connection "test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f"
+[0m13:11:10.223731 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f: /* {"app": "dbt", "dbt_version": "1.7.15", "profile_name": "larkfield_travel", "target_name": "dev", "node_id": "test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    search_id as unique_field,
+    count(*) as n_records
+
+from "larkfield_dev"."main"."stg_obt_searches"
+where search_id is not null
+group by search_id
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m13:11:10.224842 [debug] [Thread-4 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.225027 [debug] [Thread-3 (]: SQL status: OK in 0.0 seconds
+[0m13:11:10.225812 [debug] [Thread-4 (]: Timing info for test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f (execute): 13:11:10.216219 => 13:11:10.225709
+[0m13:11:10.226474 [debug] [Thread-3 (]: Timing info for test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f (execute): 13:11:10.214816 => 13:11:10.226359
+[0m13:11:10.226637 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f: ROLLBACK
+[0m13:11:10.226804 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f: ROLLBACK
+[0m13:11:10.227269 [debug] [Thread-4 (]: Failed to rollback 'test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f'
+[0m13:11:10.227680 [debug] [Thread-3 (]: Failed to rollback 'test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f'
+[0m13:11:10.227836 [debug] [Thread-4 (]: On test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f: Close
+[0m13:11:10.227993 [debug] [Thread-3 (]: On test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f: Close
+[0m13:11:10.228362 [info ] [Thread-4 (]: 18 of 18 PASS unique_stg_tmc_bookings_booking_id ............................... [[32mPASS[0m in 0.02s]
+[0m13:11:10.228618 [debug] [Thread-4 (]: Finished running node test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f
+[0m13:11:10.229420 [info ] [Thread-3 (]: 17 of 18 PASS unique_stg_obt_searches_search_id ................................ [[32mPASS[0m in 0.02s]
+[0m13:11:10.229668 [debug] [Thread-3 (]: Finished running node test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f
+[0m13:11:10.230339 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:10.230482 [debug] [MainThread]: On master: BEGIN
+[0m13:11:10.230603 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:11:10.235897 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:10.236073 [debug] [MainThread]: On master: COMMIT
+[0m13:11:10.236231 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:11:10.236381 [debug] [MainThread]: On master: COMMIT
+[0m13:11:10.236623 [debug] [MainThread]: SQL status: OK in 0.0 seconds
+[0m13:11:10.236824 [debug] [MainThread]: On master: Close
+[0m13:11:10.237766 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:11:10.237894 [debug] [MainThread]: Connection 'test.larkfield_travel.unique_stg_hr_employees_employee_id.58b7aefcd6' was properly closed.
+[0m13:11:10.238010 [debug] [MainThread]: Connection 'test.larkfield_travel.unique_stg_flight_segments_segment_id.ec4e6f6321' was properly closed.
+[0m13:11:10.238116 [debug] [MainThread]: Connection 'test.larkfield_travel.unique_stg_obt_searches_search_id.a72ee5c52f' was properly closed.
+[0m13:11:10.238218 [debug] [MainThread]: Connection 'test.larkfield_travel.unique_stg_tmc_bookings_booking_id.eb5fc6b37f' was properly closed.
+[0m13:11:10.238360 [info ] [MainThread]: 
+[0m13:11:10.238503 [info ] [MainThread]: Finished running 18 tests in 0 hours 0 minutes and 0.23 seconds (0.23s).
+[0m13:11:10.239520 [debug] [MainThread]: Command end result
+[0m13:11:10.246529 [info ] [MainThread]: 
+[0m13:11:10.246712 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:11:10.246856 [info ] [MainThread]: 
+[0m13:11:10.247002 [info ] [MainThread]: Done. PASS=18 WARN=0 ERROR=0 SKIP=0 TOTAL=18
+[0m13:11:10.248933 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 0.45288026, "process_user_time": 1.262382, "process_kernel_time": 0.164617, "process_mem_max_rss": "146554880", "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m13:11:10.249151 [debug] [MainThread]: Command `dbt test` succeeded at 13:11:10.249099 after 0.45 seconds
+[0m13:11:10.249327 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106c30740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1072788f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108092e40>]}
+[0m13:11:10.249489 [debug] [MainThread]: Flushing usage events

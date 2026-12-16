@@ -1,6 +1,6 @@
 
   
-  create view "larkfield"."main"."stg_obt_searches__dbt_tmp" as (
+  create view "larkfield_dev"."main"."stg_obt_searches__dbt_tmp" as (
     select
     search_id,
     try_cast(search_timestamp as timestamp) as search_timestamp,
@@ -21,7 +21,8 @@
     load_run_id,
     loaded_at,
     source_file,
-    source_row_number
-from "larkfield"."main"."raw_obt_searches"
-left join "larkfield"."main"."email_domain_aliases" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_obt_searches"
+left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email
   );

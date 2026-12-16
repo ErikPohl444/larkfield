@@ -4,7 +4,7 @@
     
 
     create  table
-      "larkfield"."main"."fct_linked_records__dbt_tmp"
+      "larkfield_dev"."main"."fct_linked_records__dbt_tmp"
   
     as (
       select
@@ -14,7 +14,7 @@
     trip_id,
     confidence,
     rationale
-from "larkfield"."main"."int_trip_grouping"
+from "larkfield_dev"."main"."int_trip_grouping"
 order by source, record_id
     );
   

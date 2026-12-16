@@ -5,7 +5,8 @@ select
     'Unresolved Employee ID' as exception_type,
     'Employee ID was null or unresolvable in HR roster' as rejection_reason,
     load_run_id as run_id,
-    loaded_at
+    loaded_at,
+    env
 from {{ ref('int_trip_grouping') }}
 where employee_id = 'UNKNOWN'
 union all
@@ -16,6 +17,7 @@ select
     'Canceled Itinerary' as exception_type,
     'Booking status is Canceled/Void; excluded from active trips' as rejection_reason,
     load_run_id as run_id,
-    loaded_at
+    loaded_at,
+    env
 from {{ ref('stg_tmc_bookings') }}
 where booking_status in ('Canceled', 'Void')

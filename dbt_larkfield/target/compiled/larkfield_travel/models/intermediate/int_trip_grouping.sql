@@ -1,5 +1,5 @@
 with employees as (
-    select employee_id, work_email, legal_name, preferred_name from "larkfield"."main"."stg_hr_employees"
+    select employee_id, work_email, legal_name, preferred_name from "larkfield_dev"."main"."stg_hr_employees"
 ),
 tmc as (
     select 
@@ -34,8 +34,9 @@ tmc as (
         booking_id,
         total_booked_amount_usd as spend_usd,
         load_run_id,
-        loaded_at
-    from "larkfield"."main"."stg_tmc_bookings" tmc
+        loaded_at,
+        env
+    from "larkfield_dev"."main"."stg_tmc_bookings" tmc
 ),
 flights as (
     select 
@@ -61,8 +62,9 @@ flights as (
         cast(null as varchar) as booking_id,
         fs.fare_usd as spend_usd,
         fs.load_run_id,
-        fs.loaded_at
-    from "larkfield"."main"."stg_flight_segments" fs
+        fs.loaded_at,
+        fs.env
+    from "larkfield_dev"."main"."stg_flight_segments" fs
 ),
 hotels as (
     select 
@@ -89,8 +91,9 @@ hotels as (
         hs.booking_id,
         (hs.nights * hs.nightly_rate_usd + hs.taxes_fees_usd) as spend_usd,
         hs.load_run_id,
-        hs.loaded_at
-    from "larkfield"."main"."stg_hotel_stays" hs
+        hs.loaded_at,
+        hs.env
+    from "larkfield_dev"."main"."stg_hotel_stays" hs
 ),
 searches as (
     select 
@@ -117,8 +120,9 @@ searches as (
         cast(null as varchar) as booking_id,
         s.selected_airfare_usd as spend_usd,
         s.load_run_id,
-        s.loaded_at
-    from "larkfield"."main"."stg_obt_searches" s
+        s.loaded_at,
+        s.env
+    from "larkfield_dev"."main"."stg_obt_searches" s
 ),
 cards as (
     select 
@@ -144,8 +148,9 @@ cards as (
         cast(null as varchar) as booking_id,
         c.amount_usd as spend_usd,
         c.load_run_id,
-        c.loaded_at
-    from "larkfield"."main"."stg_card_transactions" c
+        c.loaded_at,
+        c.env
+    from "larkfield_dev"."main"."stg_card_transactions" c
 ),
 expenses as (
     select 
@@ -173,8 +178,9 @@ expenses as (
         cast(null as varchar) as booking_id,
         e.amount_reporting as spend_usd,
         e.load_run_id,
-        e.loaded_at
-    from "larkfield"."main"."stg_expense_reports" e
+        e.loaded_at,
+        e.env
+    from "larkfield_dev"."main"."stg_expense_reports" e
 )
 select * from tmc
 union all

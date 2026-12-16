@@ -1,6 +1,6 @@
 
   
-  create view "larkfield"."main"."stg_travel_policy_rules__dbt_tmp" as (
+  create view "larkfield_dev"."main"."stg_travel_policy_rules__dbt_tmp" as (
     select
     rule_id,
     rule_name,
@@ -9,5 +9,5 @@
     loaded_at,
     source_file,
     source_row_number
-from "larkfield"."main"."raw_travel_policy_rules"
+from "larkfield_dev"."main"."raw_travel_policy_rules"
   );

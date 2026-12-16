@@ -1,16 +1,17 @@
 import os
+import sys
 import glob
 import csv
 import hashlib
 import datetime
 import subprocess
+import argparse
 import duckdb
 
 ROOT_DIR = "/Users/erikpohl/repos/larkfield"
 INBOUND_DIR = os.path.join(ROOT_DIR, "inbound")
 RESULTS_DIR = os.path.join(ROOT_DIR, "results")
 DBT_DIR = os.path.join(ROOT_DIR, "dbt_larkfield")
-DB_PATH = os.path.join(ROOT_DIR, "larkfield.duckdb")
 
 def compute_sha256(fpath):
     sha256_hash = hashlib.sha256()
@@ -23,15 +24,22 @@ def normalize_col_name(name):
     return name.strip().lower().replace(' ', '_').replace('(', '').replace(')', '').replace('-', '_')
 
 def main():
-    print("=== LARKFIELD BIO PIPELINE ORCHESTRATOR ===")
-    run_id = f"RUN-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
+    parser = argparse.ArgumentParser(description="Larkfield Bio Travel Pipeline")
+    parser.add_argument("--env", choices=["dev", "stage", "prod"], default=os.environ.get("LARKFIELD_ENV", "dev"), help="Target environment (dev, stage, prod)")
+    args = parser.parse_args()
+    
+    env = args.env
+    db_path = os.path.join(ROOT_DIR, f"larkfield_{env}.duckdb")
+
+    print(f"=== LARKFIELD BIO PIPELINE ORCHESTRATOR [ENV: {env.upper()} ] ===")
+    run_id = f"RUN-{env}-{datetime.datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
     loaded_at = datetime.datetime.utcnow().isoformat()
-    print(f"Run ID: {run_id}, Loaded At: {loaded_at}")
+    print(f"Run ID: {run_id}, Loaded At: {loaded_at}, DB: {db_path}")
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
     
-    # 1. Ingest CSVs into DuckDB Raw tables with traceability and normalized headers
-    conn = duckdb.connect(DB_PATH)
+    # 1. Ingest CSVs into DuckDB Raw tables with traceability, normalized headers, and env metadata
+    conn = duckdb.connect(db_path)
     
     csv_mapping = {
         "hr_employees.csv": "raw_hr_employees",
@@ -53,7 +61,7 @@ def main():
             raise FileNotFoundError(f"Missing inbound file: {fpath}")
             
         file_sha = compute_sha256(fpath)
-        print(f"Ingesting {fname} -> {table_name} (SHA256: {file_sha[:12]}...)")
+        print(f"Ingesting {fname} -> {table_name} [env: {env}] (SHA256: {file_sha[:12]}...)")
         
         with open(fpath, "r", encoding="utf-8", errors="replace") as f:
             reader = csv.reader(f)
@@ -66,7 +74,7 @@ def main():
         
         quoted_header = [f'"{h}" varchar' for h in normalized_header]
         cols_sql = ", ".join(quoted_header)
-        conn.execute(f"create table {table_name} ({cols_sql}, load_run_id varchar, loaded_at timestamp, source_file varchar, source_row_number integer, file_sha256 varchar)")
+        conn.execute(f"create table {table_name} ({cols_sql}, load_run_id varchar, loaded_at timestamp, source_file varchar, source_row_number integer, file_sha256 varchar, env varchar)")
 
         row_num = 1
         for row in rows:
@@ -77,40 +85,40 @@ def main():
                 row = row[:len(header)]
                 
             placeholders = ", ".join(["?" for _ in row])
-            vals = row + [run_id, loaded_at, fname, row_num, file_sha]
-            conn.execute(f"insert into {table_name} values ({placeholders}, ?, ?, ?, ?, ?)", vals)
+            vals = row + [run_id, loaded_at, fname, row_num, file_sha, env]
+            conn.execute(f"insert into {table_name} values ({placeholders}, ?, ?, ?, ?, ?, ?)", vals)
 
     conn.close()
     print("Raw ingestion complete.")
 
-    # 2. Run dbt build (seed, run, test)
+    # 2. Run dbt build (seed, run, test) targeting the specific environment
     dbt_bin = os.path.join(ROOT_DIR, "venv", "bin", "dbt")
     if not os.path.exists(dbt_bin):
         dbt_bin = "dbt"
 
-    print("Running dbt seed...")
-    res_seed = subprocess.run([dbt_bin, "seed", "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
+    print(f"Running dbt seed (target: {env})...")
+    res_seed = subprocess.run([dbt_bin, "seed", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
     print(res_seed.stdout)
     if res_seed.returncode != 0:
         print(res_seed.stderr)
         raise RuntimeError("dbt seed failed")
 
-    print("Running dbt run...")
-    res_run = subprocess.run([dbt_bin, "run", "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
+    print(f"Running dbt run (target: {env})...")
+    res_run = subprocess.run([dbt_bin, "run", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
     print(res_run.stdout)
     if res_run.returncode != 0:
         print(res_run.stderr)
         raise RuntimeError("dbt run failed")
 
-    print("Running dbt test...")
-    res_test = subprocess.run([dbt_bin, "test", "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
+    print(f"Running dbt test (target: {env})...")
+    res_test = subprocess.run([dbt_bin, "test", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True)
     print(res_test.stdout)
     if res_test.returncode != 0:
         print(res_test.stderr)
         print("Warning: some dbt tests failed, proceeding to export deliverables...")
 
     # 3. Export Marts to Results CSVs using standard python csv
-    conn = duckdb.connect(DB_PATH)
+    conn = duckdb.connect(db_path)
     
     exports = {
         "fct_linked_records": "linked_records.csv",
@@ -131,7 +139,7 @@ def main():
             writer.writerows(rows)
 
     # Print Summary Metrics
-    print("\n=== PIPELINE EXECUTION SUMMARY ===")
+    print(f"\n=== PIPELINE EXECUTION SUMMARY [ENV: {env.upper()}] ===")
     total_trips = conn.execute("select count(distinct trip_id) from fct_trip_summary").fetchone()[0]
     total_spend = conn.execute("select sum(spend_usd) from fct_trip_summary").fetchone()[0] or 0.0
     total_emissions = conn.execute("select sum(total_kgco2e) from fct_trip_summary").fetchone()[0] or 0.0
@@ -139,6 +147,7 @@ def main():
     no_trip = conn.execute("select count(*) from fct_linked_records where trip_id = 'NO_TRIP'").fetchone()[0]
     exceptions_count = conn.execute("select count(*) from fct_exceptions").fetchone()[0]
 
+    print(f"Environment: {env}")
     print(f"Total Trips: {total_trips}")
     print(f"Total Spend (USD): ${total_spend:,.2f}")
     print(f"Total Emissions (kg CO2e): {total_emissions:,.2f}")
@@ -193,32 +202,37 @@ A modular, idempotent dbt + DuckDB data pipeline for Larkfield Bio's pre-go-live
 
 ## Architecture & Stack
 
-- **Orchestration:** Python (`run_pipeline.py`)
+- **Orchestration:** Python (`run_pipeline.py`) with 3-environment support (`dev`, `stage`, `prod`, defaulting to `dev`).
 - **Transformation & Modeling:** `dbt` (Data Build Tool) with `dbt-duckdb`
-- **Database:** Local embedded DuckDB (`larkfield.duckdb`)
+- **Database:** Local embedded DuckDB (`larkfield_dev.duckdb`, `larkfield_stage.duckdb`, `larkfield_prod.duckdb`)
 - **Data Quality:** Built-in `dbt` schema tests (`unique`, `not_null`, `relationships`) and exception logging (`exceptions.csv`).
 
 ## How to Run
 
 1. Ensure Python 3.12+ and virtual environment are set up.
-2. Run the single orchestrator command:
+2. Run the single orchestrator command (defaults to `dev` environment):
    ```bash
    python run_pipeline.py
+   # Or specify target environment:
+   python run_pipeline.py --env stage
+   python run_pipeline.py --env prod
    ```
 
-This command ingests inbound CSVs with full traceability, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
+This command ingests inbound CSVs with full traceability and environment metadata, builds dbt staging, intermediate, and mart models, runs data tests, and exports all required deliverables directly into `results/`.
 
 ## Deliverables in `results/`
 
 - `linked_records.csv`: Source-to-trip and employee linkages with confidence scores and rationales.
 - `trip_summary.csv`: Trip-level spend and carbon emissions (`flight_kgco2e`, `hotel_kgco2e`, `rail_kgco2e`, `total_kgco2e`).
 - `review_items.csv`: Ranked finance review items and policy violations.
-- `exceptions.csv`: Row-level exception and rejection tracking log.
+- `exceptions.csv`: Row-level exception and rejection tracking log (including `env`).
 - `finance_note.md`: Plain-English memo to Controller Omar Saleh.
+- `HOW_TO_TEST.md`: Human review and sanity-check playbook.
+- `WALKTHROUGH.md`: Complete codebase walkthrough.
 """)
 
     print(f"Generated {readme_path}")
-    print("Pipeline execution completed successfully.")
+    print(f"Pipeline execution completed successfully for environment: {env}.")
 
 if __name__ == "__main__":
     main()

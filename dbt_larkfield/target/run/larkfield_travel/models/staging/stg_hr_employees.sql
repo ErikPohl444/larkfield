@@ -1,6 +1,6 @@
 
   
-  create view "larkfield"."main"."stg_hr_employees__dbt_tmp" as (
+  create view "larkfield_dev"."main"."stg_hr_employees__dbt_tmp" as (
     select
     employee_id,
     legal_name,
@@ -18,6 +18,7 @@
     load_run_id,
     loaded_at,
     source_file,
-    source_row_number
-from "larkfield"."main"."raw_hr_employees"
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_hr_employees"
   );

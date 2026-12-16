@@ -4,7 +4,7 @@
     
 
     create  table
-      "larkfield"."main"."fct_review_items__dbt_tmp"
+      "larkfield_dev"."main"."fct_review_items__dbt_tmp"
   
     as (
       select

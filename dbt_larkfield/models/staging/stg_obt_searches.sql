@@ -18,6 +18,7 @@ select
     load_run_id,
     loaded_at,
     source_file,
-    source_row_number
+    source_row_number,
+    env
 from {{ source('larkfield_raw', 'raw_obt_searches') }}
-left join {{ ref('email_domain_aliases') }} alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email
+left join {{ ref('email_alias_conversion') }} alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email

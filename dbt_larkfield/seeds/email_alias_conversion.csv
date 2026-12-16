@@ -1,0 +1,4 @@
+alias_email,alias_domain,canonical_email,canonical_domain,alias_type,source_system,effective_from,notes
+ana.munoz@old-larkfield.com,old-larkfield.com,ana.munoz@larkfieldbio.com,larkfieldbio.com,Domain Rename,card_transactions,2025-01-01,Legacy corporate domain alias for Ana Munoz
+ananya.i@larkfieldbio.com,larkfieldbio.com,ananya.iyer@larkfieldbio.com,larkfieldbio.com,Abbreviated Email,tmc_bookings,2025-01-01,Abbreviated first name initial for Ananya Iyer
+cwalsh@larkfieldbio.com,larkfieldbio.com,cwalsh@larkfieldbio.com,larkfieldbio.com,Canonical Match,card_transactions,2025-01-01,Standard canonical email for Chris Walsh

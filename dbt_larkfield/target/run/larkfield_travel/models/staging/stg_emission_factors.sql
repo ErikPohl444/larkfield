@@ -1,6 +1,6 @@
 
   
-  create view "larkfield"."main"."stg_emission_factors__dbt_tmp" as (
+  create view "larkfield_dev"."main"."stg_emission_factors__dbt_tmp" as (
     select
     activity,
     category,
@@ -12,5 +12,5 @@
     loaded_at,
     source_file,
     source_row_number
-from "larkfield"."main"."raw_emission_factors"
+from "larkfield_dev"."main"."raw_emission_factors"
   );

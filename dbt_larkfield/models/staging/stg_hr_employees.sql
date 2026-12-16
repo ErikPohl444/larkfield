@@ -15,5 +15,6 @@ select
     load_run_id,
     loaded_at,
     source_file,
-    source_row_number
+    source_row_number,
+    env
 from {{ source('larkfield_raw', 'raw_hr_employees') }}

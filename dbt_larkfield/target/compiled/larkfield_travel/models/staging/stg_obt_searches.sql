@@ -18,6 +18,7 @@ select
     load_run_id,
     loaded_at,
     source_file,
-    source_row_number
-from "larkfield"."main"."raw_obt_searches"
-left join "larkfield"."main"."email_domain_aliases" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email
+    source_row_number,
+    env
+from "larkfield_dev"."main"."raw_obt_searches"
+left join "larkfield_dev"."main"."email_alias_conversion" alias on lower(trim(raw_obt_searches.requester_email)) = alias.alias_email

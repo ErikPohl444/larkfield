@@ -6,4 +6,4 @@ select
     loaded_at,
     source_file,
     source_row_number
-from "larkfield"."main"."raw_travel_policy_rules"
+from "larkfield_dev"."main"."raw_travel_policy_rules"

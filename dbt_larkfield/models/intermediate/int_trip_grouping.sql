@@ -34,7 +34,8 @@ tmc as (
         booking_id,
         total_booked_amount_usd as spend_usd,
         load_run_id,
-        loaded_at
+        loaded_at,
+        env
     from {{ ref('stg_tmc_bookings') }} tmc
 ),
 flights as (
@@ -61,7 +62,8 @@ flights as (
         cast(null as varchar) as booking_id,
         fs.fare_usd as spend_usd,
         fs.load_run_id,
-        fs.loaded_at
+        fs.loaded_at,
+        fs.env
     from {{ ref('stg_flight_segments') }} fs
 ),
 hotels as (
@@ -89,7 +91,8 @@ hotels as (
         hs.booking_id,
         (hs.nights * hs.nightly_rate_usd + hs.taxes_fees_usd) as spend_usd,
         hs.load_run_id,
-        hs.loaded_at
+        hs.loaded_at,
+        hs.env
     from {{ ref('stg_hotel_stays') }} hs
 ),
 searches as (
@@ -117,7 +120,8 @@ searches as (
         cast(null as varchar) as booking_id,
         s.selected_airfare_usd as spend_usd,
         s.load_run_id,
-        s.loaded_at
+        s.loaded_at,
+        s.env
     from {{ ref('stg_obt_searches') }} s
 ),
 cards as (
@@ -144,7 +148,8 @@ cards as (
         cast(null as varchar) as booking_id,
         c.amount_usd as spend_usd,
         c.load_run_id,
-        c.loaded_at
+        c.loaded_at,
+        c.env
     from {{ ref('stg_card_transactions') }} c
 ),
 expenses as (
@@ -173,7 +178,8 @@ expenses as (
         cast(null as varchar) as booking_id,
         e.amount_reporting as spend_usd,
         e.load_run_id,
-        e.loaded_at
+        e.loaded_at,
+        e.env
     from {{ ref('stg_expense_reports') }} e
 )
 select * from tmc
