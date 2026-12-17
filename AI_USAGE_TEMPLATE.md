@@ -3,7 +3,9 @@
 ## Tools and models used
 
 OpenCode
+
 Gemini 3.5 Flash Lite [due to free usage for a case study], otherwise I'd use one of the later Claude Opus versions.
+
 Cursor
 
 - 
@@ -41,9 +43,10 @@ dbt seeds, models
 
 - 
 
-## Shortcuts or special cases I'm aware of
+## Shortcuts or special cases I'm aware of 
 
 Asking AI to check itself.  Using something like Cursor to review the work as a second set of eyes.  Asking AI to write out guides about the software for human review.
+
 - 
 
 ## Known limitations
@@ -52,4 +55,5 @@ For some unknown reason, the model did not start out with a venv which I assume 
 Gemini 3.5 Flash Lite is frequently in high demand and so there is a risk of losing context if I need to restart open code when it has significant issues.  This can also slow down development in a way I didn't experience when using paid frontier models.
 
 Gemini 3.5 Flash Lite: you get what you pay for :)
+
 - 
