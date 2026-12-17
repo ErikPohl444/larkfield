@@ -1,177 +1,177 @@
 source,record_id,employee_id,trip_id,confidence,rationale
-card_transactions,C2001,E1001,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2002,E1001,TRP-001,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2003,E1001,TRP-001,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2004,E1002,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2005,E1002,TRP-002,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2006,E1002,TRP-002,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2007,E1003,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2008,E1003,TRP-003,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2009,E1004,TRP-001,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2010,E1004,TRP-004,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2011,E1004,TRP-004,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2012,E1006,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2013,E1006,TRP-005,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2014,E1007,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2015,E1007,TRP-006,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2016,E1007,TRP-006,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2017,E1008,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2018,E1008,TRP-007,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2019,E1009,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2020,E1009,TRP-008,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2021,E1010,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2022,E1010,TRP-009,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2023,E1010,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2024,E1010,TRP-009,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2025,E1012,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2026,E1012,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2027,E1013,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2028,E1013,TRP-010,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2029,E1014,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2030,E1014,TRP-011,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2031,E1015,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2032,E1015,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2033,E1015,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2034,E1015,TRP-012,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2035,E1015,TRP-012,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2036,E1021,TRP-013,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2037,E1022,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2038,E1022,TRP-014,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2039,E1023,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2040,E1023,TRP-015,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2041,E1018,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2042,E1018,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2043,E1018,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2044,E1005,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-card_transactions,C2045,E1011,NO_TRIP,0.70,Matched via transaction date and merchant city overlap
-expense_reports,X3001,E1001,TRP-001,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3002,E1001,TRP-001,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3003,E1001,TRP-001,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3004,E1002,TRP-002,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3005,E1002,TRP-002,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3006,E1002,TRP-002,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3007,E1003,TRP-003,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3008,E1003,TRP-003,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3009,E1003,TRP-003,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3010,E1004,TRP-004,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3011,E1004,TRP-004,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3012,E1060,TRP-005,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3013,E1060,TRP-005,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3014,E1007,TRP-006,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3015,E1007,TRP-006,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3016,E1007,TRP-006,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3017,E1008,TRP-007,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3018,E1008,TRP-007,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3019,E1009,TRP-008,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3020,E1009,TRP-008,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3021,E1010,TRP-009,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3022,E1010,TRP-009,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3023,E1010,TRP-009,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3024,E1010,TRP-009,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3025,E1012,NO_TRIP,0.60,Heuristic date and city match
-expense_reports,X3026,E1012,NO_TRIP,0.60,Heuristic date and city match
-expense_reports,X3027,E1013,TRP-010,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3028,E1013,TRP-010,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3029,E1014,TRP-011,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3030,E1014,TRP-011,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3031,E1015,TRP-012,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3032,E1015,TRP-012,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3033,E1015,TRP-012,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3034,E1021,TRP-013,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3035,E1022,TRP-014,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3036,E1022,TRP-014,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3037,E1023,TRP-015,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3038,E1023,TRP-015,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3039,E1018,NO_TRIP,0.60,Heuristic date and city match
-expense_reports,X3040,E1018,NO_TRIP,0.60,Heuristic date and city match
-expense_reports,X3041,E1018,NO_TRIP,0.60,Heuristic date and city match
-expense_reports,X3042,E1015,TRP-016,0.95,Inherited employee and trip via trip_reference
-expense_reports,X3043,E1005,NO_TRIP,0.60,Heuristic date and city match
-flight_segments,F1001,E1001,TRP-001,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1002,E1001,TRP-001,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1003,E1002,TRP-002,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1004,E1002,TRP-002,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1005,E1003,TRP-003,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1006,E1003,TRP-003,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1007,E1004,TRP-004,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1008,E1004,TRP-004,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1009,E1060,TRP-005,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1010,E1060,TRP-005,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1011,E1007,TRP-006,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1012,E1007,TRP-006,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1013,E1008,TRP-007,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1014,E1008,TRP-007,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1015,E1009,TRP-008,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1016,E1009,TRP-008,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1017,E1010,TRP-009,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1018,E1010,TRP-009,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1019,E1013,TRP-010,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1020,E1013,TRP-010,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1021,E1014,TRP-011,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1022,E1014,TRP-011,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1023,E1022,TRP-014,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1024,E1022,TRP-014,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1025,E1023,TRP-015,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1026,E1023,TRP-015,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1027,UNKNOWN,TRP-016,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1028,UNKNOWN,TRP-016,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1029,E1015,TRP-012,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1030,E1015,TRP-012,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1031,E1015,TRP-012,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1032,E1021,TRP-013,0.90,Inherited employee from parent TMC booking via record_locator
-flight_segments,F1033,E1021,TRP-013,0.90,Inherited employee from parent TMC booking via record_locator
-hotel_stays,H1001,E1001,TRP-001,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1002,E1002,TRP-002,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1003,E1003,TRP-003,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1004,E1004,TRP-004,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1005,E1060,TRP-005,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1006,E1007,TRP-006,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1007,E1008,TRP-007,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1008,E1009,TRP-008,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1009,E1010,TRP-009,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1010,E1012,NO_TRIP,0.70,Heuristic date and city match
-hotel_stays,H1011,E1013,TRP-010,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1012,E1014,TRP-011,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1013,E1015,TRP-012,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1014,E1021,TRP-013,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1015,E1022,TRP-014,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1016,E1023,TRP-015,0.95,Inherited employee and trip from TMC booking ID
-hotel_stays,H1017,E1018,NO_TRIP,0.70,Heuristic date and city match
-hotel_stays,H1018,UNKNOWN,TRP-016,0.95,Inherited employee and trip from TMC booking ID
-obt_searches,S4001,E1001,TRP-001,0.90,OBT search intent record (Booked)
-obt_searches,S4002,E1002,TRP-002,0.90,OBT search intent record (Booked)
-obt_searches,S4003,E1003,NO_TRIP,0.90,OBT search intent record (Agent booked)
-obt_searches,S4004,E1004,TRP-004,0.90,OBT search intent record (Booked)
-obt_searches,S4005,E1006,NO_TRIP,0.90,OBT search intent record (Agent booked)
-obt_searches,S4006,E1007,TRP-006,0.90,OBT search intent record (Booked)
-obt_searches,S4007,E1008,NO_TRIP,0.90,OBT search intent record (Agent booked)
-obt_searches,S4008,E1009,TRP-008,0.90,OBT search intent record (Booked)
-obt_searches,S4009,E1010,NO_TRIP,0.90,OBT search intent record (Agent booked)
-obt_searches,S4010,E1012,NO_TRIP,0.90,OBT search intent record (Abandoned)
-obt_searches,S4011,E1013,TRP-010,0.90,OBT search intent record (Booked)
-obt_searches,S4012,E1014,NO_TRIP,0.90,OBT search intent record (Agent booked)
-obt_searches,S4013,E1015,NO_TRIP,0.90,OBT search intent record (Rebooked)
-obt_searches,S4014,E1021,NO_TRIP,0.90,OBT search intent record (Held)
-obt_searches,S4015,E1022,TRP-014,0.90,OBT search intent record (Booked)
-obt_searches,S4016,E1023,TRP-015,0.90,OBT search intent record (Booked)
-obt_searches,S4017,E1018,NO_TRIP,0.90,OBT search intent record (Abandoned)
-obt_searches,S4018,E1005,NO_TRIP,0.90,OBT search intent record (Abandoned)
-obt_searches,S4019,E1016,NO_TRIP,0.90,OBT search intent record (Abandoned)
-obt_searches,S4020,E1019,NO_TRIP,0.90,OBT search intent record (Abandoned)
-obt_searches,S4021,E1011,NO_TRIP,0.90,OBT search intent record (Abandoned)
-tmc_bookings,B1001,E1001,TRP-001,0.90,Matched via traveler email
-tmc_bookings,B1002,E1002,TRP-002,1.00,Matched via traveler_employee_id
-tmc_bookings,B1003,E1003,TRP-003,1.00,Matched via traveler_employee_id
-tmc_bookings,B1004,E1004,TRP-004,1.00,Matched via traveler_employee_id
-tmc_bookings,B1005,E1060,TRP-005,1.00,Matched via traveler_employee_id
-tmc_bookings,B1006,E1007,TRP-006,1.00,Matched via traveler_employee_id
-tmc_bookings,B1007,E1008,TRP-007,1.00,Matched via traveler_employee_id
-tmc_bookings,B1008,E1009,TRP-008,1.00,Matched via traveler_employee_id
-tmc_bookings,B1009,E1010,TRP-009,1.00,Matched via traveler_employee_id
-tmc_bookings,B1011,E1013,TRP-010,0.90,Matched via traveler email
-tmc_bookings,B1012,E1014,TRP-011,0.90,Matched via traveler email
-tmc_bookings,B1013,E1015,TRP-012,1.00,Matched via traveler_employee_id
-tmc_bookings,B1014,E1021,TRP-013,1.00,Matched via traveler_employee_id
-tmc_bookings,B1015,E1022,TRP-014,1.00,Matched via traveler_employee_id
-tmc_bookings,B1016,E1023,TRP-015,1.00,Matched via traveler_employee_id
-tmc_bookings,B1018,UNKNOWN,TRP-016,0.60,"Unresolved employee ID, matched via name/email fallback"
+card_transactions,C2001,E1001,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2002,E1001,TRP-H8M2KQ,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2003,E1001,TRP-H8M2KQ,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2004,E1002,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2005,E1002,TRP-AUS4QP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2006,E1002,TRP-AUS4QP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2007,E1003,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2008,E1003,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2009,E1004,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2010,E1004,TRP-NYC2HX,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2011,E1004,TRP-NYC2HX,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2012,E1006,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2013,E1006,TRP-LON7ML,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2014,E1007,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2015,E1007,TRP-LAS9GO,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2016,E1007,TRP-LAS9GO,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2017,E1008,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2018,E1008,TRP-LON3LM,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2019,E1009,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2020,E1009,TRP-MIA5CS,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2021,E1010,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2022,E1010,TRP-SIN1PK,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2023,E1010,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2024,E1010,TRP-SIN1PK,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2025,E1012,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2026,E1012,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2027,E1013,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2028,E1013,TRP-LIS6AE,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2029,E1014,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2030,E1014,TRP-MUC5SO,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2031,E1015,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2032,E1015,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2033,E1015,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2034,E1015,TRP-JPN7GL,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2035,E1015,TRP-JPN7GL,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2036,E1021,TRP-SYD2MT,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2037,E1022,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2038,E1022,TRP-DAL4JS,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2039,E1023,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2040,E1023,TRP-DEN4JY,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2041,E1018,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2042,E1018,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2043,E1018,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2044,E1005,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+card_transactions,C2045,E1011,NO_TRIP,0.80,Matched via strict employee email and date/city overlap
+expense_reports,X3001,E1001,TRP-H8M2KQ,0.95,Linked via trip_reference
+expense_reports,X3002,E1001,TRP-H8M2KQ,0.95,Linked via trip_reference
+expense_reports,X3003,E1001,TRP-H8M2KQ,0.95,Linked via trip_reference
+expense_reports,X3004,E1002,TRP-AUS4QP,0.95,Linked via trip_reference
+expense_reports,X3005,E1002,TRP-AUS4QP,0.95,Linked via trip_reference
+expense_reports,X3006,E1002,TRP-AUS4QP,0.95,Linked via trip_reference
+expense_reports,X3007,E1003,TRP-BER8CT,0.95,Linked via trip_reference
+expense_reports,X3008,E1003,TRP-BER8CT,0.95,Linked via trip_reference
+expense_reports,X3009,E1003,TRP-BER8CT,0.95,Linked via trip_reference
+expense_reports,X3010,E1004,TRP-NYC2HX,0.95,Linked via trip_reference
+expense_reports,X3011,E1004,TRP-NYC2HX,0.95,Linked via trip_reference
+expense_reports,X3012,E1006,TRP-LON7ML,0.95,Linked via trip_reference
+expense_reports,X3013,E1006,TRP-LON7ML,0.95,Linked via trip_reference
+expense_reports,X3014,E1007,TRP-LAS9GO,0.95,Linked via trip_reference
+expense_reports,X3015,E1007,TRP-LAS9GO,0.95,Linked via trip_reference
+expense_reports,X3016,E1007,TRP-LAS9GO,0.95,Linked via trip_reference
+expense_reports,X3017,E1008,TRP-LON3LM,0.95,Linked via trip_reference
+expense_reports,X3018,E1008,TRP-LON3LM,0.95,Linked via trip_reference
+expense_reports,X3019,E1009,TRP-MIA5CS,0.95,Linked via trip_reference
+expense_reports,X3020,E1009,TRP-MIA5CS,0.95,Linked via trip_reference
+expense_reports,X3021,E1010,TRP-SIN1PK,0.95,Linked via trip_reference
+expense_reports,X3022,E1010,TRP-SIN1PK,0.95,Linked via trip_reference
+expense_reports,X3023,E1010,TRP-SIN1PK,0.95,Linked via trip_reference
+expense_reports,X3024,E1010,TRP-SIN1PK,0.95,Linked via trip_reference
+expense_reports,X3025,E1012,NO_TRIP,0.70,Unlinked expense item
+expense_reports,X3026,E1012,NO_TRIP,0.70,Unlinked expense item
+expense_reports,X3027,E1013,TRP-LIS6AE,0.95,Linked via trip_reference
+expense_reports,X3028,E1013,TRP-LIS6AE,0.95,Linked via trip_reference
+expense_reports,X3029,E1014,TRP-MUC5SO,0.95,Linked via trip_reference
+expense_reports,X3030,E1014,TRP-MUC5SO,0.95,Linked via trip_reference
+expense_reports,X3031,E1015,TRP-JPN7GL,0.95,Linked via trip_reference
+expense_reports,X3032,E1015,TRP-JPN7GL,0.95,Linked via trip_reference
+expense_reports,X3033,E1015,TRP-JPN7GL,0.95,Linked via trip_reference
+expense_reports,X3034,E1021,TRP-SYD2MT,0.95,Linked via trip_reference
+expense_reports,X3035,E1022,TRP-DAL4JS,0.95,Linked via trip_reference
+expense_reports,X3036,E1022,TRP-DAL4JS,0.95,Linked via trip_reference
+expense_reports,X3037,E1023,TRP-DEN4JY,0.95,Linked via trip_reference
+expense_reports,X3038,E1023,TRP-DEN4JY,0.95,Linked via trip_reference
+expense_reports,X3039,E1018,TRP-RAIL-X3039,0.70,Standalone business rail trip
+expense_reports,X3040,E1018,NO_TRIP,0.70,Unlinked expense item
+expense_reports,X3041,E1018,NO_TRIP,0.70,Unlinked expense item
+expense_reports,X3042,E1015,TRP-SFO9CR,0.95,Linked via trip_reference
+expense_reports,X3043,E1005,NO_TRIP,0.70,Unlinked expense item
+flight_segments,F1001,E1001,TRP-H8M2KQ,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1002,E1001,TRP-H8M2KQ,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1003,E1002,TRP-AUS4QP,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1004,E1002,TRP-AUS4QP,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1005,E1003,TRP-BER8CT,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1006,E1003,TRP-BER8CT,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1007,E1004,TRP-NYC2HX,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1008,E1004,TRP-NYC2HX,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1009,E1006,TRP-LON7ML,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1010,E1006,TRP-LON7ML,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1011,E1007,TRP-LAS9GO,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1012,E1007,TRP-LAS9GO,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1013,E1008,TRP-LON3LM,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1014,E1008,TRP-LON3LM,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1015,E1009,TRP-MIA5CS,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1016,E1009,TRP-MIA5CS,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1017,E1010,TRP-SIN1PK,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1018,E1010,TRP-SIN1PK,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1019,E1013,TRP-LIS6AE,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1020,E1013,TRP-LIS6AE,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1021,E1014,TRP-MUC5SO,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1022,E1014,TRP-MUC5SO,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1023,E1022,TRP-DAL4JS,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1024,E1022,TRP-DAL4JS,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1025,E1023,TRP-DEN4JY,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1026,E1023,TRP-DEN4JY,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1027,UNKNOWN,TRP-SFO9CR,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1028,UNKNOWN,TRP-SFO9CR,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1029,E1015,TRP-JPN7GL,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1030,E1015,TRP-JPN7GL,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1031,E1015,TRP-JPN7GL,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1032,E1021,TRP-SYD2MT,0.95,Inherited exact employee and trip from TMC record_locator
+flight_segments,F1033,E1021,TRP-SYD2MT,0.95,Inherited exact employee and trip from TMC record_locator
+hotel_stays,H1001,E1001,TRP-H8M2KQ,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1002,E1002,TRP-AUS4QP,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1003,E1003,TRP-BER8CT,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1004,E1004,TRP-NYC2HX,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1005,E1006,TRP-LON7ML,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1006,E1007,TRP-LAS9GO,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1007,E1008,TRP-LON3LM,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1008,E1009,TRP-MIA5CS,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1009,E1010,TRP-SIN1PK,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1010,UNKNOWN,NO_TRIP,0.70,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1011,E1013,TRP-LIS6AE,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1012,E1014,TRP-MUC5SO,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1013,E1015,TRP-JPN7GL,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1014,E1021,TRP-SYD2MT,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1015,E1022,TRP-DAL4JS,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1016,E1023,TRP-DEN4JY,0.95,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1017,UNKNOWN,NO_TRIP,0.70,Linked via verified booking ID or itinerary date/city match
+hotel_stays,H1018,UNKNOWN,TRP-SFO9CR,0.95,Linked via verified booking ID or itinerary date/city match
+obt_searches,S4001,E1001,TRP-H8M2KQ,0.90,OBT search intent record
+obt_searches,S4002,E1002,TRP-AUS4QP,0.90,OBT search intent record
+obt_searches,S4003,E1003,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4004,E1004,TRP-NYC2HX,0.90,OBT search intent record
+obt_searches,S4005,E1006,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4006,E1007,TRP-LAS9GO,0.90,OBT search intent record
+obt_searches,S4007,E1008,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4008,E1009,TRP-MIA5CS,0.90,OBT search intent record
+obt_searches,S4009,E1010,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4010,E1012,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4011,E1013,TRP-LIS6AE,0.90,OBT search intent record
+obt_searches,S4012,E1014,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4013,E1015,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4014,E1021,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4015,E1022,TRP-DAL4JS,0.90,OBT search intent record
+obt_searches,S4016,E1023,TRP-DEN4JY,0.90,OBT search intent record
+obt_searches,S4017,E1018,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4018,E1005,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4019,E1016,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4020,E1019,NO_TRIP,0.90,OBT search intent record
+obt_searches,S4021,E1011,NO_TRIP,0.90,OBT search intent record
+tmc_bookings,B1001,E1001,TRP-H8M2KQ,0.90,Matched via validated employee reference or canonical email
+tmc_bookings,B1002,E1002,TRP-AUS4QP,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1003,E1003,TRP-BER8CT,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1004,E1004,TRP-NYC2HX,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1005,E1006,TRP-LON7ML,0.90,Matched via validated employee reference or canonical email
+tmc_bookings,B1006,E1007,TRP-LAS9GO,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1007,E1008,TRP-LON3LM,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1008,E1009,TRP-MIA5CS,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1009,E1010,TRP-SIN1PK,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1011,E1013,TRP-LIS6AE,0.90,Matched via validated employee reference or canonical email
+tmc_bookings,B1012,E1014,TRP-MUC5SO,0.90,Matched via validated employee reference or canonical email
+tmc_bookings,B1013,E1015,TRP-JPN7GL,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1014,E1021,TRP-SYD2MT,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1015,E1022,TRP-DAL4JS,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1016,E1023,TRP-DEN4JY,1.00,Matched via validated employee reference or canonical email
+tmc_bookings,B1018,UNKNOWN,TRP-SFO9CR,0.60,Matched via validated employee reference or canonical email

@@ -8,3 +8,5 @@ rank,category,severity,related_record_ids,summary,recommended_action,confidence
 7,Expense Compliance,Medium,expense_reports:X3041,"Expense entry X3041 (Meals, $32.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
 8,Expense Compliance,Medium,expense_reports:X3025,"Expense entry X3025 (Airfare, $420.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
 9,Expense Compliance,Medium,expense_reports:X3026,"Expense entry X3026 (Lodging, $702.00) lacks a Trip Reference code.",Require employee to attach trip reference code on expense submission.,0.85
+10,Data Hygiene,Medium,card_transactions:C2028,Corporate card transaction C2028 uses legacy domain alias (ana.munoz@old-larkfield.com).,IT/HR should update employee profile email domains in the corporate card feeder system.,0.90
+11,Data Hygiene,Medium,card_transactions:C2027,Corporate card transaction C2027 uses legacy domain alias (ana.munoz@old-larkfield.com).,IT/HR should update employee profile email domains in the corporate card feeder system.,0.90

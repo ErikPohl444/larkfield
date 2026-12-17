@@ -150,7 +150,7 @@ def main():
         raise RuntimeError("dbt run failed")
 
     print(f"Running dbt test (target: {env})...")
-    res_test = subprocess.run([dbt_bin, "test", "--target", env, "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True, env=os.environ)
+    res_test = subprocess.run([dbt_bin, "test", "--target", env, "--threads", "1", "--profiles-dir", DBT_DIR, "--project-dir", DBT_DIR], capture_output=True, text=True, env=os.environ)
     print(res_test.stdout)
     if res_test.returncode != 0:
         print(res_test.stderr)

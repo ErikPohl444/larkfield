@@ -41,12 +41,12 @@ legacy_email_cards as (
         'Data Hygiene' as category,
         'Medium' as severity,
         'card_transactions:' || c.card_txn_id as related_record_ids,
-        'Corporate card transaction ' || c.card_txn_id || ' uses legacy domain alias (' || c.employee_email || ').' as summary,
+        'Corporate card transaction ' || c.card_txn_id || ' uses legacy domain alias (' || c.raw_employee_email || ').' as summary,
         'IT/HR should update employee profile email domains in the corporate card feeder system.' as recommended_action,
         0.90 as confidence,
         4 as priority_score
     from {{ ref('stg_card_transactions') }} c
-    where c.employee_email like '%old-larkfield.com%'
+    where c.raw_employee_email like '%old-larkfield.com%'
 )
 select
     row_number() over (order by priority_score, severity desc) as rank,

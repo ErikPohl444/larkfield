@@ -11,25 +11,34 @@ with trip_records as (
     from {{ ref('int_trip_grouping') }}
     where trip_id != 'NO_TRIP'
 ),
+flight_routes as (
+    select
+        fs.record_locator,
+        min(fs.depart_date) as start_date,
+        max(fs.arrive_date) as end_date,
+        min(fs.depart_airport) as outbound_origin,
+        max(fs.arrive_airport) as return_destination
+    from {{ ref('int_trip_grouping') }} tg
+    inner join {{ ref('stg_flight_segments') }} fs on tg.record_locator = fs.record_locator
+    where tg.trip_id != 'NO_TRIP'
+    group by fs.record_locator
+),
 trip_base as (
     select
-        trip_id,
-        min(employee_id) as employee_id,
-        min(trip_start_date) as start_date,
-        max(trip_end_date) as end_date,
-        min(origin_airport) as origin,
-        max(destination_airport) as destination,
-        -- Financial Source-of-Truth Hierarchy to prevent double-counting:
-        -- Priority 1: Expense reports (reimbursed actuals) or Card transactions if no expense report exists
-        -- Priority 2: TMC bookings (booked totals) if no cards/expenses exist
-        -- Ignore itemized flight_segments and hotel_stays spend to avoid package double-counting
+        tr.trip_id,
+        min(tr.employee_id) as employee_id,
+        coalesce(min(fr.start_date), min(tr.trip_start_date)) as start_date,
+        coalesce(max(fr.end_date), max(tr.trip_end_date)) as end_date,
+        coalesce(min(fr.outbound_origin), min(tr.origin_airport), 'ORL') as origin,
+        coalesce(max(fr.return_destination), max(tr.destination_airport), 'MIA') as destination,
         coalesce(
-            nullif(sum(case when source in ('expense_reports', 'card_transactions') then spend_usd else 0 end), 0),
-            nullif(sum(case when source = 'tmc_bookings' then spend_usd else 0 end), 0),
-            sum(spend_usd)
+            nullif(sum(case when tr.source in ('expense_reports', 'card_transactions') then tr.spend_usd else 0 end), 0),
+            nullif(sum(case when tr.source = 'tmc_bookings' then tr.spend_usd else 0 end), 0),
+            sum(tr.spend_usd)
         ) as spend_usd
-    from trip_records
-    group by trip_id
+    from trip_records tr
+    left join flight_routes fr on tr.trip_id = 'TRP-' || fr.record_locator
+    group by tr.trip_id
 ),
 traveler_names as (
     select 
@@ -49,14 +58,14 @@ select
     tn.traveler_name,
     cast(tb.start_date as varchar) as start_date,
     cast(tb.end_date as varchar) as end_date,
-    coalesce(tb.origin, 'ORL') as origin,
-    coalesce(tb.destination, 'MIA') as destination,
+    tb.origin,
+    tb.destination,
     coalesce(tb.spend_usd, 0.0) as spend_usd,
     coalesce(em.flight_kgco2e, 0.0) as flight_kgco2e,
     coalesce(em.hotel_kgco2e, 0.0) as hotel_kgco2e,
     coalesce(em.rail_kgco2e, 0.0) as rail_kgco2e,
     coalesce(em.total_kgco2e, 0.0) as total_kgco2e,
-    'Standard business travel itinerary (spend reconciled via source-of-truth hierarchy)' as notes
+    'Standard business travel itinerary (reconciled routes, spend, and emissions)' as notes
 from trip_base tb
 left join traveler_names tn on tb.trip_id = tn.trip_id
 left join emissions em on tb.trip_id = em.trip_id

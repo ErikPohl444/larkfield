@@ -41,6 +41,7 @@ flight_emissions as (
             (fd.distance_km >= 3700 and ef.category = 'long_haul')
         )
         and (ef.cabin = fd.cabin or ef.cabin is null)
+    qualify row_number() over (partition by fd.record_id order by ef.kgco2e_per_unit) = 1
 ),
 hotel_emissions as (
     select
@@ -50,8 +51,9 @@ hotel_emissions as (
             else hs.nights * coalesce(ef.kgco2e_per_unit, 20.0)
         end as hotel_kgco2e
     from {{ ref('stg_hotel_stays') }} hs
-    left join {{ ref('stg_airports') }} a on hs.hotel_city = a.city
-    left join {{ ref('stg_emission_factors') }} ef on ef.activity = 'hotel' and (ef.category = a.country or ef.category = 'default')
+    left join {{ ref('stg_airports') }} a on lower(hs.hotel_city) = lower(a.city)
+    left join {{ ref('stg_emission_factors') }} ef on ef.activity = 'hotel' and ef.category = a.country
+    qualify row_number() over (partition by hs.stay_id order by case when ef.category is not null then 1 else 2 end) = 1
 ),
 rail_emissions as (
     select
@@ -60,6 +62,7 @@ rail_emissions as (
     from {{ ref('stg_expense_reports') }} e
     left join {{ ref('stg_emission_factors') }} ef on ef.activity = 'rail'
     where lower(e.expense_type) like '%rail%' or lower(e.vendor) like '%eurostar%' or lower(e.vendor) like '%amtrak%'
+    qualify row_number() over (partition by e.entry_id order by ef.kgco2e_per_unit) = 1
 )
 select 
     tg.trip_id,
